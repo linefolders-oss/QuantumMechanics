@@ -1,0 +1,1031 @@
+Very good morning, Professor.  Good afternoon. I hope you can hear me and see
+the slides.  And I hope you are sort of with me on the quantum algorithms part. 
+We are almost done. So we have seen a lot. We saw Hadamard matrices, Hadamard
+transform.  Using that, we could do various algorithms.  The most interesting
+was the Simon's algorithm.  Simon's algorithm was where the function is
+periodic.  So the idea was that you have a function and there is some sort of
+periodicity in it. That is f of x is equal to f of x plus some s.  There is some
+pairing here and the function value takes the same number. these pairs in
+distinct for everybody else you have to figure out what this mass s is.  Now, we
+will do a slight sort of, so,  you know, where we are headed, I will just tell
+you where we are headed. We are looking for a more sort of interesting kind of
+function.  So, I am looking for functions which are sort of periodic. So, what
+does that mean?  So, let us say that, you know, unlike Simon s algorithm where
+you are very things, Suppose I was not pairing them, so I was forming bigger
+groups. Let me give an example. So a function assigns colors.  So this is what?
+This is again an array, length n,  big array of length n. And let's say a
+function which is of the following form, that it has a period. So what that
+means is that there's an unknown period s, so that everybody after s steps gets
+the same value. So there. So, function is like this and then everybody after s
+steps gets a different color. So, it is a period,  but this number s is not. So,
+you can think of this as a more general version of the Simon s algorithm where
+Simon was just pairing them and here what I am doing is that I am forming bigger
+groups, groups like these. All of these guys are assigned the same value, then
+the next group and the next group and so on. So, that is why we have to
+transition from binary to n, general, the null percent.  So,  And this is if you
+can do this, then we will show that you can factor numbers. Last time we talked
+about why factorization is difficult. We will come to that point again when we
+actually discuss Shor-Salvatore. It is the sort of in some sense,  final point
+of what we have been discussing all along.  So next week, I'll show you
+Shor-Salvatore and it will tell you how to factor.  Now, meanwhile, we have to
+develop some machinery. and this was quantum Fourier transform.  So this is
+analogous to the bit vector case. So let me quickly remind you where we were so
+that we are all in the same page.  So the idea was that n is some number.  So
+right now you can think of n as any number, but think of n as a power of 2. Why
+do I want to think of it as a power of 2? Because how do you represent these
+numbers? You represent these numbers by bits. So I want all bits to be used. So,
+think of n as 2 to the n. So, any number from 0 to n minus 1 can be represented
+using small n bits.  So, I will use notation like 0, 1, 2 up to n minus 1, but
+what they are really, the way you are actually going to represent them is using
+small n bits. So, that you will have small n qubits. So, each of them could be
+0, 1. So, that will represent a bit vector of length small n and so they can
+represent any number from small 0 to capital N.  So, that was fine and then we
+said that I want to define some new kind of vectors.  I want to define,  so we
+called it Fk. So, if you remember this was the definition,  these were the
+vectors which basically took some sort of linear combination. Let me show you. 
+So this was our quantum Fourier transform where we were saying that I want to
+have a new set of vectors, different basis. And the reason why we're going to a
+different basis is because just like the binary case where we were doing plus
+minus, this was meant to be analogous to that. We talked about roots of unity, 
+right? And after talking about roots of unity, we defined gas fields.  We
+defined these vectors, we called them F gamma, right? And f gamma is what is
+essentially just some in case of binary vectors, bit vectors we were talking
+earlier, what we were doing was we were looking at the good old vectors in the
+basis 0, 1 and just so where x was over all 0, 1 and bit sequences and we were
+attaching either plus or minus. So if you remember, we spent a lot of time on
+defining things like minus 1 to the z dot x. where z tells you which bits of x
+to mass or which bits of x to look at and you will get the parity of all that
+and so on and forth. So, this number, the way to think about this number is
+minus 1 raised to power zx is a root of z. And so last time we said that look,
+if I want to replace it, I want to replace it by more general root stability
+because we are not in the 0, 1 field now. We are looking at general root
+stability. This will become omega d zx or z was replaced by another rotation
+gamma. this was your new basis. So, this is where we were saying that look, I
+want to define these new kind of basis vectors.  And then,  so,  So,  this is
+where we were, so we define these vectors f gamma, we define these vectors f
+gamma sum over all bit vectors x and here you took x into gamma. So, instead of
+minus 1 raised to the power gamma x becomes omega to the x gamma and what is
+omega? Omega is the nth. So, its actual expression is e to the 2 pi i over n.
+So, if you want to it out even more explicitly, you can write out omega. to be e
+to the 2 pi i x gamma over n. So, let us have a sense of where we are.  So, we
+have a big matrix, we define a matrix which we called Fn, it is an n by n matrix
+and where the entries were just these values.  Entries were these values. So, if
+you have a row number x and column number gamma, this was omega to the x. So,
+first of all,  and maybe I think I will denote the rows by gamma and columns by
+x.  So, is a symmetric matrix and it is a huge matrix. All it is doing is
+storing roots of the matrix. Why are we interested in this? Because if you form
+this matrix,  f gamma can be written as the gamma, the gamma, row, row f gamma
+can be thought of as f n into this matrix. If you look at the column number of
+the row number gamma of this matrix, so it is a symmetric matrix, so does not
+matter whether you look at rows or columns. So, but if you look at a particular
+row of this matrix, then it is telling you exactly these positions.  So,  that
+is why I want to have a circuit, I want to have a program.  What it does is it
+takes a vector x. it takes a basis vector x. So, I will feed in a bit sequence
+and what it will output is a superposition of all the x vectors in the new
+basis. So, what it means is that if I feed you let us say 3, then what should
+come out is f. If I feed you 4, what should come out is f. remember what is f4?
+f4 is a linear combination of 0, 1,  all the way up to n times.  So, this is
+what this circuit is supposed to do. now the question is, is our choice of the
+character of n by nj the root of ntk that is for me to some other that. Well, as
+I said last time,  these are the only possible characters, they have to be root.
+that is a good question. But in general, you are dealing with some other field, 
+that's how we define this.  So this is where we are.  So what I want is let me
+show you the kind of circuit we looking at. Let me show you the final thing so
+that you get a sense of where we are headed.  So the final thing I want to
+output is something like this.  So what is this? This is the circuit.  And here,
+you will feed x. So for example, if you want to feed 5, then 5 remember is when
+I remove 3 bits,  so 5 would be 101. So, I will put 1 here, 0 here, so I will
+fill these 3 things here.  And what will come out here, now again out here is 3
+bits, 3 bits here.  So, what could come out is 0, 1 all the way up to 7. So,
+this will be some superposition of these things. So, what could come out is, 
+some alpha 0 times 0 plus alpha 1 times 1 plus alpha 7 times 7. So it will be
+some superposition.  And what actually comes out, if you feed in some, let's
+say, 5 here, what will come out here is going to be summation over k is equal to
+0 to 7. So superposition of 8 qubits. And here if you want to say k, then it
+will be omega to d. Because you're feeding in 5, so let's say you feed in 5
+here. what comes out is omega to the 5k. So, let me write it out explicitly. So,
+this is 1.  So, that is is clear exactly what we want. So,  plus omega 5 1 plus
+omega 10 2 plus omega 15 3 and so on all the way up to 7. So, omega 7 times 5 is
+35.  Now, because omega to the 5 is 1.  sorry omega to the again,  sorry omega
+is the nth root of infinity, nth root of infinity, omega to the 8 is 1. So,
+omega to the 8 is 1. So, many of these things can be simplified. Omega to the 10
+becomes omega square, omega to the 35 becomes omega cube and so on. But
+essentially this is what we want to do. So, I have filled in some number here
+and out comes a superposition. So, what is gamma 0, gamma 1, gamma 2 meant to
+denote gamma 0, gamma 1, gamma 2 are again 3 cubits.  Remember, you are feeding
+in a number from 0 to 7 and out comes the superposition of states, qubits, which
+could be in 0 to 7. So, to represent 0 to 7, you need 3 qubits. So, for example,
+if the output were suppose the output were just 3, then what will it mean? If
+the output is just 3, 3 is 0, 1, 1. So, this would be 0, this would be 1, this
+would be 0. Of course, output would be superposition.  I hope it is clear where
+we are headed.  You want a circuit where if you feed some x here, out comes
+something like this. In general, it will not be 5.  You feed in some number x,
+so 5 will get replaced by that number x, so omega to the xk times k. That is
+what happens. And it is analogous to what is happening in the case of bit
+vectors where omega was replaced by minus 1. So, this is the kind of circuit. I
+have not told you what the circuit is doing, but this is where we guaranteed. I
+hope this is clear why we are doing all this.  Actually what we are doing, I
+have not told you why we are doing.  So, note that several things, if I have n
+qubits here, they represent 0 to 2 to the n minus 1, so exponentially large
+number of numbers. So, if you want to represent from 0 to 7, you need 3 qubits,
+0 to 15, you need 4 qubits. So, in general, if you have n qubits, you have
+exponential number of states here. And similarly,  exponential number of sets
+out there. The circuit here will have size as we will see depending on small n.
+So, the circuit I will show you has size n square, small n square.  So, 
+exponential number of possibilities in the beginning, exponential number of
+possibilities at the end.  But the circuit has size small n square. And if you
+were to compute all the numbers,  or even if you have to write down all the
+roots of nth roots of unity, that will take you 2 to the n amount space, 
+because there are 2 to the n, small n amount of roots of unity here. So, you
+cannot even write down everything, if you have to write, you will take
+exponential space. So, if you are not using quantum computing to even write down
+all of these expressions,  we will take,  so if you wanted to write down the
+superposition, this will take exponential amount of space, because the
+superposition is going from 0 to 2 to the small n.  So,  and so any algorithm
+which wants to compute these values,  these coefficients, you be of exponential
+size. Whereas here, the idea is that it is only small n square space and time,
+you are able to compute these Fourier transforms. But the only catch is that you
+are getting a superposition.  You are not getting the individual amplitudes, you
+are just getting a superposition. So, all those 2 to the small n amplitudes are
+there. If you probe it, you will get something, but they are all simultaneously
+there, but it not like parallel function.   If you broke it once, everything
+gets destroyed. So I hope this point is clear. So that's where we are headed.
+And what we did last time was we wrote down this expression. So I want to go
+over this slowly again. So what's happening is you have a number x.  So you want
+to compute fn. What was fn? fn is just this saying that what happens to x.  So
+remember x has to, so x was in this example, for example, x could have been 5.
+here this would have been 5 omega to the 5 gamma. This is what you want to find.
+So, you want to build a circuit which given X outputs the corresponding basis
+vector. And this circuit Fn, if you want to write it in the form of matrix, 
+right, so if you want to write it in the form of matrix, we will write Fn in the
+form of matrix.  So,  the way I would write it as gamma X is omega to the X. So
+happens is that if you look at the column number x,  those coefficients are
+exactly this. So if you multiply this matrix by, let's say x was 5, then a
+vector which is, this is 0, this is 1, this is 2, this is 3, 4, 5, which is 1
+here, 0 over here,  you will get this column.  So I have a, I want to circuit,
+which given x outputs this. I hope this point is clear. Now what I want to do
+is,  and this is the main observation, once you realize this, you can build a
+circuit for this. That is why I taking so much time to explain this.  What you
+want to do is, remember there are small n qubits sitting here. So what you want
+to do is you want to decompose this into product of, into tensor product of
+individual qubits. So this is a one qubit tensor, one qubit tensor, one qubit
+tensor. So let me do an example so that it will be clear.  what we are doing. 
+So let's say, let's fix x. Let's say we are n is three bits, this one is three
+bits. And so what you want is you want to say that fn x is equal to sum over all
+gamma. So I'm rewriting this.  This is what you want. And gamma will be varying
+from zero to seven. Now what I will do is I will write gamma as a number. So I
+will write gamma as a three bits sequence, gamma zero, gamma one, gamma. Note
+that this is the most significant.  So gamma can be written as 4 times gamma
+naught plus 2 times gamma 1.  So that is what we are doing. So if you look here,
+I am writing gamma in the bit representation.  So far so good.  So now let us
+substitute this here. So what does it become? This becomes gamma is equal to 0
+to 7.  omega to the 4 gamma naught x times omega to the 2 gamma 1 x times 2 and
+this again I can write it as gamma 1 gamma 2. I can write it like that. And this
+is again this summation I am just essentially saying that you know gamma 0 gamma
+1 right gamma 0 could be 0 1 gamma 1 could be 0 1 gamma 2. So far so good.  So
+how many combinations there are? There are 8 possibilities here. And what is the
+coefficient of gamma 0 gamma 1 gamma 2? is know this is exactly the function.
+Now what I want to say is that this is exactly and this is the main crux of the
+observation. This is equal to I can separate it out into three products. So I
+can separate it out into something for gamma 0,  some gamma 1, some for gamma 2.
+This is the main observation if you have to understand.  So why?  So there are
+eight terms here. Now gamma 0 is 0,  this is 1.  And when gamma 0 is 1, this is
+1 if gamma 0 is 0 and it is gamma to the 4x if gamma 0 is 1.  So, this I will
+write as 0 plus gamma to the 4x. Now, this one here again I can write as 0 plus
+omega to the 2x 1 and this one here I will write as 0 plus omega to the  just x
+times. So let's see, when you multiply this side, you will again get 8 terms.
+Why will I get 8 terms? Because there are 2 possibilities here, 2 possibilities
+here, 2 possibilities here. So if I ask you, for example, what is the
+coefficient of 0, 1, 0 when you expand the right hand side here? When you expand
+the right hand side here, if I say 0, 1, 0, what do I get? 0 here, 1 here and 0
+here. So what will you get? You will get only omega to the 2x,  because the rest
+will be 1. And if you look at the left hand side, That is also exactly the same
+thing. Why? Because if it is 0, 1, 0, then gamma 0 is 0, gamma 1 is 1, gamma 2
+is 0, so exactly the same. So here also the coefficient of 0, 1, 0, on the
+left-hand side will be omega 2, 2, x. So you can see that beta, they are the
+same things. So all I have done is just separated these eight terms. I can
+express it as product of three different terms, one for gamma 0, one for gamma
+1. So this is for gamma 0. So, why does ket 0 does not have a coefficient? 
+Well, what does not have a coefficient means is 1 because when gamma 0 is 0,
+gamma 1 is 0 and gamma 2 is 0, all 3 are 0, what do you get? 1, omega to the 0
+is 1. So, both sides you get 1. So, that is what exactly your assumption is
+absolutely correct that look omega to the gamma 0 or omega to the gamma 1 or
+omega to the gamma 2 is 1 if these are 0. So, that is why when I write 0 here, I
+do not put anything in front of And when I put right one here, I replace that
+gamma by one and right right. So I can express it like this.  So what is going
+to happen is that if you want to know what gamma 0, gamma 1, gamma 2 are, you
+can sort of look at just each of these expressions separately.  So I hope I
+answered that question.  So let's see some examples. So once this is clear, 
+then rest will be very easy. So this is the only thing you have to understand
+before we build the actual setup. So this is, let me just do this again. So
+what's going to happen in general n, not 3 bits, n qubits, well gamma will be
+written like this. So in front of gamma 0, I'll have 2 to the n minus 2. That is
+why I get 2 to the n minus 2. In front of gamma, you have 2 the n minus 2, so I
+have 2 to the n minus 2, exactly like before. So this will be a tensor product
+of small n qubits. So each of this is one qubit. gamma 0 correspond to 1 qubit,
+gamma 1 is 1 qubit.  So, any questions then I can take those otherwise I will
+just show you what the final circuit is. So, once we have this, let take an
+example. And remember gamma to the n is 1 and n is equal to 2 to the power 1.
+So, that is why I have written gamma. So, what is this component saying? So, let
+us look at the first coefficient here.  For example, here this was the omega to
+the 4x. Now, how much will be omega to the 4x? So, let us do this.  So, omega is
+the, so I am taking the example of 8. So, omega is the 8th root of unit.  So,
+how much is omega to the 8? Well, that is 1. How much is omega to the 4? That
+will be minus 1. Why will it be minus 1?  Because I mean, what we are thinking
+is omega to the 4, if you square it, you get 1. So, omega to the 4 should be
+minus 1. It cannot be 1. So, it has to be minus 1. That is one way of thinking.
+other way is that this is e to the 2 pi i by 8. So, if you raise it to the power
+4, this is omega. So, omega to the 4 will be this raised to power 4. This is e
+to the 2 pi i by 2, which is e to the pi i, which is cosine of pi plus i times
+sine of pi. If you know sine of pi is 0, cosine pi is minus 1, so you get this. 
+in general, omega to the 2 to the n minus 1 will be minus 1. So, omega to the, 
+is in general omega to the n is 1. So, omega to the 2 to the n is 1.  So, if you
+half it omega to the 2 to the n minus 1 which is half of capital M.  So,  why
+are we saying this? The reason why we are saying this is that if you go back to
+this expression,  then this quantity here, if look at this quantity here, this
+will be minus 1. So,  this can be written as, this can be written as minus 1
+raised to power x.  So, this is written as minus 1 raised to the power x. Now,
+what was x? x was,  think of x now. x is something like let say x2, x1, x
+naught. So, I writing x naught in the opposite way. That is the only catch. So,
+the expression is simpler. When I write gamma, I will use gamma naught to
+represent the first bit most significant and so on. But when I write x, I will
+write in the opposite way. So, what is x? x is x2, x1, x naught. So, what is
+minus 1 to be x? So, this is x naught plus 2x1 plus 4x2. So, when you raise
+minus 1 to the x, what happens? These are even numbers. They will become 1 to
+the same as minus 1 to the x.  So, see what has happened. What has happened is
+that gamma naught,  this was a 0 plus omega to the 2 to the n minus 1,  1, this
+is what it was by root 2 and this we are saying is equal to 0. plus minus 1 to
+the first bit of x not only 1. So, how will you get gamma naught from x? Well,
+all you have to do is to just look at x naught and apply the Hadamard transform
+here, you get gamma naught. This is exactly Hadamard transform.  If x naught is
+0, then you get 0 plus 1. If x naught is 1, then you get 0 minus 1. So, it is
+exactly the Hadamard transform.  So,  the first bit gamma naught is just the
+Hadamard transform. It is just h times x. Now, let us look at the next one.  And
+what is that? And let us try to understand whether we can argue similarly.  So,
+note that gamma naught just depends on x1. So, what we will observe again, which
+will be national now, that gamma 1 will depend on x0 and x2. Gamma 2 will depend
+on x0, x1, x2. So, let us write down the expression for gamma 1 and see what it
+is.  So,  well,  what was gamma 1? So, if you remember, this was 0. plus omega
+to the next root of unity, so not 2 to the n minus 1, but 2 to the n minus 2
+times x. Now, again, you expand this.  So, let us again think of x as x2, x1,
+x0.  So, when you write it like that, what happens is,  this is x0 plus 2x1 plus
+2x, 4x2. And so, let us look at and see what this expression means. when x is a
+transpose.  So what is omega to the 2 to the n minus 2 times x? So if look at
+the exponent, this becomes omega raised to the power. I will just substitute for
+x this bigger expression. So see what's happening.  This 4 value multiply with 2
+to the n minus 2, it becomes 2 to the small n. So this becomes, let me write it
+down. So 2 to the n minus 2 times x0 plus 2 to the n minus 1 times x1 plus 2 to
+the n times x2, which I can express as product.  So, omega to the 2 to the n
+minus 2 x naught times omega to the n minus x1 times omega to x2. Now, omega
+raise to power 2 to the n is 1. So, this term is 1.  now you can see what is
+going on.  If I were looking at gamma 2, I will only be interested in x1, x2,
+the rest will be. Now, what are these two terms here? The first one looks
+exactly like this. So, this is minus 1 raise to power x naught. So, is exactly
+like applying sorry x1 not x1. So, what you are going to do is you are to apply
+Hadamard transform again to x1.  Now, what is this thing?  Now, this is somewhat
+mysterious. This is if you look at omega to the 2 to the n minus 2, what is
+omega to the 2 to the n minus 2? Well,  this is if you simplify this, this will
+turn out to be e raised to the power something. Why?  because let us do this. 
+So, omega was e to the 2 pi i by n into the source omega and you are raising and
+n remember is 2 to the capital small n. So, when you raising omega raised to the
+power 2 to the n minus 2 what happens is that this becomes 5 because 2 powers
+can remain. So, that is what it is. So, this is e raised to power 7. So, that is
+a notation e to the pi I theta x is kind of rotation gate by theta. So, this
+says, what does it say? It says that rotate x naught by some angle,  rotate x
+naught by some angle and this one says that raise x1 to the power of n. So, let
+see what this means. So far so good. And you know can look at the more general
+expression of gamma 2, gamma 3, you can write it down, but we will come to that
+in a minute. But you will understand what is going on once you understand gamma.
+So how does that build a circuit? It says that if X naught is 0, if X naught is
+0, it's exactly minus 1 less per X. It's exactly minus 1 less per X. And if X
+naught is 1, then what we are doing? We are multiplying by this phase.  So this
+is what it is. So it says that, so let me show you the circuit. So what is going
+to happen? So gamma naught, as we saw, just applies Hadamard to X naught. That's
+all it is.  So we saw that. What happens to X1?  Just like before,  apply
+Hadamard. So at this moment, what do you get? get the second bit becomes 0 plus
+minus 1 to the x1. So you get this minus 1 to the x1. So the effect of minus 1
+to the x1 is already there. Why? Because that's what exactly Hadamard gate is. 
+If input x1 is 0, you get 0 plus 1 by e to 2. If x1 is minus 1, you get 0 minus
+1.  So you get this factor here, the first factor. The question is, how will I
+get the second factor? second factor depends on X naught. So that is why the
+circuit is like this. It says that if X naught is 0, do not do it. So it is a
+control. So if X naught is 0, do do anything. If X naught is 1, what you are
+going to do is you are going to apply a rotation gate here. What is the rotation
+gate? Rotation is e to the 2 pi i by 4. How much is this angle? This is e to the
+pi i by 2. And if you write it down, this is  sin pi i, this is sin pi by 2 plus
+i times cos cosine pi. So, this becomes 1, so we will see cos pi.  So, this
+should have been i just plus 2 pi i, is not pi 4,  pi i by 2.  So, this should
+be i, this should be i,  cos pi by 2 plus i sin pi by 2. So, this is that is why
+this R2 is 1 i. So, this is the gate that you want to apply.  So, what does R2
+do? R2 says that if this is 0, do not do anything. If this is 1, then you
+multiply it by i. Why am I multiplying by i? Because e to the 2 pi i x naught by
+4 is equal to i x naught by x naught.  So,  this is implementing i raised to the
+power x.  So you multiply it by i is for x naught. How are we multiplying? We're
+saying that look, if x0 is 0, don't do it. This is a control gate. If x0 is 1,
+this is the gate R2. What does R2 do? It says it multiplies by i. So it rotates
+when we do this. So let's see what happens. You feed in here. So this is x1. And
+x naught could be, let's say, alpha 0 plus beta 1. Let's say. That's what x
+naught is. What will come out?  Well, if you are in this case, nothing will
+happen.  You get whatever you want. If you are in this case, then what happens
+in the coefficient of 1 1, you will get minus 1 to the x 1 and multiply by minus
+pi i, which is what you want. is exactly what you You want to multiply by two
+things. This one is the usual Hadamard gate and this one is one if x 0 is 0,
+otherwise some sort of a rotation if x 0 is 1. So that is why I have put a
+control gate in this gate. How did I get 2 pi i by 4? Okay, good.  So let me do
+this calculation more carefully.  So, omega to the n is equal to 1.  So, the
+question we are asking is what is omega to the n by 4 and I want to clear this
+is equal to i. Why is it equal to i? So, let us see.  Omega to the, what was the
+definition of omega? is e to the 2 pi i by kappa, that is what omega is. So,
+omega to the n by 4 will be n cancels out. So, this is 2 pi i by 4, this is e to
+the pi i by. Now to the i theta is cosine theta plus i sin. So, this is cosine
+of pi by 2 plus i times, this is 0, this is 1.  So far so good. And what we
+looking at e to the 2 to the n minus 2, which is exactly omega to the n.  So, n
+minus 3 is rotate by 180, n minus 2 is rotate by 90. So, you can imagine what is
+going to happen.  So, n minus 3 would be,  it would not be rotation by 60
+degrees. Let us do that. What is omega to the 2 to the n minus 3? This is omega
+to the n by 8.  So, this is e to the 2 pi i by 8.  So, this is the rotation by
+how many degrees? Pi i by 4, 45 degrees.  So,  you will have to design a gate
+which rotates by 45 degrees. So, let me show you that.  So, I hope everybody is
+with me here so far. So, what will happen for,  so let us just check.  Let us do
+a sanity check here. So let's do a sanity check. So suppose x is equal to 1. So
+the input here is 1.  Let's go slowly and let's make sure that we understand
+this gate. If you understand this gate, then the next one will be exactly the
+other one of this. And then you will be able to the entire structure. In fact, I
+won't even show you the entire structure because it will be obvious how it will
+be. So x is 1, which means that this is 2 bits, right,  Sorry, not binary, but 2
+qubits. So, it is small in these two. So, this can be written as 0, 1. So, this
+is 0, this is 1.  Now, what will happen?  Gamma 0 will be just 0 plus 1 by 2.
+Why?  Because 0 just passes through Hadamard gate, that is what you get. Now,
+what happens to 1? Let see. So, here you will get, because it is 1, this will
+become 0 minus 1 by Now, you will apply this controlled R2,  but because it is
+0, 0, nothing happens. So, out comes 0 minus 1. what is the outcome? The outcome
+would be,  so sorry x1,  I so sorry, I wrote the opposite way. Sorry, this is 1,
+this is 1, x0, x0 is 1.  So, let me just repeat this. So, this will be gamma 0
+will be 0 minus 1 by root, sorry. And because it is,  so this is 0 plus 1 by
+root 2. Now, what comes here? what comes after r2 because r2 is x0 is 1, r2 will
+act and it will rotate by i.  So, what comes out it will not touch 0, but the 1
+will get rotated by this is from 0 plus i times.  So, this is what gamma 1 will
+be,  this is what gamma 0 will be. So, what is the actual qubit? The actual
+qubit would be this tensor with,  so this is gamma 1 tensor with gamma 0. will
+be that. And you can expand it out, you can expand it out as 0, 0. So you will
+see that the coefficient if I take half outside, this is 1, then 0, 1, 0, 1
+coefficient will be minus 1, and 1, 0 will be i, and 1, will be this. So that's
+what. And that's what you're supposed to get.  Why?  Because the coefficient of
+k here, where k can be any number from, now you will think of 0, 0 as 0. 0 1 as
+1, 1 0 as 2 and 1 1 as 3. So I can rewrite this as, let me rewrite this as a
+half times 0 minus 1 plus i times 2 minus 3. Why is this okay? This is okay
+because I wanted the coefficient of k to be omega x is 1 here to omega 2. And
+let us check. This is the 0th root of unity.  Omega square is minus 1, omega
+cube is Omega is omega to the,  so okay,  so one zero, I'm always messing up
+because this is gamma one and good. So gamma one, see this is where I messed up
+because gamma zero was supposed to be like gamma zero. So this was meant to be,
+right, so this is meant to be, I should have written this in the opposite way.
+So this should have been one, this should have been one.  So let me correct this
+actually. that does not confuse you, it be correct.  So, gamma is written as, so
+x is written as x0 x1, gamma is written as gamma 0 1. So, the output is 0 minus
+1 by root 2 tensor 0 plus i 1, this is one.  So, this is 0 0 plus i times 0 1
+minus 1 0 plus 1 1. And now this is okay. This is meant to be one, this is meant
+to be two, this is meant to be zero. And you can see that the coefficient of k
+is exactly omega. So this is the fourth root of reality. This is the, this is
+omega, this is omega squared. All right.  So I hope this is clear, right?  So
+the only catch is a bit confusing thing is that you know, you write x, you write
+x zero here, you write gamma here. It just makes the circuit look simpler.
+Otherwise you will have to interchange these two things. Make it more. So,
+otherwise, have to write apply a grid here which interchanges these two bits.
+So, that is why people write it like this, it is simple.  So,  now we can write
+down the next one.  So,  as you can see, this is the final output and the
+coefficient of gamma is omega to the gamma.  X is 1 here, so it is omega. And
+you can try with other examples also. So, you can try with,  but what is really
+happening is that for x1 you have to apply two plates here. So, now you can see
+what is going to happen for in general. In general gamma 0 will look like just
+before, gamma 0 will only depend on x0, gamma 1 will depend on x0 and x1 the way
+we have described here, gamma 2 will depend on x0, x1, x2. Now how will this
+look like? This will look like exactly this, that coefficient of 0 will not
+matter at all, coefficient of 1 will have three things in minus 1 to the x2 is
+exactly like before, 1 to the x1 minus 1 to the x2. And then there will be a
+term for x1, there will be a term for x2. So let see why it is like that.  So
+now, why did we have all this here?  How did we get here?  So let us go back to
+our expression. Our expression was with gamma 1, it was omega to the 2 to the n
+minus 2 x. So with gamma 2, this number will now become omega to the 2 to the n
+minus 3x as we have already observed.  So, and where are these coming from?
+These are coming from, let us go back one more step.  So, if you look at this
+formula, so I am trying to generate gamma 2.  So,  now we just hold on, I will
+just finish gamma 2 and I will answer your question.  So, what is happening with
+gamma 2? is again 0 nothing happens, but a coefficient of 1 becomes omega to the
+2 to the n minus 3 times x.  And this is same as omega to the n by 8 times x. So
+if you multiply x by n by 8, so what's going to happen? Well, let's set it down.
+ So you're trying to figure out omega n by 8 into x. So this is omega to the n
+by 8, x0 plus 2x1 plus 4x2 plus 8x3 and so on.  Now what's going to happen the
+moment you enter 8x3, 16x4? all of them will become 1. So, this will become
+omega to the n by 8 x 0, omega to the n by 4 x 1, omega to the n by 2 x 2. So,
+just like before, this will become minus 1 to the x 2, this will become i raised
+to power x 1, this will be again as you said 45 degrees, so e to the 2 pi i by
+4. So, this was rotation by 45 degrees, this is 90 degrees and this is 180
+degrees.  So, So x2 is feeling exactly what x1 and x0 were feeling earlier.  So
+what's going to happen is you will have three terms here.  So x2 is exactly
+going to feel minus 1 less to power x2. This will be i less to power x1. And
+this will get rotated by 45 degrees. So e to the pi i by 4 times x. So this is
+what you get. And what is the how does the circuit look like? Circuit looks like
+this. So let's see what the circuit is doing So the circuit is saying that look
+if you're to apply start with x2 So this piece the upper piece remains unchanged
+nothing happens. What happens to x2? This one is going to raise minus 1 to the
+x2 That's the hard amount gate. So after this you get 0 plus this times 1. Now
+what does R2 do? R2 says that it's a control gate again. If x1 is 0 then don't
+do anything.  So if x1 is 0, don't do anything. Otherwise, you multiply it by i.
+So that's what it's doing.  It's exactly the same gate R2 that you had built
+here. So the same gate R2 gets the same.  So this is again a controlled gate. So
+if x1 is 1, then multiply by i. And that's this gate. What is the gate R3? R3
+rotates when 45 degrees. Again, it's a controlled gate. If x0 is 0, don't do
+anything. x1 is 1, then you multiply by this factor. So, that is what it is. So,
+R3, how does R3 look like? It will again look like if you are 0, do not do
+anything. If you are 1, then you will rotate by e to the pi n. So, it is again a
+rotation. So, not so good. And now you can imagine if you have x3, it will
+followed by 4 gates. Gate number 1 will be rotation Hadamard gate, rotation by
+180 degrees, 90 degrees, 45 degrees and then 0.5. So, this is the entire
+circuit. So, as you can see, it a very simple circuit and has a very nice
+recursive structure to it.  And how many gates are we using here? Here we are
+using 6 gates. If there were n qubits here,  how many gates will I use? In the
+last row we will use n gates, n minus 1 gates, n minus 2 gates and so on. So,
+the number of gates will be 1 plus 2 up to n, which is order n square.  So, the
+whole circuit will take big whole square gates.  So, the question about why does
+capital N have be like power of 2 as you can see, I want to exhaust all
+possibilities here. If n is like 12, then if I use 4 qubits, some of these will
+be left out and it not clear how to deal with that.  So, you can think about it,
+but those will be more complicated. It can be done, but those are more
+complicated. So, this is how X3 will look like. As you can now see,  this is
+Hadamard, this is rotation by 90 degrees, rotation by 45 degrees and rotation by
+22.5 degrees. And each of them is a control gate because if x0 is 1, only then
+you want to apply the corresponding gate.  So, if you want to compute gamma 1,
+gamma 1 depends on just x1 and x2. Gamma 2 depends on x0 exponential. The only
+thing is that, just remain that the mistake I made was that while thinking of
+gamma here, it is in the gamma 0 is the most significant bit while x0 is the
+least significant bit. I am just going to write it like that. does not make any
+questions. So this is entire set. So I can compute, this is called quantum
+Fourier transform. And what it is doing is that it creates some x, it is
+outputting sum over all numbers k 0 to n minus 1 k, whereas the amplitude of k
+is omega to p, gamma x, or kx. k or gamma x, I am using interchange. And exactly
+if you remember the binary thing and coming back to it, this would have been
+minus 1 k dot x,  dot would have been the xor kind of, you think of it as bit
+vectors and take it xor, whereas here they are actual multiplication. So, you
+can see there is a nice pattern and you can sort of replicate the same pattern.
+Where are we heading? Good.  So,  what I want to do is,  I mentioned this in the
+beginning,  reason why I am to do this, I show you one application today.  This
+is called a phase estimation. the place here we are headed is,  if you look at
+the Simons algorithm,  Simons algorithm said, what was the problem there? The
+problem was that you form these pairs of inputs. So, this is all n-grid strings
+and you had these pairs of inputs. And the pairs and the property that the
+function value was the same for these two, and then there was some other pair, 
+let say some other pair here, some other pair here, and the function value was
+same for them and so on.  So, the function value split and now what we are
+trying to do now is we are trying to, just give me a second, me just come to the
+right. So, is very important to understand,  so this is the example I was
+showing. that in the Simon's thing,  you had pairs. So this is one pair, and
+this is another pair,  and so on. And so you're dividing the input into these
+pairs.  And on pairs, the function takes the same value. On distinct pairs,
+takes a different value. What if I had a more general question? So what if the
+function divided the input into not pairs, but let's say, templates? So three
+guys, and there's an unknown shift s. So, 0, s and 2s they get the same value in
+general,  l, l plus s and l plus 2s they get the same value.  But instead of
+triplet you can imagine 4, 5 something like that.  And so in general there is a
+shift,  so the way we thinking is that there is a shift,  unknown unknown shift
+s and everybody who is shifted by s units gets the same function.  So we're
+trying to generalize assignments to a case where it's not pairs, but it could be
+triplets of groups of four or five. While we are doing this, you will see that
+once you can do this, you can factor. So that's why we are doing this.  So then
+you have to extend whatever you are doing with binary. So from binary, have to
+move on to non-binary case. So what we're trying to do here is that earlier we
+were dealing with binary case. Roots were plus minus 1. I am trying to extend
+this to from plus minus 1 to general good supply because that is where if you
+can, as we saw the Fourier transform allows us to find these periodic
+structures. So, these periodic structures are more complicated, then you will
+have to deal with general good supply. So, if you think a little bit about it,
+not much has happened since our last discussion. All that has happened is that I
+have replaced minus 1 plus 1 by general good supply. other than that I have not
+done anything at all.  So,  now, for general it was just Hadamard transform
+because there can be only two roots of unity, but here there can be multiple
+roots of unity, capital and root. So, that is why I have to deal with all these
+circuits. I hope that partially answers your question. It is not meant to answer
+your question completely because,  till we see some more examples, we will get
+answers.  But this is a canonical example.  So, you have an array.  large array,
+ the size of the array is capital N, exponentially large array.  You cannot look
+at any array. But I tell you that there is an unknown s so that if two guys are
+different by s, they get the same function value, otherwise they get different
+function values.  So two guys which are separated by multiple of s, s, 2s, 3s,
+4s, all of those guys get the same function. So we can imagine that this is an
+array and then I partitioning it by the offsets of s. And the question is what
+is s? Again, it is a very nice periodic structure of this function.  And so you
+can again use the Hadamard transform that we were doing, but now we have to do
+quantum Fourier transform. Those of you who know a little bit of Fourier
+analysis,  you will realize that Fourier analysis is exactly supposed to give
+you the periodic structure function, tell you about the period. Question,
+Sophal? So this is the pattern that we have been building.  Well,  by only way I
+mean that this is the only way we can efficiently find this shape test. Hold on.
+ Otherwise,  we can discuss if you have some other ways in mind.  So given n, I
+don't take n amount of time. Of course, I can scan the whole array and check
+this.  I don't have any one. n is exponentially large.  Just like if you recall
+Simon's algorithm, if I say that what's the only way of doing it. Classically,
+the only worst way to cast 2 to the n by 2 time. Similarly here, in some cases,
+this will be the only way as well. So now you can generalize the circuit. I
+won't draw this for you, but you can already see where this is going.  And in
+general, will have n square gates.  So the quantum Fourier transform takes
+exponentially fewer gates than the classical transform. Why I think
+exponentially fewer?  Because n is a very large number, right? But your circuits
+are small n. this is very important.  The quantum Fourier transform does not
+tell you omega to the x into gamma for all x and gamma. There are lot of numbers
+here, n square numbers here. It does not tell you all those numbers.  It just
+gives you some superposition. Now, how do do the inverse?  What does the inverse
+mean? Inverse means that,  pictorially it means that if I gave you these guys, I
+want to get these guys here. I want to go in the inverse direction. And if I
+imagine all f2 is to just reverse this circuit. So if you wanted to go in
+reverse, I will replace the x's and gammas by each other. So I just reverse this
+circuit. I will start from here and end.  So the input output just has to be
+reversed. So the same applies for the reverse. So if I gave you something like
+some linear combination, so what does that mean? What I want is that if I give
+you k is equal to 0 and minus 1 omega to the kx, x, I want to get x, the
+reverse. And last time we also saw what reverse means. How do you do the
+reverse? The reverse of this is,  if you want to go in this direction, then if I
+give you a number gamma here, the reverse is just sum over all x here, x and the
+coefficient here will be the negative minus So, you replace omega to the gamma x
+by omega to the minus 1 x. That will be the reverse operation. Why? because if
+you look at the matrix Fn,  last time we showed that it is reverse.  All we have
+to do is to take the conjugate of each entry of Why is that? Because Fn we saw
+is a utility matrix. We call also that the hyperpropagic. So reverse is also
+exactly the same thing. It is just this. So no change whatsoever. So you can
+also build a circuit to compute the reverse. And reverse is just the conjugate
+transpose. So this is called a reverse quantum property transpose. So if you
+want to see the circuit, Let me show you the circuit here.  I think I have drawn
+it for just 2, 1. This is the reverse.  So,  this is undoing the, if r theta was
+e to the i theta, then this is the e to the i minus theta kind of undoes it. It
+is the conjugate transpose. So, this is what the rotation with the conjugate
+means.  So, all I done is reverse that circuit. Questions?  Okay, good. So now
+let us look at the first application of all this. So this is, so yeah, so good.
+So extremely good question.  So you are saying that, I have to design the
+circuit e to the,  I was rotating by 180 by 90, then 45,  then 22.5. And where
+does it end?  If I have to rotate by a very small angle theta, what happens? 
+So, after 5, 6, 10 qubits, this will be a very tiny number.  So, in hardware,
+this can be implemented.  So, you can show that any rotation can be implemented
+with a small number of classical gates. So, this is something, is a universal
+theorem, which says that no matter what kind of a unit transformation you want
+to compute, I can approximate it very well by just classical gates, diffulgates
+and symbol. gates and so on so on. You need a small number of those. You will
+not get exact. You will have some small amount of error, but those errors can be
+fine. So, here I am assuming that you can implement all those R3 algorithms. So,
+when you write a simulation, then you can assume that you have access to all of
+these gates, but in practice, this is one of the challenges. But it can be shown
+that any rotation can be good. That is an excellent question Ash. Any other
+questions before we move on?  Let us get to first application.  Let us step back
+and let us just summarize what we have. What we have here is a circuit where the
+circuit what it does is if you feed it x, it outputs a superposition over all
+gamma of omega to the x gamma. This is a circuit. And this could be plus if it
+is fn. If you reverse the circuit, that is you take the reverse of that circuit
+this omega dot x comma becomes minus x.  So, both of these circuits, so both of
+these circuits I can build and they can be, they are very efficient because if
+you have n qubits here, then this is off-size. So, this is where we are. And so,
+this is the only thing you have to remember from what we have done. So, I have
+showed you that this is called quantum Fourier transform and you can build
+circuits which sort of rules. And it's a fair question that in practice, can we
+bring these things?  And in practice,  people, there are lot of constraints. 
+Because as one of you pointed out,  r theta can become very small. Theta can
+become very small. Can they do that?  So that's again something that can be
+built.  Then as the number of qubits increases, what will happen that they will,
+ because these are CNOT gates,  they are. coupled with each other.  One qubit
+affects the other qubit and then lot of qubits affecting each other. These are
+where the challenge is like.  So how do you build these things in hardware, 
+actual hardware? This is where state of the art is.  So in fact, if you look at
+the current state of the art, something which gives you 10 qubits,  which are
+pure qubits, which are correlated with each other, that's already quite, you
+know. quite something. I mean, if you look at what IBM says, it says that it
+will give you something like 100 qubits. But all those 100 qubits are not
+usable. They need to do some error correction because of various aspects. So
+maybe you get about 10, 15 actual qubits to work with. That's the state of the
+art.  The question is, I have read it out that QFT achieves an exponential speed
+up over the classical fast Fourier transform in terms of gate count. Yet we
+cannot really read out the full Fourier transform. because measurement collapse
+in the state.  exactly.  So excellent point.  So what use is all this?  It's
+like you have this very nice thing. have all their exponential number of terms
+here. So what? And what do I do with it? If I measure it, all of them have an
+equal amplitude. Suppose I want to measure this. What could happen? All of them
+have equal amplitude. I get nothing out of it.  So the only thing which has
+happened is that they have different phases, but I have to make use of these
+things. Good. So with that,  let me show you the first application.  The first
+application will be useful later on. It's a more abstract application.  But
+later on, we will see that this will get used later on also.  But the second
+application of this thing would be factoring numbers. So which is where we are
+headed.  So far we are here.  So let's move on.  So, now let us recall what
+phase feedback was.  Phase feedback said that if you give me a function fx,  it
+is a Boolean function, it takes an n bit string and outputs 0 or 1.  So, what we
+did was we created these states where I was able to convert this 0, 1 into plus
+1, minus 1. I was able to create states like this. So, this is what we called a
+phase feedback.  Now, I'm going to write it in a slightly different way. And let
+us remind ourselves about this notion of eigenvalue and eigenvalue.  So this
+will be useful. And let me go one step further. How did we create this? How did
+we create this? What was the idea? The idea was that you start with xn minus.
+You start with xn minus.  And you had a gate. what will that gate do? Well, that
+gate will give you, if you remember, we got something like fx x minus, this is
+there,  this is how this is what we eventually got.  And the role of minus was
+very important.  So the second,  what I mean, this was eventually this would be
+thrown out, this was not being used as such, but that minus was very important
+in generating this minus 1 to the x. So,  let's see what we want now.  And what
+is the way to think about this? So,  now let's say that I want something more
+general.  So,  what is the more general thing? What I want is,  so if you x
+gate, what was x gate? x gate was 001. This was the x gate.  Now, and x had
+eigenvalues. So, what was eigenvalue and eigenvector?  So,  eigenvalue of x and
+eigenvalue of, now let us remind what eigenvectors eigenvalue are.  So, remember
+something is called an eigenvector that if I apply x to v,  it does not change
+direction. So, if I apply x to a vector v, it stays along this direction, could
+reverse, but it does not change its direction. So, that is called an
+eigenvector. An eigenvalue is something what is saying that by what factor is
+important. Suppose x of v is equal to phi b, then phi will be called the and v
+will be called the eigen. And we saw that, I will do this again for you, that
+what are the eigenvalues and the eigenvectors of x.  Now, I will just write it
+down for you.  So, x times 1, 1 is 1. But x times 1 minus 1, it flips the two
+bits. So, a and b, so if you really think about what x does, x to AB is equal to
+BA.  So,  X clips A and B.  So, this will be minus of 1 minus 1. So, the
+eigenvectors of X are plus 1 and minus 1. So, plus 1 and minus 1.  These are the
+eigenvalues and the eigenvectors are 1, 1.  So,  what is happening is, so what
+is happening is,  so one way of thinking about phase kickback. So one big thing
+about basic fact is that you start with x and y and if fx is 0 then don't do
+anything.  Just output it. And if fx is 1,  what you do is you apply this gate x
+to y.  So let's see what happens.  So what will happen?  I mean just trying to
+recall to you. So suppose this was minus. Now, if fx is 0, nothing happens. This
+becomes x minus.  If fx is 1, well, what are we saying? We are saying that look,
+you apply this x gate to minus.  What would this x gate apply to minus?
+Remember, what was minus? Minus was the vector 1 minus 1. It was k. What happens
+when you apply x to minus? This is an eigenvector. This becomes minus.  So, what
+it is doing is it is placing a minus sign in front. It placing a minus sign in
+front if if fx is 1. So both of these can be combined to say that this is minus
+1 to the fx, x means. And that's how you get phase feedback. So what you're
+doing is you're doing a controlled application of xk. So one way of thinking
+about phase feedback is it's a controlled application of xk.  If fx is 0, don't
+do anything. If fx is 1, apply x to be second.  So what's the good? questions.
+So, now, so there was, so now this sort of clarifies why we were forcing the
+second qubit to be minus, because minus is an eigenvector of xk. So, there is
+nothing special about xk. So, let me now phrase this in a slightly different
+way.  And this will look a bit mysterious,  but hold on and we will try to
+understand this.  So, let us say, And we also try to recall a few things.  What
+was the unitary matrix? Let me just recall this in case you have forgotten. What
+is a unitary matrix? It's a matrix which does not scale the size of a vector. If
+you start with x and you multiply it with ux, the length of x does not change.
+That's what a unitary matrix is. So for example, the x-gate is a unitary matrix
+because if you apply it to a, b, this becomes b. So it's not changing the length
+of the vector. It's only reordering. Now if you remember in an earlier lecture,
+we said something about eigenvalues and eigenvectors of a unitary matrix. So
+what can we say about the eigenvalues of unitary matrix? So what can we say
+about the eigenvalues of unitary matrix?  Do you remember? So, can a unitary
+matrix have eigenvalue 2, why?  Because it is not allowed to, you cannot, 
+because then you are doubling the length.  So, what are the possibilities for
+the eigenvalues of the unitary matrix? It would be plus 1, plus 1 means that u
+of x is equal to x,  so ux could be minus 1, minus x, sorry, minus 1, what else?
+It could be any number which is of the unit circle. So, it could be any complex
+number of the unit circle. So, u of x would be alpha x, if that is the case,
+then alpha has to have length 1. Remember alpha is a complex number. Which
+complex numbers have length 1? These are the ones which lie on the unit circle. 
+So, alpha has to look like e to the 2 pi i phi, well, or i phi, right? I mean,
+we write it like that, but it has to look like e to the i.  Then that is the
+only option, because you know, this means that this is Sometimes people write it
+as e to the 2 pi i phi because you want to write it in terms of 360 degrees,
+multiples of 360 degrees. So phi is half means 180 degree, phi is one fourth, it
+means 90 degrees, is Sometimes people write also like this, but it very quick, I
+am not just kidding.  So eigenvalues of a matrix have to be root of sorry,
+should look like e to the i phi.  And the thing that happened about phase
+kickback was the eigenvalues of capital X flip matrix were plus 1 and minus 1.
+And this is why minus 1 was so useful in introducing phase kickback. So, now you
+can imagine that I can have another version here where I saying that look, I
+give you a matrix C.  I give you instead of X, I give you some matrix C. Now,
+just like x when it multiplied with applied to minus was minus negation of the
+minus qubit. Suppose u has the property that when you apply it to some qubit u,
+some state which is in state u, this becomes some e to the 2 pi i phi, this is
+the time of c.  So, e to the 2 pi i phi is a eigenvector of eigenvector. This
+could happen. So instead of x, remember x times minus is minus times minus. So
+I'm just making it more gentle. I'm saying it what if, so what if instead of x,
+I give you some u.  And just like before, just like you had a controlled x gate
+here,  suppose I had a controlled u gate.  What does controlled u gate means? 
+Controlled u gate means that if you, so this was ensuring that you  x to the fx
+applied to y. So here, what you will get is from C, so C could be 0 or 1.  So if
+C is 0, do do anything. If C is 1,  you apply,  you make it e to the 2 pi i.  So
+depending on whether the control bit is 0 or 1, you place my eigenvalue. This is
+exactly what was happening.  So earlier what was happening that if it was 0, 0
+was passing as it is. If it were 1,  So, this is sorry, if fx was 0,  what was
+happening was that nothing was happening. If fx was 1, you were placing a minus
+sign, minus 1 to the fx.  So,  this is exactly what I want.  So, what I want is
+to think of c as fx. So, if c is 0, do not do anything. If c is 1,  you do not
+place minus 1 here, you place the eigenvalue.  So, let us review this so that
+the context is clear and we are able to understand. So, first of all, let come
+back to what a unitary matrix is. Unitary matrix is a matrix which can only sort
+of change things where lengths do not decrease. So, it can rotate, can deflect,
+those kind of things. And lambda is an eigenvalue,  then if this holds, then we
+said that lambda has to be a root of x. We just prove this fact. And there many
+examples of unitary matrices.  So, for example, the flip gate X I showed you.
+Now, if I had S gate, which looks like this, this is also a unitary matrix, Y
+unitary matrix because it is, if you have a complex number alpha beta,  it is
+getting mapped to alpha into y beta. So, it is again not changing the not
+changing the length of the vector, it only multiplying phase by i. So, these are
+also arbitrary matrices.  So, for support, so all you can do, all arbitrary
+matrix can do to an eigenvector is multiply it by something which is on the unit
+surface by a complex number of length. Now, what is the problem we are trying to
+solve? The problem we are trying to solve is that suppose I gave you a unit
+matrix, I also gave you an eigenvector, I do know what the eigenvalue is. I do
+not know what phi is. I want to find out what phi is. I want to build a circuit
+which tells me what phi is. So this is called the phase estimation problem. And
+it will be at the heart of Shor s algorithm as we will see. So phase estimation
+problem says that I will give you a matrix U, unitary matrix in the form of a
+gate.  And I will give you an eigenvector, let say, but you have to tell me what
+the phase is. So for example, I give you X,  In case of X, you already notice
+either plus or minus 1, but imagine it was a more complex looking circuit here.
+So, this is some complex circuit U here. I tell you that I will feed it some U.
+I know that what comes out is e to the 2 pi i into U.  So, n eigenvector of U by
+i phi. Question is what is phi in a steaming? Why is this is an important
+problem?  We will see.  But at least the problem should be clear to you.  I have
+a circuit which applies u to it. Just like you have a circuit which applies x to
+it. So, what are the questions?  all I can do is just like xk, remember I could
+generate 0 minus 1 by root 2 if I applied 0 plus 1 by root 2 to an xk. And this
+was at the heart of phase take back. So, I am coming back to the same point
+again again. But so, what you can do is you can generate a state like this. So,
+you can do a control u operation. So, imagine that this is u, this is a qubit
+which is 0 or 1, let us call it x0, this is the control bit and this is whatever
+is feeding into u, some qubit u here and out front. So, this is how the picture
+looks like.  So, my job is to estimate the phase of u, the eigenvalue of So,
+this is a more abstract problem. So far we have been talking about period
+finding,  the Simon's problem and so on. This is a more abstract problem, in the
+sense that it deals with matrices and eigenvalues and eigenvectors, but you will
+see why it is so useful.  So, first of all, so the picture here is,  so this is
+the question that we are given. So, this is the problem, let me state the
+problem what it is. It says that I give you a circuit.  some circuit which
+implements you.  And what you can do is you can also use a controlled version of
+it. What is a controlled version mean? Controlled version means that I also
+allow you to have a control bit like this. So this is a control bit. Control bit
+basically means that if this bit is 0, do not apply. Whatever was here, it comes
+out of X without any changes. But if this bit is 1, what I want is you should
+apply. So this is what control. So this is what control u means. So control x
+would mean that if it is 0 then you apply x, it is 1 with x.  And this was very
+useful for us. Why was it useful for us? Because I could do phase kickback using
+a control xk. Similarly, this is a control uk. And I can also have u square, u
+cube, u to the fourth and so on by applying u multiple times. If I apply u two
+times, it becomes 1 square. If I apply u four times, it becomes 1 square. So
+once you have a circuit for applying you also have a circuit for you use perry.
+So all of these are given to you. You're also given an eigenvector view. So what
+does eigenvector mean? Eigenvector means that if I had supplied to you, you here
+and control bit was 1, what you would have got here was e to the 2 pi i phi.  So
+I have also supplied to you some eigenvalue. Your job is to find this
+eigenvalue. Note that this eigenvalue phi would be a real number. It can take
+infinite, could be for example, phi would have been root 2. So how would you
+output root 2? It could be infinite number of bits needed to output phi. So that
+is why you also specify that I only wanted to t bits of precision.  I do want
+the full thing. I only want to approximate phi up to t bits. Is the setup clear?
+ So let see how you will do this.  Before that, let me just give you some
+examples so that it is clear. So, for example, what will happen if I supply plus
+gate here, what will happen if I supply plus gate, what will come out? So, let
+us see what comes out.  So, when you had 0 here, so 0 tensor u plus 1 tensor u,
+why can I write the input like this because plus is 0 plus 1 there.  So, this is
+I am giving the control bit to plus, and the other one to i n, let us see what
+happens. Now in this case nothing happens, in the first case nothing happens.
+This comes out as it is. In the second case what happens? Well, you will because
+the control bit is 1, you will apply u to it. So, the first one remains
+unchanged and the second one you will apply u to it. But what is this? This is e
+to the 2 pi i phi times 1.  So,  So what has happened is that the face, this is
+like face feedback, the face appears in front of one. So this is what you get.
+So if you think about this, and then you can take u out,  u is common, so u
+comes out. So u comes out as it is, and then this.  So note that here you have
+added the face there. This is exactly what we were doing in face kick. So first
+of all, OK, so what happens now? What do we do now?  So what has happened is
+that if you start with plus tensor u,  the first qubit becomes like that.  So
+the phase appears somewhere. But this is of no use here.  If I apply it again, 
+if I measure it, nothing will happen. I'll get 0 and 1 equal probability. I no
+idea what files.  So where does quantum Fourier transform come into this?  So we
+will see. Before that,  let me ask you a different question. Suppose instead of
+a control u, you had applied, this is control u, suppose you had applied control
+u square. What would happen? What would you get? So if u times a qubit u is
+equal to some alpha times u, what will happen if I apply u twice? What if I
+apply u again?  If I apply u again, it is like this. So alpha comes out. is u
+times u is alpha square times u.  So what is going to happen is that if you
+apply u square, the eigenvalue squares,  eigenvalue squares, so alpha becomes
+alpha square. So all that is going to happen is that this will get squared.  So
+instead of 2, you will get 4 pi i phi, 8 pi i phi and so on. So what is going to
+happen is you can also generate something like 0 plus e to be 4 pi i phi or you
+can also generate something like 0 plus e to the 8 pi i pi and so on and so So,
+all of these you can generate. Is this clear? And what now, this should also
+already link up well here for you. Something similar was happening when we were
+building circuits for QFT,  2 to the n minus 1, 2 to the n minus 2 and so on.
+And this looks like something like that. So, this should already link up well. 
+It looks somewhat similar to what we have been doing already. And you will see
+that, yeah, indeed, if you sort of mix these up using a suitable quantum Fourier
+transform, you will be able to recover butterflies.  And I am thinking again, 
+why is it a useful problem? It looks like a very abstract problem, but this will
+take us a bit of exercise that how is this related to the factor principle. So
+far so good.  So the question is, how do you build this control u gate? What is
+a control u gate? Control u is that there's a control bit, which is 0 or 1, and
+there's a circuit u, and we supply some vector x, and the output is either u x
+or x, depending on the control bit.  So this is the challenge, depends on the
+actual application. This is something that you have to control. So for example, 
+if control x gate is C0 gate, Ctrl C naught gate is Tiffel gate, Tuffel gate and
+so on.  So, all of these are something that you have to provide something and
+this is where most of the work is. So, for example, let us take another example.
+Suppose u is the rotation gate. So, what does it do? It is e to the i theta 0 0,
+which means that if you supply it alpha 0 plus beta 1, what does u do?  0 goes
+as it is, the phase of 1 gets shifted by rotated by So,  if you supply me a gate
+like this for u, well, u square is just going to be a different rotation gate. u
+square will be rotation by 2 i theta and so on.  So, u raised to power 4 will be
+the rotation by 4 i theta and so on. So, all of these you can build, they are
+just single gate, single rotation gates.  And this is looking ahead.  What will
+u turn out to be for us when we actually apply these when factoring? this will
+be some sort of multiplication. So that is where we are and phase will turn out
+to something related to, so we will come to that. But if you want to intuitively
+understand what it is doing, it is trying to figure out some cyclic structure. 
+So phase estimation is to be clear what phase estimation is and what we are
+saying is that the controlled u gates is something that you So, let us be clear
+where we are so that,  let us step back.  So, phi is the face, phi could be any
+number.  Now, I can assume that, remember how are we writing phi, I am writing 2
+pi i phi, this is how I writing a number. Why did I write like this? One of the
+reasons why I write like this, and I could have just written e to the i phi, why
+am I writing in this strange format? The reason why I write in this strange
+format is because suppose phi was 5.1. say it is to say sec of i. So, then this
+will be e to the 2 pi i into 5 plus 0.5 and this will become e to the 10 pi i
+times e to the 2 pi i into 0.5. This is going to be 1. Why is it 1? Because e to
+the 2 pi i is equal to, we are rotating by 360 degrees.  So, e to the 2 pi i
+into 5, where 5 is 5.12 is same as when 5 is 0.5. means that you can ignore the,
+ignore the integral part of phi. So, phi can always be assumed between 0 to
+this, phi is between 0 to this. So, that is why people write it in this format
+because phi is telling you how much of 360 degrees are you getting, what is the
+phase. So, if it is phi is 1, is 360 degrees, if phi is 0 to 0 and any, so phi
+is always a thing,  is a decimal, 0.7. That is why we write it in this format, e
+to the 2 phi i phi. So far so good.  So let's say I write it in binary. I'm just
+trying to recall for you what binary notation in decimal is.  So of course, we
+know that 101 means 1 plus 2 times 0 plus 4. What does 0.101 mean? It's exactly
+the same thing. This means this is 1 by This is 1 This is 1 by  So, if I write
+0.101, what does it mean? It means half for this decimal, one fourth for this
+decimal and one eighth for this decimal. So, it half plus. So, in general, it is
+5 1 over 2 plus 5 2 over 4, 5 3 over 8 and so on. So, that is our meaning of
+decimal.  So, some more observations.  If you double a binary number, what
+happens? If you double a binary number,  it shifts.  It shifts one place to the
+left. So, 2, 5, 5 was 0.515253 in binary. If you multiply it by 2, it shifts one
+space to the left. So, 5 1 comes here. Now, as just said, you can ignore the
+integral part, you can ignore fiber. So, 5 becomes 5 2 dot 5 2, 5 3 and so on.
+So, when you multiply by 2, it same as saying that you can ignore fiber.
+Multiply by 4, you can ignore fiber. Now, why is this useful? This is useful
+because remember we just said that the eigenvalues, if this was e to the 2 pi i
+phi,  applying u twice is taking the multiplying by 4. Applying u four times is
+like multiplying by 4. So, what you doing is you are ignoring the bits of phi.
+So, that should tell you why this observation is useful. So, what it says that
+if you look at u applied 16 times to u. This is e to the 2 pi i phi times 16.
+And what is this doing? This saying that I'm going to ignore the first four
+bits, throw away the first four bits of phi. So first of all, so let's take an
+example. If u is e to the 2 pi i, so phi is 0.101, this is in binary. Then u
+squared would ignore the first bit, 0.01. u to the 4 will ignore the next It's
+like left shift. I'm yeah, I'm multiplying by 2. Exactly. So far so good.  good.
+ So, let us see, let us take a, let us take a, you know, do something which you
+already know. And let us for the time being assume that phi was just 0 or,  so
+remember phi has to be in the range 0 to 1.  So, suppose phi was either 0 or
+half, half means what? Half means rotation by 180 degrees. Remember e to the 2
+pi i or phi is 1 or minus 1. So, it saying that the eigenvalues either 1 or 1.
+So, we are talking about X gate. So, but the way I am going to say in terms of
+phase is 0 or half, 0 means 0 and half means 1 into 2. So, phi is 0 or half. So,
+in this case, we already know how to solve this problem.  You try to figure out
+and you do plug in a eigenvector U of the C gate. And so, what is the question?
+The question is U times applied to U is either plus U or minus U. I do know
+which one. these happens.  So, the point of the exercise is that I have supplied
+you a circuit U and what U does is when you apply it to a vector, you know,
+small u, it will either multiply by plus 1 or minus 1, I do know which one, I
+want to figure out which one it is.  And the question is how do you do that. 
+So, let us see.  So, let us look at the circuit.  So, what are we doing? You are
+supplying U here,  0 here on the control bit. you apply the Hadamard gate.  So
+here this becomes 0 plus 1 by root 2. This is something we have already done. 
+And when you apply a control, you get this is exactly what you get. Why do you
+get that? Because the eigenvalue is minus 1 to the 5. So this will sort of be
+called for you. How did we get that?  So I'll do that again.  But we are
+essentially doing exactly this operation. So what we trying to do is we are
+trying to get to this state.  just like earlier applying Hadamard transform was
+a standard. So just here, I am always trying to get to this state.  So 0 plus e
+to the 2 pi i phi times. So that's what we are doing. So this something circuit
+I have already shown you, but I doing this again in this picture. So what I am
+getting here is 0 plus minus 1 to the pi 1. Why minus 1 to the pi 1? Because e
+to the 2 pi i 1, where phi 1 is either 0 or half. So, I can write it as e to the
+pi i into 2 phi 1.  And e to the pi i is cosine pi plus i sine pi. So,  should
+have written 2 phi 1, 2 phi, 2 phi.  And 2 phi, 2 phi.  And what is 2 phi? 2 phi
+is 0, phi is 0 and 1 with phi is, that is why it minus 1 plus 2 phi. the first
+bit of. So, this is what I get. So, basically, the idea is that, you know, will
+either get plus or minus and I want to check which one do I get. Well, that is
+very easy. If you measure it in the plus minus basis, then you will know exactly
+which one.  So,  in other words, if you apply Hadamard gate to this, you will
+either get 0 or So,  now, let us step back for a moment and appreciate this,
+what has really happened.  So, let us do this again. So, I created a state here,
+which was 0. plus minus 1 to the phi 1 bar, where phi 1 is the first bit of phi.
+ And what I outputting here is a state which is just phi 1. Phi 1 is the first
+bit, phi 1 is 0 or 1.  So, the output is the actual phase phi, tells me
+everything about phi. So, first of all, so this is for a circuit U which is of
+the following form that U applies to U is either plus or minus U and I was just
+trying to figure out what is it plus or minus. Note that if I just measure this,
+just measure the output of u, I do not get any information. But if I apply a
+control bit, the control bit what it does is that it does not face kickback.
+mean, something you already know this.  It puts phi 1 as a face kickback. So,
+now if you measure this, it will be either plus or minus and so you can
+distinguish. Now, what happens in general?  So, this is what we have always
+used.  Now, the thing is, now let us look at the circuit array.  Let do some
+another interesting experiment. Let us say phi was not like this.  Let say phi
+was not like this, but I use the same circuit. What will happen? So, my circuit
+remains exactly same as it is here, but phi is not of this form. So, phi is not
+of this form. What will I get?  that is a question that we can ask.  So,  I am
+retaining the circuit.  So, keep the circuit.  What happens if u times u is e to
+the 2 pi i phi u, but phi is not just 0 to half, phi is 0 to So, what will
+happen now? So, let us try to understand.  So,  well, you will not get this
+here, minus 1 to the phi 1, this is the reason why we got this was we said that
+e to the 2 pi i phi is minus i to the phi, because if phi is 0, minus 1 to the
+phi 1 is also 1. If phi is half, both sides are mixed. So, in general you will
+only have e to the root pi i.  And the claim I want to make is, so what are we
+doing? are starting with, so let see what happens.  So, let us write it down.
+So, here you get 0 plus 1 by root 2 tensor u. So, this is the first stage, stage
+number 1. Stage number 2, what is going to happen? I am going to apply it
+control e to the you apply a control. So, what happens is you tensor u, nothing
+happens. In the second case, you are going to apply u to this.  So, this becomes
+just like before 0 plus e to the 2 pi i phi 1 by 2 times u.  Now,  so I will
+keep going. Now, I apply Hadamard gate again. You apply Hadamard gate again.
+What is going to come out of here? Well, if you see, the coefficient of u will
+be, of 0 will be, So, outer market is acting on the first qubit, second qubit is
+not. So, 0 becomes 0 plus, 0 becomes plus and 1 becomes minus.  So, this seems
+like some magic, but what is the coefficient of 0, 0 u? The coefficient will be
+this first one gives 1 by 2, the second one gives you e to the 2 pi i phi and
+then you have something times 1. So, the observation is the amplitude of 0,   is
+exactly this one. If you take the square of this, this is the amplitude.  You
+have 2 root 2, there is another root 2, so this becomes 2 meters for the minimum
+state. So, this is the amplitude. So, what it says is that if you measure it
+now, if you measure now, you will get 0 with some certain probability. And if
+you simplify this, this becomes strangely cosine square pi phi. So, it says that
+if you build the circuit and if you measure the first qubit, will either get 0
+or 1, the probability that you will get 0 is exactly equal to cosine square pi.
+So, if you run this experiment in million times, the number of times you will
+get 0 will be about cosine square pi phi times a million.  And so, that will
+tell you what cosine square pi phi is and that will tell you what phi is. So,
+this way you can estimate the phase. Now, turns out it is a very inefficient way
+of doing this because you have to run this multiple times, many times to
+estimate what you know, same circuit has to be done many times because one
+running once will not give you the answer. You have to do this many, many times
+before you can get an estimate of how often, so you have to know how often I am
+going to get 0. So,  but the point I am to make is even if you make a simple
+circuit like this, probability of measuring 0 and probability of measuring 1 are
+different. It depends on 5. It depends on what you will do. And if you can
+distinguish between those two cases, that will give you some clue about what the
+island value is. So, this is not a very practical method and this is not what we
+are going to do. What we are going to do is we are to follow quantum Fourier
+transform and see how quantum Fourier transform very easily will give you what
+phi is. So, there is something I will show you tomorrow.  It is a very simple
+yet once you understand what the mechanics are.  But what I am going to do is I
+want you to go back and for today you should look at that circuit for quantum
+Fourier transform again.  Just try to understand what the problem that we are
+stating here is.  It a UTV matrix, a control U matrix. And I am also giving you
+eigenvector small u. And I want to know what u is doing to the cycle. How much
+is it rotating?  And just u is not going to give you enough information about
+this. Just u is just going to raise this to the power 2 pi i phi.  The phase
+changes by 2 pi i phi for 1. for you.  So, by that, I get is I am able to get to
+this state here.  Sorry, I am able to get to this kind of state here.  So, let
+me just write, I am able to get to this kind of state here. 0 plus e to the 2 pi
+i phi 1, this state is not very useful, but I can get to 0 plus e to the 2 pi i
+phi times 4, phi times 8, phi times 16, I can get to all of these states. Can I
+combine them somehow? to recover what phi is.  My eventual goal is to figure out
+what phi is. And if you can do this, then you will be able to factor out. That's
+what we'll see next. So let me stop here.  It's a bit of an abstract problem. 
+Phase distribution is an abstract problem. It's not very tangible. But at the
+core of it, it's doing something very simple.  If you multiply,  if I give you
+an eigenvector, if I tell you that a matrix U, rotates a vector u by e to the 2
+pi by phi, just changes its face.  And I want to know what phi is.  As such, it
+is very difficult to see what you can do.  But by applying u multiple times and
+using a control bit, we are trying to get a handle on this. Yes, exactly. Yes.
+So, but we will see.  So, a very valid question by the  PQC uses this, what is
+it for form of PQC?  Second question is why are the algos being taught, what
+will be the significance later? Very good question. So, this algorithm is being
+taught because in quantum computing,  so let us say people often ask the
+question,  let us say build a quantum computer tomorrow, what will I use it for?
+So, the question is, the question is, let us say I spend all this effort, what
+will you do with it? What do we already know? And the one thing that we all know
+is or a few things that we know is you can use quantum computer to compute
+quantum Fourier. The question is, okay, so what? What do I do quantum Fourier
+transform for? And what is the use? The one use is fracturing numbers or finding
+periodicity in certain functions.  The other use as you have seen later on is
+for searching in a large database. So, these are the two main applications and
+the other applications in AI and things,  these are the two main algorithmic
+applications.  So, that is why you are being taught because of it. Tomorrow when
+quantum computers being used,  the question arises, what do we do with it? What
+are the algorithms that are known which are much faster on a quantum computer?
+Second point is as you are saying that it can break cryptography. if a quantum
+computation. So the question is how will it break the problem?  So that will
+happen when you see how it can factor numbers. So that is why it is considered a
+very important problem.  So post quantum crypto, post quantum crypto is not
+about quantum algorithms. It is more about once you can break cryptography using
+quantum computing, what do you do about it? How do you change your cryptography?
+So how phase estimation helps in solving real world problem? We will address
+this.  without the control applying here. So, if you do not have the control
+bit, nothing happens. You have to, have. See control bit, control operation is
+what allows you to correlate the two quantum bits. If you do not have
+correlation, nothing happens. So, the whole power comes from control. How phase
+estimation helps in solving the real one problem with quantum computer? So, next
+time what I will do is, I will probably indicate to you. So, phase estimation
+will be very short topic, maybe four or five slides more. But this is something
+that you will have to keep in mind when we get into factoring.  So short answer
+is phase estimation if you can do, you can do factoring, can do maybe the
+algorithmic problems.  Essentially phase estimation allows you to search faster,
+it allows you to factor faster. Question is, what is u here? I mean, I think
+what is mysterious is what is this unit limit that lets u going here? What u is
+there? So we will slowly go over it. But for now, you have to stay with me and
+understand this as an abstract problem.  So, tomorrow when we meet I will show
+you one at least he sees a confidence. The actual algorithm will be very simple,
+just quantum Fourier transform nothing else.  Thank you.  let us meet tomorrow
+and then we will talk. Thanks for another great session Professor. Thank you.
+So, I will end this. Yes Professor. 

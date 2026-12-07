@@ -1,0 +1,832 @@
+:
+everybody.  So we will look at how do we actually implement things correct. So
+that's the point that we will discuss today picking up from where we were
+yesterday. So yesterday we did the formal stuff the whatever we had done last
+week we formalized them in the form of algebra and after algebra we did actually
+say that The gates,  the gate is an operator. It operates on either a single
+line or a double line. It means a single qubit or a double qubit or two qubits
+or multiple qubits.  And there's a matrix associated with it.  I think there's a
+comment out here.  The agenda for the week is a little difficult to give because
+we would like to actually see how much we progress and then we would like to
+keep it adaptive.  That is why and the other thing is given that this is a math
+savvy course and we don't also like to give it up straight because different
+books and different chart GPT's will give you a lot of maths which might
+actually or physics which would overwhelm you instead it is always better that
+you we actually go along with the class that's I think that is the model that
+typically do for an advanced course and the only requirement out here is that
+you actually have linear algebra brushed up that's the indirect notation that's
+the reason why it becomes easier okay the second thing is that I try to give
+practical examples but then remember this is the different definition of
+practical is actually very very subjective  someone from a maths background will
+consider any example as a practical example, whereas an engineering thing you
+might look for something more than that.  Many of the things that you do in
+classical are not directly relatable in quantum. So therefore, it might not be
+always possible.  OK,  so because that's it.  so we did maths yesterday. We did
+maths and we did operators. So these operators were matrices oblique tensors and
+then we did some operations which were your gates primarily x and z okay so
+today we would like to take these things which we did yesterday and try and do
+them in a toolbox so basically how do you actually use these to actually come up
+with or implement algorithms or implement yes algorithms and then So the
+algorithms would essentially,  the first part would essentially familiarize with
+you, familiarize you with the toolkit. And the second part will actually try and
+build on things that you already know from classical computer science, the
+classical digital logic. So we'll try and do that in the second part of today's
+lecture. And by the end of the class, I'll try and explain.  Someone had asked
+me something in first class, think, so that I can do three plus four. We'll try
+and see if we can answer that question. So that's the idea and today from today
+onwards everything that we do you should be able to see it in case and I'll give
+you a small demo oblique the method to actually get things working on Kaskak and
+how we are going to structure or structure our labs around so that you can
+implement it on your own laptops or colab and then see the answers.  So today we
+want to look at how do you program a quantum computer. 
+ So to program a quantum
+computer you must know what the model is. Okay, so for example, even in computer
+science, correct, we have this Turing model, it has a certain capability,  it
+cannot do everything. Okay, but whatever it can do,  we can build solutions to
+solve the problem, it might take a lot of time, but at least you can do. Okay,
+so there is this model of computation, which is very important.  So there is a
+model of computation that we need to be aware of.  so The Doosh algorithm that I
+talked of in the second lecture and that we described yesterday again is an
+example of a query algorithm where you actually query a black box and try and
+use its answer to solve your problem.  Okay and you count your complexity or you
+say that it takes so many calls to give me the answer. 
+So the Doosh algorithm for two bits gave you for which are two queries you could
+answer which are two options as answers you could figure out the option with one
+query in general n bits if you have you can actually answer it even with one
+query and this is what we will do what Amit will probably do when he does this
+foundational algorithms later on okay so so do a gesture is the one which
+generalizes it an exponential algorithm you can get an answer in constant time
+so that's an example of an oracle  so based computing. Okay, the query model is
+that.  And then today we want to look at circuits because that's what how most
+of us know computing as you actually build digital circuits which actually work
+for you. So for example, you built a counter, counter is essentially doing
+something like i is equal to i plus one.  And we, so you build circuits and then
+you do measurements on that circuit. Okay, so that's another thing that we do.
+So that's the other model which we will describe today. And then some of you may
+actually, so this is some of you may have actually heard of the third method,
+which is the annealing method, which is actually treating the problem as an
+energy problem. That's what quantum mechanics is all about. It tries to find the
+lowest energy,  this thing solution to the problem. And so you write the problem
+as an energy function as energy the hardware settles it into a low energy set
+the hardware is quantum and it's a heuristic optimizer so that's the dealing
+thing which d wave came about in 2010 or something then didn't do too much and
+now again i think someone else has spotted so this is the same physics but
+different contracts correct what you write and what you pay for so that's the
+thing again
+
+ so In the query model you write an algorithm around a black box.
+Today we will write it as a sequence of gates and annealing you write it as a
+sequence as an energy function. Okay so if you're interested we can do that but
+for now I will not do anything on the annealing because it's really for solves
+only one class of problems the optimization problems not everything. Okay so the
+machine calls uf here you apply unitries that means you apply gates and then do
+measurements this is basically you let the system evolve The cost is number of
+oracle calls. How do you measure one algorithm, distinguish one algorithm from
+the other? Here it is the gates depth and the number of qubits that you take.
+And here you look at how much time it takes. So here you give universal provable
+spura. That's the theory. It's mostly something that because the oracle was
+remember a black box, we didn't talk about how it's implemented. This does
+universal computation because if we can, that's how we have been used to that.
+We actually express our circuits in terms of nine gates and we are able to do
+computation. So here also we do get good answers, but there are no guarantees
+because this is, this is a annealing so, so the query model, like I told you, it is
+more on theory. It's an abstraction. The circuits are IBM, Google, continent, 
+iron queue, et cetera. Here there is only one D-way. You might hear that these
+guys actually have 5,000 qubits equivalent of 5,000 qubits, et cetera. So we
+have to be very careful about what this 5,000 qubits can do as opposed to 128
+qubits out here. OK, so we'll have to be careful about that. So it's a different
+model of computing. So it can solve certain problems, not all problems.  
+
+And so
+how do they relate? So the circuit model is universal. The query model is a
+black box. But how do you implement the black box? You implement it using a
+circuit.  And the D-Wave is a ideal adiabatic machine.  But there's a proof that
+each of them both of them can do equivalent things.  Key thing is that we still
+don't have any proven speed up.  is mostly used as the screen is not shared. 
+Someone can see the screen. Everyone can see the screen, correct? Yes,
+Professor.  Okay, thank you.  So there are other models that you might hear of.
+There is this measurement-based things from photonics. There's the topological
+thing which Microsoft is trying to promote. But so all of them are actually
+equivalent to circuits in principle. There are certain implementation details
+that we to worry about. But in general, they are equivalent.  OK, so there is
+this proof.  There is this paper from 2007 which actually proved that both of
+them are equal. So this is the other thing that I talked about. The 5,000
+annealing qubits and 100 are different currencies. They don't really mean the
+same thing.  OK, so qubits is also a qualified term.  So qubits logically they
+are same but when you go to physical implementations, they actually might 
+So I
+did not understand how bits are used as inputs bit is not an electrical pulse
+The gate is an electrical pulse bit is basically is what is a so just as an
+aside I don't want to do it in detail now. What what is a qubit? What is a zero
+zero? So what it means essentially and a one correct zero and one essentially
+refer to electron being in a plus state or in the spin up or the spin down
+state. So how do we, where do you keep this electrons? So where are they?
+They're basically in a quantum dot. So in a quantum dot, so in the, so this is
+quantum dot, you have say an electron out here and this electron could be in a
+phase up or a phase down. So how do you get this in the first place? Remember
+this is a classical zero or a one, this classic and zero or a one, you get to
+this using DC bias. So this is the way we implement this quantum computer. So,
+okay, so it can be either electrons or photons and doesn't have a three. How do
+you initialize? So the problem that you're asking is how do you initialize? So
+you initialize it by setting DC biases or by different methods of polarization.
+
+
+Okay. So, so the circuit model is this, correct? So this is my initialization.
+This is my initialization. So this is initialization then this is classical so I
+will have some way of getting a 0 into a qubit and 1 into a qubit typically one
+is good enough and then you have this wire so quantum computing or the circuit
+model of computing is something which is known as in memory compute so typically
+data flows so if you have an AND gate classically your inputs A and B, the
+output would be C and then suppose you have another AND gate, okay? Suppose we
+call this C and this is D. So D and C would give you E. So these are two gates.
+So this is gate one, this is gate two. So this is in space. That means both
+these gates are there in the circuit. Your information is A, B and C. This
+information flows. So A, has got converted to D. So that means this information
+has flowed to the output and then this A and B, the information which has been
+processed as F of A and B along with C comes here. Okay. So therefore you see
+that the information has flowed, which essentially means data has flowed. The
+gates have been statically provisioned. Okay. The gates exist in space as
+opposed to this as quantum computing. On the other hand, you have your qubit out
+here. You initialize it with zero. Then you apply say the H gate on it. So you
+apply H gate on it. Okay. So you send in a microwave pulse. It spreads that
+information gives you the plus state. Where does that plus state go? The plus
+state remains in the cube. The zero has become plus. Okay. And then you apply
+say the X gate on it. So what do you apply? So you apply a microwave pulse again
+on the same cube. So that is why it is in memory. The data is not flowing out.
+Your instructions are changing over time. So when I draw this circuit like this,
+what it means is that on qubit zero, I have applied H first and then I have
+applied the C naught and then I have applied the measurement again. So this
+diagram, although it looks similar to this diagram, it is not the same. In this,
+the information flows here. This diagram replace it shows what happens in time.
+So this is the first distinction that you have to make when you study quantum
+computing in the circuit model. that it is an example of in memory compute in
+memory compute happens in classical also, but typically you're not exposed to
+it. It is only in a architecture courses or something that you will do it. But
+in general, we do this classical mode where data flows, instructions remain
+constant, where that means the gates are constant here. The gates keep on
+changing and you apply the gates on the data. Okay. So, so you'll have these
+boxes as gates and you would have this as my, as your measurement.  gate okay
+and you're going to read it from right to left okay so if you look at it this
+way what it means is that this state will be acted upon by a first then by b and
+then by c so therefore if you write it in the tensor form that means or the
+product form you would actually first apply a on side then b on this and then c
+on the state that has come from the application of b and a okay and clearly
+therefore the order in which you do the operation matters.  So, s of 0 gives you
+this, h of 0 gives you plus, h of 0 gives you plus and s of plus gives you plus
+i.
+
+  So, this is how we describe our system. So, what I have done is, what I, is
+for each of these lectures from now on as I told you, there would be equivalent
+Qiskit code.  So I will run it on my machine now and then I will show you how
+you can run.  So if I run it on my machine.  So this Python notebook, Jupyter
+notebook will be available to you at some place.  set up things and execute them
+on your this thing. So I will make available these Jupiter notebooks so that you
+can run it.  So, so if you look at it, so what do you have to do? You actually
+have to import some of these libraries. These are constant. This comes from
+Qiskit. Okay. So if you do that, okay, so we would like to see this correct the
+so important thing out here so you can see the screen also correct the jupyter
+screen agreed okay so if you see okay so so this is the important one this is
+the important line the casket ar import ar simulator because as i explained you
+actually run it on mostly on the simulator don't don't have to actually run it
+on the actual machine because the actual machine you should only run when you
+actually do a project or something where you can actually see the effect of
+noise otherwise it's not really worth it. So what we are going to do is that
+we're going to instantiate a copy of the,  instantiate the simulator. And
+because we want to evaluate probabilities, we have to run the experiment many
+times. So we have to, in this particular case, we're saying we're going to run
+it on, we run it 2000 times. So anytime you run any quantum algorithm, you would
+actually run it many times as opposed to a classical algorithm where you run
+once and you get the answer. Okay. So, so the circuit model, you read left to
+right and multiply right to left, correct? So that's the key thing that we want
+to see. So what do you do? You initialize a quantum circuit of one bit. Okay.
+And then you apply.  So these are, you can put them on different lines or this
+line is supposed to execute it and then this line and then the A dot S of zero
+and A dot of H of zero S and H are the gate names. That's exactly what I have in
+the slide also. And the second one, you first apply H and then you apply S. And
+if you do, then you will see that So this is basically what it tells you that
+zero is comes with one over root seven.  So that's the state, correct? Zero is
+this, i plus j, yeah, sorry, one plus one, one upon root two. And h, if you do,
+you just get this, okay? So, and the circuit essentially looks that way. And
+you're just drawing B dot drop, h and s are labeled this way. Oh, how many shots
+you start with 1024? If you have more money, you can do more.  Typically 1024 is
+good. Okay, so let's get back to the switch.  Okay, so this is the first Qiskit
+thing there. So every line that we write, we should be able to simulate on
+Qiskit. So key thing that you want to do, you have this preamble, the first
+cell, which has all the imports. So all the imports must be there. And then the
+key thing is you want to get the simulator running. So ER simulator is the one
+that you're going to call. Okay. And you want to run it for a certain number of,
+so that is more or less the first cell and the first cell is constant for all
+applications.  Okay. So this first cell is constant for every application that
+you're going to write. After that, you're going to write your, um, the code that
+you are interested in. Okay. Don't worry. So don't worry. Uh, this, uh, we will
+do it on the browser very soon. I'll show you exactly how to, how you will do
+it. Okay. So this is just to, uh, set up the context. Okay, this is still maths,
+correct?  This is the programming. The programming doesn't come to you straight
+away because you have to know which libraries to call. For example, quantum
+circuit, you have to know. So that comes from Qiskit documentation, etc. Or if
+you look at a certain number of this program. So that is why I have written five
+or six of these code pieces of code, which you will be able to run.  Okay, 
+
+
+
+so
+the next one is this polygates. So the x, y and z, correct? So these are the
+three rotations around the three axis. So these are known along with the
+identity are known as your four polygates. Okay, they form a group.  if you
+understand what group is from maths, that's a good thing. Otherwise, we'll do
+that sometime later. So each one is an operator. So if it's a gate, it is an
+operator. if it is an operator it has a matrix and these are the corresponding
+matrices.  But we already know what z does, what y does and what x does.  So
+this is what it does, the x will convert 0 to 1,  sorry 0 to 1 and 1 to 0, it's
+a half turn about x, y will actually convert bring in a face with minus i and z
+actually just brings in a face. So these are three rotations about x y and z.
+
+these are unitary so x into x square x into x will
+give you the same logic because x we had this correct is it into x is equal to i
+okay so therefore and these two are equal so x square y square z square is i and
+any two anticommute okay x y is equal to y z y z is equal to i x so this is very
+important okay because  later on we will see that when we do a circuit
+simplification for example we know this correct a plus a bar b that's equal to a
+plus b or something like this correct or if we have so simply this x plus x bar
+there's a simplest one correct is equal to one so you we use this in many places
+to make two simplifications so similarly here these are the laws which allow us
+to do simplification of the circuit because that's what we will have to do
+because remember the more time you spend in a so each of these as we said
+correct these are something that happens in time so you are applying this at
+time t0 and you're applying this at time t1 so you so your circuit goes from
+along this line correct to up till t100 say if you have 100 gates to apply to
+some of the qubits now this time but then the qubit in actual hardware loses its
+quantumness because of heat or because this qubit business actually works at the
+ones that we have today works at very very low temperatures so as you and the
+low temperature means 10 millikelvin okay so it's a very very low temperature
+correct so any extra heat that is being generated makes the qubit loses
+quantumness so therefore you would like to finish this operation at say t50. So
+how do you do that? If you have many, suppose can you simplify these two gates
+into a single gate? So then what happens is you apply only one microwave pulse.
+Okay. So that's the reason why these laws are important. Okay. X is a classical,
+not Z has no classical meaning. changes relative phases.
+
+
+ So Hadamard gate is
+this H this is the operator. Okay. It takes a zero to a plus one to a minus,
+correct? That's the definition. Okay. So one other thing that you can look at is
+that suppose I have a zero out here followed by a X followed by a Z. Okay. And
+then I get an output. So this is X and Z. Correct. So maybe you can do some, you
+can use one of these relations. Okay. So you can say Z and X is IY. Correct. So
+if I had done Z first and then X, so this could have been replaced by a Y gate.
+So that's the motivation for doing this.  So now one other thing that you need
+to internalize slowly is what does this gate actually do okay i gave one
+interpretation that the h actually spreads things okay it breaks up the zero and
+gives you a it takes up x it takes an input zero and gives you an equal
+superposition it takes some one and gives you an equal superposition of zero and
+one with the face okay in the in one part so what is it actually doing to the in
+the block sphere okay so it is actually  doing a half turn okay the H gate it's
+doing a half turn about the x equal to 45 line okay so it's a it's a half turn
+about the axis half way between the x and z so it's doing a half turn remember
+all the gates are actually a half turn gates that's what we saw in a previous
+slide okay so and it allows us to do this correct I am so It allows us to change
+an x basis question. The question was whether zeroes or one, whether the output
+is zero or one. So that's in the x basis. And then you transformed it in such a
+way so that you got the answer in the z basis. OK, because remember you started
+with this. This is what you initialize the answer to plus. I'm sorry, we
+initialize it to minus. So this was on the x basis. And then you got the
+measurement in the z basis.  The answer was either zero or So this is looking at
+the dash or dash dot dot dot dot dot dot dot dot dot Now, if it's a rotation, so
+we have already said z, x and y are all rotations. therefore, h also now we are
+saying is a rotation. Therefore, we can have a generalized rotation matrix.  So,
+the generalized rotation matrix is given by this.  So, z is P of pi. So, if you
+substitute pi out here, you will get a minus 1. S is P by 2, pi is theta is pi
+by 2 or phi is pi by 2. And then if you look at phi is equal to 0, then you get
+a 1 out there. So, that's the identity.  these are the other gates correct so
+there is an s gate out here which you now see and there is a t gate out here
+which you now see t is a rotation of pi by 4 okay so these are the two new gates
+that we have so z is the first one with phi equal to pi then s is with pi by 2
+and t is with pi by 4 so all of them correspond to a rotation gate So it comes
+from here, correct? h is a half turn between z and x.  So what about z? So what
+is z? What is the definition of z? z takes a state from, so z of psi is equal to
+minus psi. We did this, correct? This is rotation around the equator, correct?
+Because not 180 degrees, 90 degrees on the sphere.  So all of them can be
+expressed by a rotation matrix.  And then,  the probabilities will never change.
+the arrow will only turn above by 5. So, T gate is also known as the pi by 8
+gate because,  so this is basically if you apply Z on plus, here on the plus you
+actually get it, the face comes out here and then if you are doing S on plus you
+will actually land upon the ith axis.  So, this is something that again you
+should internalize so that when you actually build algorithms, this is the
+property that you will try and either see when someone describes a problem that
+has been solved or used to come up with your own solutions.  Okay. So then let's
+look at basically this. this is the, so you want,  so for each of these three
+gates, T, S and Z,  you first apply a Hadamard, okay, to a zero and then you try
+and get the name of the functions.  So, t of plus will give you this and s of
+plus gives you this and z of plus gives you. So, that's essentially that. And if
+you want to plot it, you get the same diagram that we saw earlier. So, QSKET
+allows you now to do this. So, you can do, as I said, you can for each of the
+single gate ones, you can actually do it on the other side that I talked about.
+What was the other side?  QSR. So, but Then you cannot write nice pieces of code
+and code which can be reused. That's more like a composer model. OK. So that
+gate is like a paste twist.  So this is basically that which shows you how gates
+move around. You can play around with the other symbols.  OK. So if you want to
+rotate about the x-axis, we call it rx theta.  so you append it with so you know
+that x is a rotation.  about the x axis so therefore you write it as e to the
+power minus i theta x by 2, x is the gate is the operator remember functionals
+that myth has done yesterday and you can write it as cos theta i minus i sin
+theta x by 2 okay and the same definition holds for rx and rz okay. So again the
+same angle so this theta and theta by 2 I hope it's now clear to you that why we
+are using theta by 2. So the end the rotation will be described by the full
+angle and but the actual rotation the trigonometry will be done using the half
+angle 2 because you're working on a sphere. Okay. So I hope this this part is
+clear that Rx whenever you're doing Rx you're referring to the x gate trying to
+do something around the the x so you'll do an inversion somewhere and If you're
+doing y, you will do the rotation about y. And if you are referring to z, which
+is what we did earlier. OK? So I hope this is clear.  If it's not clear,  you'll
+have to go back to those Python code and see how it moves in the block stream.
+OK? You can look at it either way, either the geometry way, whichever we are
+more comfortable with. And that's why I do both of them. Or you do the algebra
+way. OK? So these two facts you will always use that.  So, Rz theta is
+essentially the P gate with a global phase and Ry theta on zero gives you a real
+amplitude.  So, this is something that you will take back and we will use this
+in the measure because we need to do some measurements at some point. 
+measurements before doing the measurement we should actually do these perform
+these gate operations correct so that your answer goes into the real.  you might
+want the answer to be in a real format or you might want to see if both the
+gates are the same or both the states are the same.  So in Qiskit x, y, and zh
+are represented by the small letters s,  , t, r, s, s, d, g, t and t dagger, r,
+x, r, y, r, z and p are given as r, x, r, y, r, z and p. So these are your
+primary gates in Qiskit.  So which pairs of are the same gate up to a global
+phase. So why are we doing this?  Because of two reasons. One is that I might
+actually have in a circuit, I might have Rz pi by 2 followed by As. Okay. So now
+if these two, suppose these two are equivalent, so this I can write as S. If I
+can write as S, this and this together will give me an identity, which means
+that I can remove this entire gate and say, is this. So this is one motivation
+that my circuits are can be simplified.  This is one more. The other motivation,
+which is probably the more important motivation, every implementation platform
+likes certain gauge. So for example, I might actually like only the rotation R.
+So that means that comes free for me. So we will define what free or it comes at
+a very low cost as opposed to say a RX. So RZ may be less costly than say RZ
+plus okay Rz might be more cost so let's put them S of pi by 2 might be less
+cost and more cost so wherever I do and S wherever I see this gate I will try
+and replace it by this gate if possible okay so that's the two motivation one is
+I want to reduce the overall circuit depth the other one is to be able to say
+that I want to pick up the gates which are more favourable Now that you have
+seen this slide for some time, can you tell me the answers to type something? So
+B and C correct?  So A, B and C are yes, D is no.  And the answer is RZ is this.
+ So what you have to do is you cannot just do on only one.  You must do it on
+both all possible inputs.  So either you do it on the six inputs or you try and
+do it algebraic. So this is the third example here. So these are the four
+states.  So, and if you execute this line, you'll see that D is false and it
+also gives you Y is false. The question is the cost implication in choosing RZR.
+So for example, if you're doing CMOS and an inverter versus NAND. So CMOS NAND
+is the gate which comes naturally. So if your circuit has AND and inverter,
+okay, or your circuit has XOR, you will have to change the XOR into NAND gates,
+correct? to implement.  So therefore,  at any time if you can see an XOR,  so
+XOR is therefore more expensive than NAND,  or AND and INVERT is more expensive
+than a NAND, AND and INVERT and NAND gives you exactly the same functionality.
+So that's the meaning of, so every fabric has its own natural gate, so we want
+to try and use that natural gate as much as possible. So as I keep saying, every
+qubit, single gate to qubit operation is a rotation. and it is a rotation where
+there is a rotation of theta about some axis this was a question someone had
+asked earlier around which axis so there is this axis given by this vector n and
+you're doing it you introduce a global face okay so x y and z you rotate by an
+angle 180 h you can rotate by so the axis are these in this case the axis is
+this in the case of s and t it is z and the rotation angles are 90 and 45. okay
+so this is basically what answers your question the important thing is that
+maybe at some point it is easy for me to say it is easy for me to write on a
+slide okay you have to go and convince yourself that h is actually a rotation
+around that axis remember in one of the slides i did say that it is halfway
+between x and z okay that's basically what i have written out here it's halfway
+between x and z but why should it be that just go and think about it, okay,
+because this is how you will reason about the algorithms. Okay, so as I said in
+the next session when we do that, not today, later on we will see how such turns
+can be implemented using the XYZ.  So how do you implement such turns in any
+arbitrary circuits? That's what we will do. Okay, so this is a single qubit, so
+let's also look at the controlled nodes.  So any controlled  So we did this
+CNOT,  correct? CNOT was essentially the NOT which is controlled by another
+input. So this NOT is essentially a unitary. So therefore we can generalize it
+to say that you can actually do a control unitary. So one of the first unitary
+that we can do apart from the NOT is the Z. Z what does it do? It flips the
+sign. So what will it say? You will flip the sign only when you have a 1 on the
+control. So you will actually have a circuit. like this, this is your C, this is
+your T, okay, and you have a controlled Z, so this Z is control, okay, so
+normally this would be the gate, correct, you have a zero, it becomes, it
+remains a zero, if you have a one, this becomes a minus one, okay, so now here
+you have a zero over one, they go as zero or one, nothing happens out here, but
+if you have zero out here and a one out here. If you have a zero out here,
+nothing happens. If you have a, only when you have a one here and a one here,
+will you get a minus sign coming in out here. Okay. So therefore it will flip
+the sign off only if the state one, one state will go to minus one, one. A one
+zero state, you have a one out here will remain at one zero. Okay. So therefore
+this is a control flip or control Z. Okay. So, you can write this using the
+tensor arithmetic that we introduced yesterday.  So, this is the diagram is
+this, the symbol is this.  And so, I should be able to build a C0 from Cz. So,
+this is what I want. I want to build it from a Cz. Correct? This is my Cz.  So,
+what do I do? I sandwich two Hs with a Z and that gives me x on the target. So,
+I am actually on the target. So, on the target, I need a xor. Correct? A, B, I
+should get. AX4,  BOT.  Okay, so as I said why do I need to do it because some
+chips don't have the CZ but they don't have the C0. Okay, so if they don't have
+the C0 you have to express every C0 in terms of a CZ. Okay, and that's how you
+do it. So the compiler will insert the whenever it sees this you have drawn a
+circuit using CZ it will be using C0 he will go and replace it with CZ. Okay, so
+this is clear so we'll go to the next one.  So this was the control view that we
+I was talking of z is a unitary so I can not is a unitary so in general I should
+be able to do it for all unitaries I can have a control this thing so I can
+actually write this expression as the first bit remains as it is the control bit
+remains as it is the target changes okay so this would be the matrix the control
+phase is therefore this look at it similarity with this one okay so You have
+also got exposed to eigenvectors yesterday, so on the eigenspaces. So what is an
+eigenvector? The eigenvector is essentially a vector in the basis which does not
+change under any transformation. That's the meaning of eigenvector.  That's why
+it's called a basis. Okay. So now if you remember control the way we defined a
+CNOT, it introduces, it is supposed to flip the target if the control is 1. But
+you know that suppose I give my targets  as a eigenvector, nothing can happen to
+that eigenvector, correct? It shouldn't move. So if it cannot move, that phase
+information must go somewhere. The phase information goes into the control.
+That's another way of looking at it, looking at phase kickback. Why am I doing
+phase kickback over three sessions? Because phase kickback, as I told you, is
+one of the most fundamental things in quantum computing, which really doesn't
+have a classical analog. So you have to actually spend a lot of time yourself
+also to be able to quote unquote, word that I use, internalize that. OK, so if
+the target is an eigenvector, This will be something like this. are new, brings
+in a global phase. You cannot move things around. So the target is unchanged.
+The phase moves to the control.  So Dodge-Josha uses the control not. This was
+the CNOT gate that they were using. You used the minus,  ket minus as the
+target, correct? That was what you initialized with. So therefore, this is an
+eigenvector. If it's an eigenvector, you cannot actually. nothing happened to
+the target. So that phase information goes into the control. So this is a, this
+is the clever way of, this is the clever thing in that algorithm. Okay. This is
+the simple clever thing. When you do the shorts algorithm, you will come up with
+a more clever way of getting this. Okay. And that's what Amit will do in the
+next few classes. But for now, the key thing that you remember from my, my
+sessions is that there is this face feedback, which you have to really
+understand very well. Okay, so these are two qubit gates, but you might actually
+have a function which actually is a three qubit or a three bit function. And you
+can say that the third bit only changes if both the first two bits are one.
+Okay, so you can have a function like this that if both the first two bits are
+one, my c is going to change and so that's so it's basically a control control
+control not so there are two controls a and b and you do an inversion okay so
+this is clearly an eight by eight matrix okay and it swaps only when you have
+both ones okay and so therefore the recipe can be written like this okay so
+there so so no hardware gives you to fall most others give you only the two
+qubit gates so how do you go about it okay so the way you go about it is you so
+there are variations of this so this is one way of writing it then you can write
+it like this okay so so the other thing that we talked about the hardware only
+measures z correct because you can only measure zero and one okay that's the two
+classical states you can really measure plus and minus we really cannot measure
+so you have to do a transformation to get to zero and one. Okay, so to measure
+in a particular basis, okay, you apply this and then you measure.  Okay, so
+that's why, so this is the Born-Null thing, this is the, essentially it tells
+you what is the what are you doing you're essentially taking a dot product and a
+on that after multiplying it by the appropriate operator you are applying the
+operator and getting data so you're applying the operator and then you are
+taking the dot product along that axis okay so if you are measuring in the zero
+one that means the computational basis okay is also known as the computational
+basis you don't do anything because your answers are in the  along the z axis.
+Okay. If your basis is z, that means you're computing in the z and you, you want
+to do in the,  your states are here, but you want to, you have to measure it in
+this state, correct? So what do do? You apply H, okay. And then it takes you to
+zero or one. That's basically the principle of the Doerr-Schelz algorithm. Okay.
+If you are in the y state, if your basis is in the y state and the y is if your
+basis is y that means your states are plus i ket plus i and ket minus i okay
+then the transformation that you have to do is you first apply as conjugate and
+s dagger and then you apply h okay so you apply s dagger h and then you measure
+okay so that is how measurements are done because this is these are two things
+that are very important so how do you so this is How do you implement other
+gates using say poly et cetera? So you have a limited set of gates. How do you
+implement other gates? So this is one part. The second part is how do you do
+measurement? Because at the end of the day, you want to get results.  Okay.
+Measurements has to be done in the Z axis. So therefore, if your algorithm has
+been set up in the X or in the Y basis, then you have to, once you do the
+measurement, you have to move it to the Z axis. For that, you need to do these
+transfers. okay so if you look at y so if your state that you are trying to
+measure is this psi will you say plus plus or the plus i okay if you're
+measuring on the z-axis you'll always get 50 50 if you're measuring on the x
+you'll get a zero on the y you'll again get 50 50 if you're doing plus 50 50
+also here and always zero here so so in the z basis the two states look
+identical but if you ask the right question then each one can be certain that
+means  On this, if you do the measurement, so you ask him the question this way,
+that's what we did in DWISH, correct? You set up your Ancilla or the helper bit
+to plus state or minus state, you are able to get a different,  you're able to
+get a definitive answer, and that's basically what you want to do. Okay, so if
+look at the example here, so this is the measurement block, okay? So you are, 
+so you get a circuit,  two qubit circuit. okay and if the basis is x then you
+apply h that's what we have said if the basis is y then you apply sdg first and
+then an h and then you try and measure 00 okay so and these are your so all for
+all possible cases you're trying to do this so i'll give you the answers so plus
+the three pluses in zxy the three plus i gets in zxy the probabilities are So
+you see there is a, so the second line out here in the results tells you
+something that is a certainty and the last line out here also tells you it's a
+certainty. That is exactly what we wanted for the others. is 50 50. Okay. So
+that's basically what we are doing. Okay. So there is this last part in this
+Gates business for the first half, which is essentially, and that is also part
+of algorithms, which I didn't do. Normally I would have done that algorithms and
+come up here. But what you want to do out here is that you want to measure x. 
+So you want to do a measurement on this qubit.  So you're doing a measurement
+and then you're only going to apply. So the result of this measurement means
+that the quantum part has collapsed. On what? on q0 on q1 it is still okay q1 is
+still quantum q0 has collapsed to this thing q1 remains as a quantum so what i'm
+going to do is that depending on the result of this okay if it is a one i am
+going to go and apply the x on that on qubit one okay so this is therefore this
+this operation is a classically controlled because this part is measurement Once
+you have measured, told you measurement is a non unitary operator. So therefore
+the state has collapsed. You have got a classical zero or one. So depending on
+that one, you go and apply a X gate. Okay. And that's basically what you're
+right. So you have done a measurement and then on zero, you're going to go and
+apply on the qubit.  Depending on the result of zero, you're going to apply of
+qubit zero, you're going to apply an X gate on the other qubit. Okay. So this is
+also there.  So you have a quantum circuit you are saying I am going to measure
+the first qubit okay you applied a Hadamard you applying first and this thing if
+the control bit is zero I'm going to go and apply a x on the other qubit so zero
+for the first qubit and one for the second qubit and then I measure both okay so
+you measure and you get these numbers okay so they're equal probabilities most
+of them are equal probabilities okay So this is basically the circuit that he
+draws.  So where will you see this? This we will see in error correction,  in
+teleportation and reset and use.  Okay. So the key thing is that these gates,
+these gates, correct. There may be many other gates and actually things that are
+working in when you are in the quantum space, they're working on the qubits.
+This gate on the other hand is something that requires an input from a classical
+system. Okay. Here the input was done. This is input and then you, this is
+classical input and then you switched over to the quantum state. You might have
+20 different gate operations happening out here and then you do a measurement
+and then this gate, the 21st gate on this line is actually going to be operated
+only when he gets in a classical input. So that's why it's known as a
+classically control gate. Okay. So there are,  So measurement,  you want to
+defer the measurement as much as possible. Okay. Because the moment you measure
+something, you lose its quantum state. Correct? So, so there might be places
+that you might be able to move this entire part to before. Okay. For example,
+what did I say? I said, if there is a one, I'm going to apply an X. So why
+should I do it after measurement? I can actually do it before measurement itself
+and insert a CNOT instead of X. So So I can actually remove the deferred
+measurement complete. Okay. Or I can make, I can use deferred measurement to
+remove the classically controlled gate and bring in a quantum gate itself. Okay.
+If provided gives me the same statistics. So, this is something that you do from
+the algebraic center, the compiler will be able to do it.  the notebook will
+have this also as an example.  So in theory, the assumption is that every
+measurement is the end here.  on hardware measuring.  why would you actually go
+for this? So you go for this because the number of qubits is limited. So you
+might be able to reuse certain qubits. So that's a trade-off that we, when we
+run our synthesis algorithms, et cetera,  we remember after this measurement,
+this qubit is free. It is no longer as a qubit. You can initialize it as a Q3 or
+Q4 and perform some other operations on it.  So this lets you use reset and use
+a qubit. This is basically what I had written out here. Correct teleportation, 
+error correction, reset and use. These are the three places where we use this
+gate.  So, so the identities that we use in our compiler, we have seen this,
+this is anti-commute and this is the phase ladder from the phase gates.  So this
+is the meaning of this. This is equal to Z. I see two T's, I will replace it
+with a single S. So the compiler's optimization pass looks for exactly this
+factors. So my work in quantum is essentially how do you build a smarter
+compile? Okay. So if you're doing what will be two wires,  so for example, how
+do you inward? this, this is a target control here, target here. So I want to
+get control here, target here. So how do I do it? By using this HS in front of
+the CNOT gate. Okay. So how do you do swap? Correct? You want to move A, B to B,
+A. Okay. So this is the circuit. Okay. So can anyone write why it should this
+one? So is there an, this thing, something that you do in programming?  So this
+is an example of swapping two variables without using a temporary variable.
+You're not using a keyword. Okay. Typically when you do a, when you do swap, you
+actually,  have a temporary variable. how do you prove that these two are equal?
+can do this. So you can figure out. So you start with A and B, you say what is
+here and what is here. So this would be still A, this would be A XOR B. Now A
+XOR B is the input. This would still remain as A XOR B and this would become, 
+these are two inputs correct. So it would become A XOR A XOR B. So similarly,
+now you can do for this so this is basically what I said so you start with a and
+b if you do the first control X you get this then you do the second one you get
+this simplifies this and this goes away so you're only left with B and then to B
+and A, A exclusive or B and then if you do this this along with this you get B
+and A so this we have done using algebra so therefore it works on every basis
+states so and bilinearity on every state So now if you have an X,  okay, if you
+have X gate and then a C node,  so this X will spread, correct? It goes on both
+lines. If you have Z, it also spreads. So that's an example. So that is if you
+put the poly gate on the control, remember on the control. So if you put
+something on the target, what will happen? Anyone? So basically what I'm asking
+instead of this, instead of this, if I put the X here, what will happen? Just
+intuitively can someone write. Who said it is X? Why should it be Eigen? This
+input can be anything, correct? So something like this.  Okay. So the X will
+spread from control to target,  Z from target to control.  okay. So we did most
+of this. So you can try that once you get the node. So what we'll do is we'll
+take a five minute break. Someone did ask something.  So what is QCX1? You are
+applying the X gate on qubit one. Remember qubits are zero and one. Okay, let's
+get back.  So, so one of the things that we mentioned was that the operator is a
+unit, which essentially means that I must be able to reverse. Okay. So these are
+reversible circuits. So what do I mean by reversible?  So when I do this, C0, so
+I get A out here I get A exclusive over B. Okay, so now if I actually so the
+circuit runs from in this direction classically, correct? Suppose I reverse that
+means after I have got the output then what happens this A still remains as A
+and this A and what do I get out here A exclusive over A exclusive over B which
+essentially means B. So therefore I if I go from here to here I get back my
+outputs and the forward direction is basically this So this is an example of a
+reversible circuit.  So in general, just from a physics perspective, if you are
+moving in one direction, then you take in heat. While you're coming on the other
+direction, you will give up heat. So the net heat dissipation will be, if you
+don't do any measurements, you will not have dissipated any heat. So this is
+something that you will do. And that's one of the reasons why in quantum
+circuits are supposed to be very low power. But then you see the classical
+circuits that we do, For example,  NOT is reversible because if I know if the
+output is A bar, if I go this way, this becomes NOT,  then from A bar I will be
+able to get A. That's not a problem. But if I look at AND, from C I will not be
+able to tell what A and B are. Only in one case when C is equal to 1, I will be
+able to say A is equal to 1 and B is equal to 1. In the other three cases, I
+will not be able to do that. Number 1. Number 2, I should have So, one of the
+thing requirements for a reversible circuit is that the number of inputs and the
+number of outputs should be the same. So, that I might operate the circuit this
+way and I operate the circuit this way, I should be able to see the same at
+least box.  So, what we will try and look at is how do we implement. our
+classical gates.  Okay. Because remember this is how we build or entire of
+computer science is built on classical gates. Correct? You from your state
+machine to your compilers to everything actually is implemented using gates.
+Correct? So these gates,  so the, and, then they're all classical gates.
+Correct? And, and inverters, XOR, et cetera. So all those are irreversible. So
+how do we actually build them? Okay. So the AND gate is non-invertible because
+that's what I told you, because the menu two one. Okay,  so from output 0, you
+will not be able to do which input it came from.  So, Bennett in 1973 came up
+with, saying that use an extra bit. Okay, so use an extra qubit and then you
+equalize the lines. So, But it simply says that if you have A and B and your
+result was coming in C,  don't get the result in C. You get the result in C, but
+use a separate line called auxiliary. So now you're having a three input
+circuit. A and B remains as A and B and C is actually was supposed to be a
+function of A and B. Okay. So, so now because you have an XOR out here, you will
+be able to get back to the original A and B. Okay. So this is a permutation of 8
+inputs and it's reversible. It is the Tofali gate. And I told you that erasing a
+bit costs about energy, reversible logic erases nothing. So you don't explain
+anything. Okay. So the reversible gates that we have encountered,  NOT, CNOT we
+know, Tofali we know. And there is a third one, is known as a friend-kin.
+Friend-kin is basically you swap only if the controller is 1. So it's again a
+control unit. So all these three are. examples of your controlled unit. So with
+a few extra bits fixed to 0 or 1,  the idea is that the tofoli alone can compute
+any boolean function. Similarly, fretting also can do. So this gate is actually
+a universal gate, even this. So every gate is its own universe. You run it twice
+and your backward is started. You know this, correct? If I do this again, this
+will become A. So that is the meaning of running it in reverse. So I want to
+build These are my classical gates. These are my classical gates. I want to
+equalize input and output. So I actually have to use an ANSELA initialized to
+zero. Okay. So what do I do?  I, this is my to follow gate. Okay. So now this
+initial, this is initialized to zero. So this function is AB. Okay. Why is this
+function AB? This function is AB because remember it will invert. if both of
+this is 1 if both a b are 1 whatever is on the target it will get inverted what
+is on the target? 1 is on the target and hence it will get 0 is on the target
+hence it will get inverted into 1 and if any one of them is a 0 then this one
+remains at 0 similarly for the other case for OR you do this and that you will
+get so OR is essentially comes from your DEPO So what you can try and do is that
+what you will do is basically as part of the exercise you'll probably prove that
+these things work or you get the equivalent circuits and actually also show that
+it works.  So, so the other thing that is very important from a quantum
+perspective is this. Suppose you have a gate like this. Normally we can draw a
+circuit like this. Okay. C, C1.  So if you look at these two signals,  C1, and
+see they actually have a fan out.  Fan out means you have some information here
+on this line. It is going on two different lines.  How do you do that?  The way
+we do it is on this line psi remains. On the other line, we make a copy and send
+it along that line. That's exactly how fan out is implemented. Now this is
+unfortunately, unfortunately not possible in quantum. Quantum prohibits. because
+you cannot clone a state. Copying means cloning. So you cannot clone a state
+because it comes from your basic quantum mechanics Heisenberg principle.  So you
+cannot actually clone a quantum state.  So this is important. So how do you do
+things? So what do you do is that you cannot actually clone a system, but you
+can actually use the CNOT to copy a state.  So CNOT can copy only a basis state.
+So, a and 0 can be made a and a, but it cannot make two copies. So, keep this in
+mind. So, only basis states can be copied and that is something that we will use
+or Amit is going to use either Amit or IA going to use in teleportation.  So,
+reversible synthesis, the one that we were talking about, we want to be able to
+XOR,  write XOR in terms of the reversible gauge that we know. So, majority of
+X1, X2, X3 is this particular function.  So this is in classical.  Okay. So
+basically if you want to do this, then see you are doing x1 and x2 with the
+third qubit. Correct? So that's one term. Both x1 and x2 should be one for this
+term to be flipped. Okay. x1 and x3, x1 and x3 with this should be this and x1
+and x2 and x3 should be with this. Correct? And y will therefore then give you
+majority. Okay. So now what have we done? We have implemented this using CNOTS. 
+So longer functions will need more scratch bits.  So you want to minimize that
+also. So we'll leave this part out.  I won't do it in detail because I haven't
+done DOS-JOS-JAR. When you do DOS-JOS-JAR in the Thamit, you'll see that. I will
+leave out the garbage problem for time being now.  So the idea that we want to I
+said that if you go in the forward direction, you spend energy. If you come on
+the other side, you give up energy. So therefore I would like to go this way and
+then come back this way. Okay. So this is doing my computation for me. Okay. I'm
+interested in this result. Okay. Only one measure, just one bit. I will get the
+answer for just for the, I don't need to measure, look at the other qubits.
+Okay. So therefore what I can do is that I can actually copy this to my output.
+After I have copied this to the output, I can actually take the function again,
+that means run it in reverse and I will actually get back my original state and
+the answer label. Remember this is happening in time. So I perform you, go in
+the forward direction, copy the output to this output line and then I go along
+this direction to get back. So therefore in principle, I have wasted no energy.
+The only energy that I have wasted is performing this readout. because I'll
+presumably do a measurement.  So this is the copy, compute, copy, un-compute
+block. Okay. So you use twice the gates, but you get very low energy
+implementations. So the bit oracles and phase oracles are implementations of the
+oracle functions that we had seen earlier. So how do you get, so if you're doing
+this as an oracle, okay. So how do you implement this? So this will require one.
+and this will require another xor. Phase is given by this.  So these are oracles
+that you used in Dosh.  So if you want to do a three input AND gate,  correct?
+So you know what an AND gate is? It's basically A1, B1, C1 and you say 0 0 0 up
+to 1 1 1 and you get a sum and a carry.  This one would have a 1 1.  So there
+are these three  inputs and then this is your sum okay and then you do the
+uncompute and your final result is x and one clean answer to make it a c3 this
+this is for the phase oracle what it essentially means that you are trying to
+see that you will get a one only if your input is 101 okay so the notebook has
+this so this again i'm not doing i'm rushing through it because this will become
+more clear when you do the corresponding Grover's algorithm or Schor's
+algorithm, et cetera. For example, you're looking for this, this is a search.
+This is there in Grover's algorithm.  So we'll leave this part out for the time
+being.  So the last thing is that you want to do, the question was, can I do
+three plus four? Yes, you can do three plus four because classically you can do
+three plus four. So whatever circuit you have for 3 plus 4, so you have a half
+full adder circuit, correct? 3 bit full adder, because 3 and 4 is,  the answer
+is 7, correct? So the result will be in these bits, correct? So I actually use 3
+qubits, and I know what each full adder does. We had the circuit,  and so this
+is one full adder. This is one full adder, and there is another full adder. So
+S0, C1, S1. c2 and s2 s3 are the final sums. You will not get a final carry
+because we are assuming that the numbers will not overflow.  The example that I
+have in the notebook also does for 3 and 5 so that you get 8. So what happens
+then? So your answer will be 0 and you'll have an overflow bit.  So the idea is
+you can actually see how many gates do you need?  okay so these many gates do
+you need and so what is the cost you need nine qubits out of that and then the
+gates are five tofoli's and five c0's c1 and c2 are the garbage okay if you
+clean them you need more this thing and but the chip has no tofoli remember I
+told you tofoli gates are not available so therefore what do you do For every to
+fully we will see that we need about 35 CNOTS and 35 T type gates.  Before the
+chips wiring actually adds more swaps. So the total cost is very high. So a
+classical adder can do it in nanosecond and requires almost no energy. Quantum
+computer only wins in some. So in principle you can do it but it's not worth it.
+So these are your summary of the gate cards. These are the gate actions,
+measurements and uncompute that you do.   So this slide has this notebook has
+reversible synthesis whatever I did in the class the bit oracle and phase oracle
+this becomes more clear when you actually do Grover and then and other things
+and then this is the uncompute with Ancilla the 3 plus 4 this thing gives you
+also tells you how many circuits you need okay so let's execute that okay so 3
+plus 4 is 0 1 1 so you get that and then So this is the circuit which does the
+to follow.  Okay. Now this three plus seven, that's basically whatever you have
+written, he just dropped nothing great. Okay. And this one is the important how
+many gates see what I'm saying is that the basis gates are CX, HTN, TDAG.
+Correct. So these are the levels that you have and the Qiskit will actually map
+it to these gates. And then you want the basic, the answer to this. Correct. So
+if you look at the answer that he gives, so he draws this circuit. this circuit
+as this equivalent circuit because these are with his native gates and gives you
+the total number of these gates.  So the next thing that I wanted to do was to
+actually show you this.  So go to my website.  You know how to optimize the
+gates. You know those rules, correct? But there is a compiler.  It does the same
+thing for VLSI synthesis,  for instruction synthesis in normal compilers, etc.
+So you really,  that's an unsolved, it's an NP-hard problem. Instruction
+selection is NP-hard. So if you go to my website and so the site is this.  So
+you go to this labs.html.  Yes, thank you. Okay. So if you look at, so what do
+have to do is this. Okay. So you download the file from this thing.  and you
+open colab with your google account you upload the file and run the first set it
+takes a little bit of time because it has to get the kisskit things and then run
+the cells in order if you want to do it on your own laptop that's the one that
+these are all small experiments you don't have to do it on google this is the
+file that you these are the things that you have to download so it's basically
+kisskit kisskit ar numpy matplotlib and the legec thing You can't see my screen.
+You can see my screen. Correct? No, the you're still on the gate card. No, it's
+not on the web page. But anyway, you are seeing that you can see you can see the
+web page. Correct? That's important. Correct. So now if you're on the web page,
+that's good enough. So because I was describing what is on the web page. So this
+is the the if you see the requirements dot text, it just tells basically what of
+the Python files that you need to download or have in your machine in the
+environment. And then you can  run those labs in your own machine.  Okay, so
+that's what I thought we would do.  we have the first two labs that I had
+planned around cascade the lab 0 and lab 1. The lab 00 is also some maths
+questions which are been which have been also in the python format because that
+was what we originally thought that we will give you the everything in python.
+Okay, so everyone can access this page. This is something that you should. This
+is where I will post this labs.  that is because Qiskit is going to be the
+implementation engine. Correct? So that's why we will keep everything.  There's
+no dependency on any machine in IT Delhi. So you can do it on your own. For the
+capstones, what we will do is that you will actually create a Jupyter notebook.
+Every cell would have a value. that it will evaluate on internally and then
+finally an answers JSON will be you'll have to submit to your LMS that we will
+work out at some point and tell you how that will be done the capstone things.
+But for now, these are all practice sessions. These are things that whatever I
+discuss in class, I will actually have a notebook for that along with a set of
+programming things that you should try out on your own.  In this one, if you see
+the notebook is complete,  correct? Whereas I would like you to write your own
+cells. So that is what we will,  that's how we plan to go up. Okay. So my
+question is why is the lab page not, now the lab page is visible, correct? Okay.
+And it does switch.  So this lab is the pivine file is basically this particular
+file. It's the one that we did in cluster. Yeah. Three lab for the time being
+actually the two of the first one is mostly redundant because that's only maths.
+Any other questions? So the today's slides also will have some questions and
+yesterday's slides had some questions or combined solutions I'll post by on
+Friday.  I believe no scalar will get back to you, but I think we are not doing
+that. We will not have during you. It's our mistake. We should have actually
+planned for. Okay, if there are no further questions, I think we will stop here.
+Please actually familiarize yourself with Qiskit.  Familiarize yourself with
+Bloxphere now that you can actually move things around. You can see, you can do
+bigger visualizations. The one in that.  other site which was Quirk is actually
+very small. Correct? These visualizations are very small. So now you can do it
+on Qiskit. See the probability stats. You can actually plot them as histogram
+also. There are plenty of tutorials on Qiskit.  The important thing is that just
+familiarize with the syntax and try and follow the difference between the other
+courses that are there on the net and and other. places is that we make it the
+biscuit part anyone can do. OK, if you're a good Python programmer, you'll be
+able to pick it up. But the algebra and the intuition and the way to build
+algorithms is what I think we are trying to teach you.  try to make advantage,
+try to get to make the most out of that so that you're able to come up with a
+new algorithm, just not use biscuit. Qiskit is like a calculator for us. 
+Whatever we can do in Qiskit, can do with the algebra. And the algorithms
+actually the way Amit and Arunajendra will teach you. That's the USP of the way
+we deliver things in this thing. We're not just teaching you Qiskit. Qiskit
+anyone can do. It's like anyone can use Python.  Python is.  starting anyone
+everyone actually uses python but the important thing is that if you're a
+chemist the chemistry part is important rather than the python part if you're a
+physicist the physics part is more important than the python part so here also
+if you're trying to do quantum try and understand the the intuition first the
+intuition and then the algebra sometimes the algebra is very simple but the
+intuition is high okay in fact it was happy to see that you'll ask these
+questions that where are we rotating?  Someone yesterday asked, it could be a
+reflection, correct? So these are very simple questions, but they actually are
+things which make you better than just programming in Gisk. OK, so thank you.
+Have a nice evening.

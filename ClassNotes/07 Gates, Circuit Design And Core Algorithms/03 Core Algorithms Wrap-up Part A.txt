@@ -1,0 +1,978 @@
+Good Professor. Good morning.  Good morning everyone.  Okay, so welcome.  So
+today we are going to look at phase estimation again.  Last time this was a bit
+abstract.  So I want to go over it again and explain some use cases.  Not
+audible?  Just one second. Give me a second. see. Should be on. Okay. Yeah. All
+right.  So and the plan is, you know, we have three lectures remaining today and
+two on Saturday. And we will eventually come to, I want to show you factoring,
+which is the most, one of the most important applications or achievements, I
+would say.  Now, factoring is just one of the applications, right? If tomorrow,
+you know, a general purpose quantum computer is built,  you can ask, you know,
+what are the techniques that we can use it for?  And one of the techniques would
+be phase distribution.  Factoring is just an application of phase distribution.
+There are many other applications, as you will see, you can all. And so, know,
+this is one tool that we can use. So what are the tools that we have learned? We
+have learned quantum Fourier transform. So what was quantum Fourier transform?
+It basically said that n is a large number.  So n is a large number 2 to the n. 
+And as such, classically, I cannot even store capital N numbers. But I have a
+circuit which takes vector x, state x could be anywhere from 0 to n minus 1. So,
+think of x as n small n cubits, it takes x n cubits and outputs a superposition
+of 2 to the n other states.  It outputs a superposition of 2 to the other
+states.  We will not share it.  So, other side my screen sharing is disabled. 
+Can you allow screen sharing?  Yeah.  Now try.  So, now hopefully you can see
+this. So,  you start with small n cubits. And I output a superposition of all
+possible 2 to the n qubits. So it's a huge superposition.  So k is equal to 0 to
+n minus 1. And here, I have some coefficient, omega to the kx. And I have to
+also scale it so that it is all OK.  But classically, this was not possible to
+do. Classically, it's not possible to do such a thing.  Because the right-hand
+side has too many terms here. And with quantum, you can do this. right. But the
+problem is, if you prove it, it will collapse. So, but this is one circuit that
+we saw, and the circuit took only n squared time. If remember, it has only n
+squared a, so n squared time.  So,  using such a circuit, would achieve this.
+So, this is what we achieved. This is the entire thing we achieved using quantum
+transform. So, that was one achievement. The other achievement, which is an
+application of quantum Fourier transform is what we are going to see today. 
+Now, some of you were, questioning what is the application of this and this
+seems too abstract. So I thought maybe I'll just give an example so that this
+becomes clearer and then we will come back to this, a unitary matrix. But keep
+in mind what is a unitary matrix? Unitary matrix is a matrix where it does not
+change the length. When you apply u to a x, the length of ux is same as length
+of x.  And what we are interested in, let me just repeat what we're interested
+in here, that a unitary matrix the property that if you multiply it with an
+eigenvector u, this eigenvector has an eigenvalue which is of the form.  So, in
+other words, u, small u is a vector, so that if you apply u to it, it gets
+scaled by some sort of phase and you want to know what is this phase. So, let
+take an example, more concrete example so that things are clearer and it is also
+a very simple example.  So, imagine that I have let us say some numbers,  let us
+say I have 6 numbers, I get in  And what is going on is that, let us say I have
+a function,  transformation,  which maps 0 to 1, 1 to 2, 2 to 3, and then it
+cycles back. Actually, let me make it cycle through for the time.  And then
+again, 3 goes to 4, 4 goes to 5, 5 goes to 3.  So, let us say it an example like
+that. So, in other words, 0 goes to 1, 1 goes to 2,  2 goes to 2, 2 goes back to
+0.  and similarly 3 goes to 4, 4 goes to 5 and 5 goes back to 3.  In other
+words,  if you think of this as basis vector, if somebody has coordinates a, b,
+c, d, e, f, this unitary transform which is which I calling u, so remember a is
+the coordinate of u. So, because 0 is going to 1, a will come to the second case
+which is just like a, b, c and then f, b. So, among these there is a cycle,  3
+in this cycle. So, that is also good. And let us say you know I did not know.
+that this was a cycle of size 3. Imagine that you know you had many long large
+set of numbers here instead of just 5 and there was some cyclic pattern like
+this. Okay, I don't know what this cyclic pattern is.  Let's think like that.
+And I want to know what that is. First of all, is U a unitary matrix? So U is a
+unitary matrix. Why? Because if you look at ABCDEF, it's just rearranging them.
+It is what is called a permutation matrix. It's just permuting. So it is not
+changing the length of the vector, right? The coordinates just get permuted. So
+first of all,  Now,  question is what is eigenvalue of u? What are the
+eigenvalues of u? Well, one eigenvalue is, mean in other words, what are the
+vectors which are left unchanged? So, one eigenvalue is all 1s. So, if you apply
+all 1s, then they become all 1s. That is one eigenvalue. Is there something more
+interesting? So, let me see. Let me try to convince you that there is something
+more interesting also. So, let theta denote 120 degrees.  So, I will write it
+as, know, in terms of pi, right? So, 120 degrees, why am saying 120 degrees
+because think of, think of this is some sort of rotation.  So, from 0 to 1
+slight rotating by 120 degrees, 1 to 2 this 240 degrees and 2 back to 0 is 360
+degrees all the way back. So, think like that.  So, I am going to construct a
+vector.  So, let us look at this 0 plus e to the i theta 1 plus e to the 2 i
+theta.  So, all I done is I have given the phase of 120 degrees and this has got
+a phase of 240 degrees.  Now, what happens when you apply u to this? What do you
+get? When we know what we get,  0 becomes 1, 1 becomes 2 and 2 becomes 0.  Now,
+what I will do is I will multiply the whole thing by e to the i theta. So, what
+I will do is I will take out e to the minus i theta and multiply by, this is 1.
+So, I can do that. So, I am multiplying it by 1. have not done anything, I have
+just multiplied by 1, right? So no change whatsoever. Now what is this number?
+If you take, if you take this inside, okay, the coefficient of 0 is e to the 3i
+theta which is 360 degrees, so it is back to 1. Coefficient of 1 is e to the i
+theta, coefficient of 2 is e the i theta. You get back the starting value. You
+get back this. Okay, so this is equal to, let me write it here, e to the i theta
+times what you started with. So what has happened? If you could figure out this
+theta, is the phase, this is what we are after, this is your vector u, that is
+eigenvector. So, this eigenvector u has eigenvalue e to the i theta. So, if you
+know what theta is, theta is 120 degrees, you can figure that out, then you know
+what kind of permutation this is. So, that is why this is one of the
+applications as you can see of phase estimation.  So far so good.  Now, of
+course, you can question, there many questions you can ask, I mean, how do I
+even get this u?  I do not have access to this u. If I knew u, will have to
+write u as some sort of, I will have to know theta, otherwise I do even know u.
+So, let me just show you that you do have to know u. So, even if you do know
+this vector u, you still get some information about theta. We come to that point
+later on.  Now, you can ask,  where does all of this show up in number theory,
+in factorization? Why are we even bothered about these kinds of connotations? 
+Let me just give you a hint of that and we will come back to this in the next
+lecture when we go into this deeper. But still let me give you some examples,
+some sort of idea where is this kind of cyclic permutation is happening. And
+note that this calculation would also work if this was not 0, 1, 2. If it was
+like this, suppose it was more like 0 goes to 2, 2 goes to 3, 3 comes back to 0.
+ and 1 goes to 4, 4 goes to 5 and 5 comes back to 1. Even then I would be able
+to figure out that 120 degrees is a eigenvalue, e to the i theta, theta is 120
+degrees. Even then it is fine.  So where does it all get together in number 3? 
+So in number 3 what happens is that, let say I am doing arithmetic mod 16.
+Remember we always do arithmetic mod. So let us say you are doing mod 16.  So
+start with 3. And what I am going to do is I am going to just keep multiplying
+by 3.  So what happens when you multiply by 3, you get 9.  Then 9 times 3 is 27.
+27 mod 16 is back to 11. So you keep on doing this. 11 times 3 is 33.  33 mod 16
+is 17. 17 times 3 is 51.  51 mod 16 is back to 3.  3, you get back to 3. So what
+is happening is that if you keep multiplying by 3, you will keep cycling like
+this between these four nodes.  And what we will show is that if you can find
+out these cyclic patterns, you will be able to factorize 16. So this is a deep
+connection, right? It's not clear why. So that is why we are after finding
+eigenvalues.  Because if you can find eigenvalues, you get clues about the
+cyclic structure. And if you can get clues about the cyclic structures, you will
+be able to factorize. Now, getting close about the cyclic structure, 
+applications also, not just fact. So, in some sense, this is a very important
+thing. So, you will see a few applications today also,  if we reach till that
+point, but that is where we are. So, this is the context.  The context is that I
+have given you a matrix U,  a circuit which computes U and I have also given you
+a vector U.  such that this is e to the 2 pi i phi.  Any unitary matrix
+eigenvalue has to look like this, there no other option. And my problem is to
+estimate this phi.  Now, what kind of circuits have I given you? I have given
+you circuits which can compute u for you, which can compute u square, u cube, u
+to the power 4, all powers of u. So, you have circuits where they can compute
+all powers of When we are computing these powers, we will be able keep on
+applying u. So, that is easy.  The other thing, but more important than just u,
+what I have given you is a controlled circuit. Controlled circuit means that
+there is a bit, there is a qubit here, let us call this control bit.  And then
+there is a circuit for u or u square,  let say u square, could be u, u square,
+if you have anything. And what is going to happen is that if control bit is 0,
+then nothing happens to x, x just goes out as it is. But if x is 1, then what
+you get is, you apply u square to x. So imagine that this x was the vector u. So
+what is going to happen?  Well, if c is 0, then nothing happens. u comes out as
+it is. If c is 1, then what comes out is the vector u multiplied by this face. 
+So these are the kind of circuits you have.  And in here, you can place u or u
+square, u cube, any power. So somebody has given you all of these. And my job is
+to figure out what this phase phi is. So, that is the context. So, what is the
+good and last time, so let us do this again.  what happens, so what we saw last
+time, let me repeat what we saw.  What I showed you was that you can create a
+vector or state which looks like this.  So, is a question, sir thinking
+geometrically in 3D, is it like rotating the basis vector about?  Yeah, so this
+is something,  okay, you are thinking back in terms of the permutation, right?
+So, geometrically, it is rotating x, y, but let us, but here the application
+will be more number theoretic, right? So, you can think like that, but that is
+not where we are going. So, last step is what I will repeat today also, that you
+want to create states which look like this. So why do I want to create states
+like this?  So remember in sort of, if you remember the Hadamard matrix,  what
+you get out of it is you get plus minus one. So if plus state, if you remember
+is you have a plus here in the minus state, have a minus here. So it's analogous
+to that. It says that look here, I will get a state which looks like this.  And
+how will I get a state which looks like this? It is exactly by the control user.
+ So let's see. how will I get by control u circuit?  Let us say you have
+starting state is 0 plus 1 by u. So, that is your control bit and this is your
+vector u and you supply this to the circuit for you. So, this is the control u
+set. Now, what will come out?  So, if you think about this,  when you have 0
+tensor the vector u that comes out as it is because nothing happens to that. The
+other one 1 tensor u, when you apply 1 tensor u, u gets multiplied by the 2 pi i
+phi times, so that is what comes out. I am hiding the 1 by u2 factor. So, this
+can be written as 0 plus e to the 2 pi i phi 1 tensile.  So,  the qubit here is
+now a superposition of 0 and 1,  but the phase has become, the phase of 1 has
+become e to the 2 pi i, which is the eigenvalue of. So, what is the good? And
+how do I create 0 plus 1 by root 2? Well, that is very easy. We already know if
+you apply Hadamard, give it to 0, then you get this. So, in this manner, I can
+create this k.  And if I replace u by u square, what will happen? Well,  the
+exponent here will get multiplied by, so you will get e to be 4 pi i phi, 8 pi i
+phi.  So,  replacing u by a power of u will just multiply the phase, nothing
+else will happen.  So, okay. So this is where we were.  And we discussed a
+little bit about how do you build a U square or U cubed. One way is to just
+apply U again again. But in certain cases, you can do better. For example, if U
+is just a rotation, then U squared is rotation by twice that angle, thrice that
+angle, and so on, so which went directly.  So that was just a side thing. Now,
+this was a slide where we said that if the phase is phi, then what we are
+looking at is e to the 2 pi i. This is what we are interested in. is the
+amplitude is getting multiplied by this complex number. And then what we said
+that look,  you only, you can ignore the integral part of phi. So, if phi is
+like 2.71, then you can ignore it because ignoring that 2 does not make a
+difference to this complex. It is like rotating by 360 these two times. that can
+be ignored.  So,  and the reason why we said this is that when you look at e to
+the 4 pi i phi,  e to the 4 pi i phi is what it is doing is it is multiplying
+phi by 2. So, this is this I can write it as 2 pi i times 2 phi, I can write
+like that. So, what happens when you multiply a decimal by 2. So, this is the
+bit representation of phi, when you multiply it by 2, this phi 1 shifts to the
+left. And we said that whatever is before the decimal can be, so this
+essentially becomes 0.5253 and so on. So this 5 was 0.515253 and so on. By
+multiplying by 2, you can basically remove the first bit after decimal. By
+multiplying by 4, next two bits can be ignored. So this is where we said that we
+can sort of cancel out 515253 by just multiplying things. So this picture here
+says that. When you multiply by 2 to the j,  what will happen is the first j
+bits of phi 1 up to phi j will get cancelled out. So, you will start from phi j
+plus 1 phi j plus 2. So, that is a simple observation.  Why are we doing this? 
+The reason why we are doing this is suppose phi is a 3 bit number, phi 1, phi 2.
+So, first I will estimate phi 3. I just want to deal with phi. Now, how will I
+deal with phi 3 only?  And the idea is that if you just want to deal with a one
+bit number, what you can do is you can look at you instead of u, you want to
+look at the fourth power of u. If you look at the fourth power of u, then
+remember the phase for that, the eigenvalue for that would be four times the
+eigenvalue for u.  If you multiply five by four, these two cancel out. So this
+is basically the eigenvalue of u to the power four, the phase of that is just
+0.5. It just depends on one bit. So, by using u to the power 4, you will be able
+to figure out what phi 3 is. Once you know what phi 3 is, you will be able to
+figure out what phi 2 is. Once you know what phi 2 is, will be able to So, in
+other words, to figure out phi 3, you will use u to the power 4. To figure out
+phi 2, you will use u square. And then to figure out phi 1, will use u So, you
+apply the circuit or powers of these control circuits three times. Each time you
+apply, you will get one bit of that's there. So, I hope that is clear.  So, let
+us move on.  this was an example, which we said, we said that let us see the
+easy case first.  So, what is the easy case? The easy case is where the phase
+phi has only one. So, in other words, we looking at the case where you are down
+to phi 3, just one bit. So, let us say the phase is just one bit,  phi 1 is 0 or
+1 and the phase has just one bit of information. So, in this case, we said that
+if you apply now, what is this circuit here? This circuit is exactly what I had
+shown you here.  So, this is exactly the circuit we saw,  where you are able to
+generate, this is exactly the circuit here, you are able to generate qubit like
+this.  So, you are able to generate 1 by root 2 0 plus e to the 2 pi i phi 1.
+So, this is something I can generate.  So,  let  So don't get, yeah, so I don't
+want to sort of show you the same circuit again again, but what we saw, let's
+write it down, what we saw is that by applying this Hadamard gate here, you can
+generate one zero plus e to the two pi i phi one by, this is something you can
+always generate. And this is what it is doing. If I control you, you will
+generate this. So at this point here, you are going to get this. It's exactly
+the same thing I showed you. You can always generate this. are you generating
+this by applying control u.  So, control u acts on 0 or does not act on 0, acts
+on 1. you get this. Now, if phi is 0. phi 1, that is phi is phi 1 over 1. That
+is another way of writing phi 1. So, phi is phi 1 over 1. So, if you substitute
+it here, what do I get? I get e to the 2 pi i phi is equal to e to the pi i phi
+1, the phi 1 is 0 or 1. So, this is cosine of e to the i theta. is cosine theta
+plus i sine theta.  So, phi phi 1 plus i sine phi phi.  So, phi 1 is 0 or 1
+irrespective of that this becomes 0. What happens to this? If phi 1 is 0, this
+is 1. If phi 1 is 1, cosine of 180 degrees is minus 1. So, it is minus 1 or 1
+depending on phi. So, it is equal to minus 1 raise to power. So, this is equal
+to 0 plus minus 1 raise to the power phi of 1.  So far so good.  phi being 0 or
+1 follows from the Hadamard transform.  No phi is I am telling you that phi is
+like that. So, u has this property,  u has this property that u times u is equal
+to e to the 2 pi i phi times e and phi is a one bit number that is what I am and
+giving this information. It could be Hadamard, but let us say is any
+transformation. So, now this is either plus if phi 1 is 0, and minus if phi 1 is
+1. But I can distinguish between plus and minus. How do I distinguish between
+plus and minus? If I measure it in a plus minus basis,  I will know which one it
+is. Other option is that you apply Hadamard transform again. If you apply
+Hadamard transform, if you had a plus here, it will become 0. If you had a minus
+here, it will become 1.  So, if you apply Hadamard transform, what you get out
+is exactly 5.  So, if phi 1 was 0, you will get 0. 5 1 over 1 we will get
+because minus becomes 1 plus becomes 0 when you apply Hadamard. So plus when you
+apply Hadamard becomes 0 minus when you apply Hadamard. So in other words you
+will get 5 1. So you get a state which is exactly 5. Now let us do the same
+exercise when pi is a 2-bit circuit.  So this was 1-bit circuit. Now let say
+what happens when pi is a 2-bit circuit. Now do 2-bit number.  So now again,  as
+I said earlier, I will use u square to estimate phi 2 and I will use u to
+estimate phi.  So let's see how I will do this.  So we first apply u square.  So
+remember, I can get the state 0 plus e to the 2 pi i phi. So this is a state I
+can always get. and I can always get 0 plus e to the 4 pi i phi 1 by root. This
+is a state also I can always get. How will I get the second state? By using u
+square.  So,  by using u square,  I get to that state. Now, what is 4 pi i phi?
+4 pi i phi is 4 times phi is equal to,  as we said,  you can ignore phi 1. So,
+this is same as, this is same as e the 4 pi i phi is equal to e to the i phi phi
+2.  Again, if it not clear, let me do it by hand phi is equal to phi 1 over 2
+plus phi 2 over 4.  So, when you multiply by 4, so 4 times phi is equal to 2
+times phi 1 plus phi 2. So, when you raise e to the 4 pi i, this term will
+become 1 and this is the one that survives. this is what we have been saying
+that you will erase, erase phi 1. So, you get phi 2 and this is exactly minus 1
+raised to power 5. So, just like before, this is exactly the one bit example.
+So, this becomes either plus or minus. So, no change whatsoever. So, by just
+using u square, you will be able to figure out what phi 2 is. So, this circuit
+will be exactly, let me show you the circuit.  So, this is a circuit where,  so
+there is a lot of thing here in the circuit, let us ignore everything. Let me
+just show you what happens with 5, this is estimating 5, this is what we want to
+estimate. And what is happening is that you are just running a controlled U
+square gate. So, this is your control for prime 2. And what here you create 0
+plus 1 by root 2, you apply U square, at this time you get plus or minus and
+then you apply Hadamard gate. So, ignore rest of the circuit for now. So, you
+can get 5 2 by just applying U square, just like before, no change whatsoever.
+that is the questions.  Phi 1 being 0 or 1 follows from the Hadamard transform. 
+Well, we are not looking at phi 1 yet.  Why phi is equal to phi 1 over 2?  Oh,
+okay. So, you want to ask why in the previous case, why? So, if I write phi is
+equal to 0.51, if I write a number like 0.1 in binary, what is it? It is 1 over 
+In decimal, if you write something as 0.5, it is 5 over 10.  Write something as
+0.57, 0.5 over 10 plus 7 over 100. when you are writing in binary, something
+like 1 1 0 1, this is 1 by 2 plus 1 by 4 plus 0 by 8 plus 1 by 16 by 8.  So,
+this tells you phi 2, phi 2 is very easy to see. Now, what happens for phi 1? 
+So,  phi 1, now let go back to phi 1.  So, what is e to the 2 pi i phi? So, e to
+the 5 remember is this quantity.  So, this is e to the 2 pi i and remember phi
+is phi 1 over 2 plus phi 2 over, this is what phi is because phi is phi 1 phi 2.
+So, let us further try to understand what this is and remember we already know
+what this quantity is, we know as phi How do we know phi 2? Because we applied u
+square and that is, so I have figured out what phi 2 is, my job is to figure out
+what phi 1 is.  Now remember I am getting this vector e to the 2 pi i phi.  This
+is something I can get by just applying it.  But the problem is that this has
+both phi 1 and phi 2 embedded. Even though I already know what phi 2 is,  I have
+to somehow get rid of it and just think of phi 1. So that is what I am trying to
+do.  So let see what it is.  If you look at this quantity,  the first one is e
+to the pi i phi 1. That is node. I am getting, I multiplying this by pi i phi 2
+over, I am multiplying it by phi i. Now, this is equal to minus 1 to the power
+phi 1, just like before.  So,  if phi 2 were 0,  if phi 2 were 0, if this term
+was not there, this will be exactly equal to minus 1 to the power phi 1. And
+then I am great. I will again apply Hadamard transform and figure out what phi 1
+is. The problem is that it is getting corrupted by e to the pi i phi 2 over. I
+have to undo this. have to undo this. But know that I know what phi 2 is. So I
+will have to somehow undo this. Once I undo this, then it is back to 1. So
+that's the idea.  So if phi 2 is equal to 1, so I'm multiplying the phase of 1
+by this quantity. And this is what is spoiling my calculation. So what I will do
+is I will first undo this. How do you undo something? Well, this is a rotation
+by,  if phi 2 is 1, this is rotation by some by pi by 2, 90 degrees. So, I will
+apply a reverse rotation and rotate in the other direction by 90 degrees. What
+is rotation by minus 90 degrees? is 1 minus i.  Multiplying by i rotates by 90
+degrees, multiplying by minus i rotates in the reverse direction. And why I have
+written like this? Because you do want to touch 0, you only want to touch 1. So,
+this is what I will do.  So, I will first rotate by minus 90 degrees if phi 2 is
+1, if phi 2 is 1. Otherwise, do not worry.  If phi 2 is 1, you will rotate by 90
+degrees in the reverse direction and then you are back to minus 1 less than phi
+1. you will measure. So, let take an example.  So, suppose phi was 0.11.  So,
+phi 2 is 1, this was phi 1, this is phi 2, phi 2 is 1. And so, what are we going
+to do? We are going to rotate by minus 90 degrees. So, let see the circuit and
+now this will be clear. what is going on here is this was for phi 2 remember
+this is for control for finding phi 2 and this is for finding phi.  So, let see
+what is going on.  So, if you let us trace the phi 2 1. So, this is exactly what
+we have at this moment I have created Hadamard transform I have 0 plus 1 by root
+2 and if I follow this there is a controlled u square. So, at this moment my
+answer is either plus or minus depending on phi. If phi 2 is 0, you have a plus,
+if phi 2 is 1, you have a minus. When you apply Hadamard transform again, you
+get exactly phi 1. You get exactly phi 2. So you have figured out the right one.
+This is exactly like before. Now if phi 2 is 1, phi 2 is 0, don't do anything.
+If phi 2 is 1, what are you going to do? So here again,  this is for finding phi
+1.  So at this moment,  if phi 2 is 1, then you're going to do, this is going to
+undo by rotating in the reverse direction. You're going to undo it. So, at this
+moment, what you have got is exactly plus if phi 1 is 0 and minus if phi 1 is 1.
+ So, r2 plus essentially undoes the effect of phi 1. So, at this moment,  so
+here you have applied a control u gate. So, by applying control u gate at this
+moment, you have 0. plus e to the 2 pi i phi 1. This is just like before and
+problem is that this phi here is corrupted by phi. So, I want to correct that
+corruption. So, that what I doing here if phi 2 is 1, you are rotating by minus
+90 degrees.  So, that fixes the corruption.  So, now it is at this moment here
+you have exactly 0 plus e to the 2 pi i phi 1. So this is exactly 0 plus or
+minus 1 to be phi 1. So the idea is that, so now you can see what the pattern
+is. Let me show you the pattern now. And this is very high level.  So if you
+want to figure out phi 3, you will use the fourth power.  If you want to figure
+out phi 2, you will use u squared.  You will use u squared. But then you will
+also have to undo things. If you want to figure out phi 1, you will use u. So,
+at this moment you have got 0 plus e to the 2 pi i phi 1 pi 2,  but this phi
+here is corrupted by phi 2 phi 3 so you have to add this.  So, there will be
+errors you are absolutely right.  Why is that the fourth power not the third
+power because when I write phi 1 phi 2 phi 3,  this is equal to phi 1 over 2
+plus phi 2 over 4 plus phi 3 over 8. So, this goes like 2 4 8.  So you want to
+ignore phi 1, phi 2, you have to multiply by 4.  So great. Now if you look at
+the circuit here, it looks like Fourier transform set. So now let me, even
+though I showed you all these fancy circuits and you would be wondering how I
+built it, in general it looks very complicated. But let me now show you that
+this is exactly Fourier transform. And that will just simplify everything for
+us.  Because that is something, this kind of circuit we built last time also. It
+looks like it's very similar to the last time circuit. If you see the circuit
+here and go back to what the kind of circuits we drew last time, looks very
+similar. So I don't want to the same effort again. We have already done the hard
+work.  So even though you should only look at this picture at a conceptual
+level, what's happening is that to figure out phi 1, I create this state here.
+But phi inside has both phi 2 and phi. So I have to undo those effects. The nice
+thing is that I know what 5153 are. I have already calculated that before this.
+So I know what 5153 are. So I can undo them. Once you undo them, it is only 5 1,
+which I know how to. It is only one bit I know how to. How do you undo? By
+something to do rotation. And if you go back and look at the slides from last
+time,  this is exactly what was happening in quantum Fourier transformers. You
+were using two kinds of gates. You were using rotation gates and you were using
+Hadamard gates.  So that's what we will do here. So, let us see what is
+happening here. So, let us take an example.  So, let us say that n is equal to,
+so in this case,  let us say,  yeah,  so let me take t as, let us say 2, so u
+and u square. So, you have u u square.  So, using u, we said that we can create
+0 plus e to the 2 pi i phi 1 and using u square, I can create 0 plus e to the 4
+pi i phi 1 by 2.  So, I can create these two states. In general, I will get a
+state like this. So, if you want to read off this complicated looking
+expression, what is it? It is 2 pi i phi, 4 pi i phi, 8 pi i phi and so So using
+u, u squared, u to the 4, I can create another one, u plus e to the a. So I have
+all these qubits. So if you look at the picture here, I have all these qubits
+which I'm creating.  This one is, if you look at, let's call it 1, 2, 3. So at
+1, I have this. At 2, I have this. At 3, I have this. So these are the kind of
+qubits I can create. And if you look at the picture here, I'm looking at three
+qubits.  First qubit is like this,  second qubit is like this, third qubit is
+like this. And the question we're asking is, if I take the tensile product of
+all these three,  why am I saying tensile product? Because I have three of these
+qubits. Question is, what will you get? So you will get 1 by root 2 cubed.
+Inside this, what will you get? Now if you think about it, how many terms will I
+get? I will get eight terms. Why? Because 2. times 2 times 2 is 8. How will
+these terms look like? They will look like 0 from let say here,  0 from here and
+maybe 0 from here, that is it, maybe 1 from here, 0 from here and 1 from here.
+So, maybe something like 1011, 101 and so on. And remember we writing them in
+the decimal form. So, 101 is 5,  011 is 3. So, basically I will get 0 plus 1
+plus 2 plus 3 plus 4. plus 5, all these things. Question is, what will be the
+coefficient amplitudes here? So, if I get something like x here, what will be
+the amplitude? And I want to convince you that the amplitude here depends on x. 
+So, the amplitude here would be exactly e to the 2 pi phi into x. That is what
+you will do. And the reason is like this. So, for example, what is the amplitude
+of 0 1 1? The amplitude of 0 1 1 would be you pick up 0 from here,  you pick up
+1 from here and you pick up 1 from now.  That will be the amplitude of 0 1 1.
+So, this will be e to the 4 pi i phi plus 8 pi i phi.  How much is that? Well,
+this is if you take out e to the 2 pi i phi outside, this is 2 plus 4.  that
+would be 6 of, I will get it in the opposite order I think.  should have
+written,  sorry, this should have been the least significant, let me write it
+correctly.  Instead of writing like this, I will write it in the reverse order.
+So I should have written this first,  okay. So 0 plus e to the 8, because
+that's, 8 is the most significant bit, so I should have written like that. So
+I'll just reorder them, so that, okay, so maybe I should write like this. So
+this is,  Now the question is what is the amplitude of 0 1 1? If you look at the
+amplitude of 0 1 1, I have to pick one from here and one from here and zero from
+here. So what do I get? I get e to the 4 pi i phi plus 2 pi i. That will be the
+amplitude of 0. But what have I done? If you take out e to the 2 pi i phi
+outside, this is in the exponent,  this is 2 plus 1, which is 3. 3 is and is
+also equal to 3. So the amplitude of 3 is e to the 2 pi i phi times. And the
+same will hold for everyone because whatever the bit representation is, what is
+the amplitude of 110?  Well, to get 110, you have to pick this guy and you have
+to pick this guy. But if you look at 8 pi i phi plus 4 pi i phi, take 2 pi i phi
+outside, this is 4 plus 2, which is 6, which is exactly much different.  So what
+we have got is exactly this thing. So, if you using small t, small t control bit
+qubits,  so t is 3 for example, if t is equal to 3 for us in that example, then
+this sum will go had 8 terms and this will be y is equal to 0 to 7,  y and e to
+the 2 pi i phi times, but we have seen this, what is this? This is exactly
+Fourier transform, this is exactly if you apply the matrix F n, is exactly the
+vector if you remember this is exactly the vector f y.  We built a circuit if
+you go back and the circuit that we built not f n but f t, t is n here. So, if
+you build the circuit f t is exactly what you get.  And so, if you apply the
+inverse circuit inverse Fourier transform we said that you will get that.  So,
+what we will get you will get that.  So, now we are we have figured out what to
+do here.  as far as this is concerned,  this is not exactly,  so what is phi? 
+let me take that.  let me take it. Phi has to enter the picture somewhere.  So
+far so good.  So now, this is what you get. Problem is this phi. If phi was not
+there, this was quantum Fourier transform. The phi is somewhat messing things
+up. So, remember if quantum Fourier transform will say that y goes to sum over y
+is equal to t minus 1, x goes to y is equal to 0 to n minus 1, omega to the x,
+y, y. And what was omega? Omega was the root of unity. So, this was going to a
+to the 2 pi i, y is the n.  And you compare this expression.  So, now you
+compare these two expressions. they are almost similar.  How are they different?
+Well, the 2 pi is matching, 2 pi is matching, i is matching, i is matching,  y
+is matching, but phi is 1 by n there.  And this has to be the x here.  So, phi
+here is getting replaced by x by n. So,  if I replace phi by x by n here, this
+is exactly the Fourier transform of x. So, let me say this again.  This is the
+extremely important point. let me go over this again.  Because,  so think of
+capital T as n,  both are same for us. So, if you want to write in the more in
+the standard way that we have been using, this is 1 by root n, y is equal to 0
+to n minus 1 e to the 2 pi i phi y.  Now, what was the circuit f and y?  What
+was the circuit f and y? Well, it was saying that if you give me x,  was going
+to express as y is equal to 0 to n minus 1, same like before and e to the 2 pi i
+x y over n and you compare these two expressions, you compare these two
+expressions, they are almost same. What is the difference? The difference is
+that this phi here has been replaced by this x by n this way. So, for example,
+so if phi were of this form,  if phi were of this form, If phi was equal to x
+over n, so suppose phi was equal to phi was equal to phi over 16. We do know
+what phi is, but suppose phi was a 4 bit number. Suppose I knew that phi is a 4
+bit. Suppose I knew that phi is a 4 bit. So then phi can be written in this form
+x by n.  Because a 4 bit number, how does it look? It looks like phi 1 over 2
+plus phi 2 over 4 plus phi 3 over 8 plus phi 4 over 16. And so, if I take the
+common denominator 16, you get something by 16.  So, 4 bit number is of the form
+x by 16.  So, suppose somebody told me that phi is a 4 bit number, which means
+that phi is of the form x by n. So, now, if I plug in phi as equal to x by n,
+what happens? These two exactly match, which means that if I go in the opposite
+direction, what will I get? I will get x. I know that if I do the reverse of
+this operation, I will get back x. So, in other words, if you apply the reverse
+operation here, what will you get? You will get x which is 5. So, you will get
+5. So, for example, if 5 was 5 by 16, you will get 5 and that tells me what 5
+is.  So, let me repeat this.  So,  it is an extremely important point. So, let
+me, worth repeating. So, what are we saying?  So, what are we saying? We are
+saying that So, let us back up, let start from all over again. So, by applying
+u, I could get a vector of the form e to the 2 pi i phi 1 by 2. Nicole, you have
+a question what if n phi is not an integer,  then you will not get this. So,
+that is an important question.  By applying u square, you get 0 to the e to the
+4 pi i phi 2 by By applying u to the 4, get 0 plus 8 pi i phi. you get all of
+these vectors. Now, then we said that if you take a tensor product of all these
+three vectors, here you plug in this and you plug in this. What do you get? You
+get all possible combinations. So, you get 1 by root 2 cube and then all
+possible combinations x is equal to 0 to 7 xe and the coefficient here would be
+e to the 2 pi i phi x that is what you get.  So,  and this is what remember
+where are we what are we after? We are after phi, we want to know what phi is.
+That is our goal.  But what we have done is we have managed to create this
+value. We have managed to create this. How did we create this?  By applying
+control u4, control u2 and control uget three different qubits. So, we have
+three different qubits and their combined state looks like this. And from here,
+I want to go to phi. That is my goal.  Now the observation is this looks like
+something we have already seen. What have we seen? Well, we saw that if you have
+a state like, so if you recall, recall quantum Fourier transform, what happened
+in quantum Fourier transform? In quantum Fourier transform,  a state x, if
+you're with three qubits, right, so n is equal to 8, x was going to what? x, if
+you applied the transform Fn, it was going to 1 by root 2 cube, okay?  Now,  x
+is misleading, so let me not use x here because then there will be two different
+uses of x. Let me use y here so that it does not confuse the notation 0 to 7. So
+e to the 2 pi i y y.  So here this was going to y is equal to 0 to 7, e to the 2
+pi i x y over 8.  That is what quantum Fourier transform was. Why? Because omega
+is e to the 2 pi i by a in this case. So, this is omega, this is exactly omega
+to the x1.  So, this is what we got. And this is what our quantum Fourier
+transform circuit was. And if you look at these two expressions, they look very
+similar, except that here you have phi, here you have x and y.  So, that was the
+observation. This is where we were. So far so good. Is this point clear?  Or
+should I repeat this part? this part is clear, hopefully,  then what I am saying
+is that suppose, suppose phi is a 3-bit number, does not have to be suppose,
+suppose phi is equal to 0.51525, what happens then?  So, if phi is a 3-bit
+number, I claim that phi can be written as x over n, x over 8 or some number x,
+any 3-bit number can be written as, for example, 101 is equal to 1 by 2 plus 1
+by 8, this is 5.  0 dot 110, this is equal to half plus a fourth, so this is 8
+and in numerator you have 4 plus 2, So, any 3 bit number can be written as x
+over 8. So, then 5 becomes x over 8. This 5 also becomes x over 8. So, what that
+means is the state that you have got here is exactly f n applied to x, the
+Fourier transform with x.  So, No,  U cube is not doing anything. We're not even
+using U cube.  We're using fourth power of E. Because if you multiply by U to
+the r, then it multiplies the phase by r.  So first of all,  now, so this thing
+is exactly equal to fn applied to x. And so how do I recover? Remember, from
+here, if I go back,  if I do the inverse operation, I will get x. So which means
+that from this state, you can recover x, then get x. What is x? x is equal to
+phi into n. Phi was equal to x over n. So, this is equal to 8 phi. 8 phi will be
+an integer if phi is a decimal. If phi is in the range of the form of x over 8,
+8 into phi will be x. So, you recover 8 times the phase that you are on. So,
+whatever you get, if you divide that by 8, you will get exactly.  So, that is
+the idea.  So, again,  So that is what we are saying.  Suppose you know that phi
+has t digits. Now somebody has told me that phi has t digits.  What if phi does
+not have t digits? If it is more than t digits,  then this will not work. 
+Connection between 7 and 8, what is 7 and 8? Oh, 7, we are counting from 0 to 7.
+ There are 8 numbers. My counting always goes from 0 to n minus 1.  So suppose I
+know that phi is t bits. So suppose phi has t bits.  So then.  then phi can be
+written as k over 2 to the power t, phi can be written as k or k over n or k
+over t, is equal to, here we have to use capital T. So, then if I use small
+t-bits,  if I use t-qubits and just take a tensor product here, then by applying
+the reverse quantum Fourier transform, I will be able to get work like it, will
+get t, I will get k, I will get the vector k, just like before. change. So let's
+see what have we got here. So we're saying that if you apply u, u square, u4,
+u8, all the way up to u to the power 2, we t times. So these are t qubits. And
+take that tensor product, it's exactly the Fourier transform of k. It's exactly
+what the Fourier transform of k is. What is k? k is phi, where phi is k-ord. So
+you can recover the state k. We'll get t phi with some change. So, this is
+amazing because by just applying the gate u, the control gate u t times, you are
+able to get all the t bits of phi.  And the catch is of course,  we did all this
+hard work with quantum Fourier transform and that observation is that you are
+able to get the quantum Fourier transform of k here, so you can recover what k
+is. So this should remind you of bursting bazirani. In bursting bazirani, also,
+we got something, and you were able to extract the hidden sort of shift s,  mask
+s. And here also, there's a hidden number k. And we were able to find this
+hidden number k by sort doing inverse k transpose. So good.  Some of you are
+asking me to explain this again. Let me explain this again. This is the most
+important slide.  And once you understand this, will understand factoring, you
+will understand a whole lot of things. So if you're confused, please do ask.  So
+what are we saying?  So let's back up and review again what was quantum Fourier
+transform. Quantum Fourier transform said that you give me a number n,  is a
+proved this small n.  And what's going to happen is that I will use n small n
+qubits. using small n qubits, I can encode any number from 0 to n minus 1. Any
+number like this can be written as small n bits. So, we will have n qubits. 
+when I say x, think of x as x0, x1 up to xn minus 1. These are n qubits
+together, they will be 0, 1, 0, 1, 0, 1, they will encode any number x. And what
+we saw was that if you, I have a circuit which takes order n square time.  
+which can convert X into a linear combination of all the vectors,  0 to n minus
+1, which is omega to the x, What is omega? Omega is the nth root of n. So, this
+is what I get. This is what we saw. So, this is the circuit which I can do, but
+also, I can do going in reverse also. So, whatever circuit I built, the circuit
+was called Fn. This was the name of the circuit.  But if I do the reverse of Fn,
+if I build the reverse circuit and the reverse circuit if you saw last time was
+just the, looking at it in the other direction, in matrix terms, it is just
+conjugate of Fn. So, if you apply the reverse circuit to this complicated state
+here, you will, so if I apply Fn to this, you will get X. So, you will get
+whatever you started.  Now, in the phase transform, what we are trying to do is,
+ we are trying to get So what we saw was that you were able to exactly the same.
+So what we have here is y is equal to 0 to n minus 1.  I was able to create a
+state which looked like this. I was able to create a state which looks like
+this.  How did I create a state like this? Well, what I did was using control u,
+I was able to create states like this, where the phase was getting multiplied by
+2, 4, 8 and so on and took just the combination of all of them.  And by taking a
+combination, because the L-ray number has a bit representation, so if you take
+the combination of all these three qubits, you essentially get exactly this
+qubit, combination of again n qubits here. So again, here there are n qubits
+sitting here.  And the observation is that these two expressions are exactly the
+same, exactly the same if phi is of the form x over n,  phi that need not be of
+that form, but if phi is of that form, these two expressions are exactly the
+same. So, if I apply fn inverse here, I will get x which is equal to n.  So, if
+you apply the inverse, you will always use u  u cube is not an option meaning it
+not useful.  So I get n into phi. So what will happen when you measure this,
+right? When you measure this, now you measure these qubits. When you measure
+these qubits, you will know exactly what are those n qubits. So you will know,
+suppose this is one zero one one, you know exactly what it is. You also know n.
+So you know n into phi. So now you can tell what phi is. So if you get x, x
+divided by n is equal to. So if phi happens to be of this form, x over, then you
+get this. That's the observation.  So,  again at a high level, what did we do?
+We created this state by combination of u, u square, u to the 4 and so on by
+taking tensor product and that thing turns out to be exactly the quantum Fourier
+transform of a vector x if phi is of the form x. What if phi is not of the form
+x over n? What if phi is 20 digits and your n is only 8 bits? Then of course,
+this will not happen.  So I will say that phi would be infinite number of
+digits.  Who knows.  So if phi is equal to k by t, will exactly get the state k
+by applying the inverse.  So remember the notation is that f conjugate is the
+inverse.  So this is an example again.  So again, what's happening is that by 
+is 5 over 8. So, then you can go through this example and just see that. So, you
+will get well if phi is 5 over 8 and you using 3 qubits, what will happen? 
+Well, you will eventually get the vector phi here. So, you be able to get phi
+and so if you measure it, you will get the same.  Now, comes the question what
+if phi is not qubits?  because in practice you do know how many bits 5 is.  Now
+the observation is this.  So phi is not t bits. We are using t bits.  So
+remember we were saying that phi is equal to x over n or k over n.  So phi n is
+equal to k and you will observe k. Now what if phi times n is not n.  You can do
+this calculation, I will not do this calculation what one can show if you do
+this experiment,  you will not get a 5.  So, suppose 5 was not a 5 bit number, 3
+bit number, you will not get exactly one outcome, you can get many outcomes.
+Now, all of what we did will not work because there is no certainty about what
+will happen. But what you can prove and this is something I will not prove, 
+slides have all the details. What you can show is that if you look at 5 into n,
+so suppose 5 into n is not an integer, suppose it is 5.2, so it is not an
+integer. So, what one can show is that there is a very good chance that when you
+run this experiment, the outcome will be 5. It will not happen. If 5 into n were
+exactly 5, you will always get 5. But suppose it is very close to 5, is some
+number, so let us say it 5. something, then there is a very good chance that you
+will see. So, if you run this experiment multiple times,  it is likely that one
+of those times you will see this.  So, if you do the exact calculation, it says
+that, so remember t is same as n for us. So, suppose t into phi is not an
+integer, but k is the number which is closest to t. So,  you are looking at
+denominators of t, so 0, 1 over t, 2 over t, 3 over t and so on. And suppose phi
+is somewhere here, phi is here. means that if you look at t5, the closest number
+to t5 is 4. So, it says that you will get the answer 4 with probability at least
+0.405 with reasonably 40 % of the chance you will get this. This is a
+calculation you can do.  Slides have the calculation, it just uses some
+trigonometry.  if you are willing, then you can do this calculation. I will also
+give this as an exercise for you to try out.  So,  if you want to do that kind
+of calculation, can convince yourself that is the  But so what it says is that
+even though phi is not an exact integer,  t phi is not an exact integer, you can
+get a very good estimate of t phi by sort of finding the closest integer k to t,
+which means that if phi is 20 bit number and you only want to know phi to 5
+bits, then you can do that. So, this will tell you the value of phi equal to 5
+bits. If you just try out  So,  depending on how many qubits you try out, you
+will get that much information out.  Questions?  There is a 40 percent chance
+that you will get it. So, now what about the other 60 percent chance? Well, the
+answer is that you try it multiple times. You have to try it. So, if you try to
+factor a number for example,  so what it is saying is that sometimes the number
+you will get will not be a factor. But if you try it out several times,
+eventually you will get it. Yeah, you will have to try it out several times. And
+this number that I gave you was a pessimistic bound if you do actual
+calculations sometimes it will be greater than 40 percent. So, for example, this
+example shows a t 8 percent. But whatever that number is, it will be at least 40
+percent chance. So, that is what it  So,  for example, this is trying it out for
+a sample case. So, suppose 5 was 1 by 3, so 0.3333 and t is equal to 4. So, you
+are using 4 qubits. So, if you run this experiment, What you will see is that,
+so if you look at what is the closest number,  so now,  so if you look at x over
+16, and you're asking what is the value of x where x by 16 is closest to 1 by,
+that's what we're asking. Or what value of x is x by 16 closest to 1 by 3? It
+turns out that 5 over 16 is 0.3125. So x is equal to 5 is closest. And you can
+see, The outcome for 5 is the chance of getting 5 is about 68 % of getting 6 is
+17%. Rest are very small. So if you run this experiment, most of the time you
+will get 5.  So you can say that my estimate for 5 is 5 over 16. That's not
+correct, but that is correct up to 3 bits of precision in binary.  So this is
+the calculation that we can do.  So this is some sort of And the reason is that
+phi is not exact.  You don't know phi exactly. don't have exactly how. You don't
+even know how many bits are there in phi. But let's say I'm only interested in
+first 10 bits of phi.  So that's the first point.  we will, so for all practical
+purposes, you kind of know phi up to how much estimate you, how many bits of
+precision you want. But of course,  you know, you can ask,  well, four digits
+mean four bits, right? And we are working with binary, right? Remember we are
+working with binary, not with decimal. Yeah, good.  So this slide here shows
+these calculations. I'm skipping this because it's just some calculation.  So
+what I'm saying is that if you want n bits of precision, then you should use n
+plus p, where p is the number of control bits to generate u, u squared, u
+squared. So if you use n plus p bits,  then that's good enough. And if you use
+extra bits, then they'll just give you better accuracy.  So, these slides will
+tell you why this is happening.  This is just some calculation, but for all
+practical purposes, you do not need to know all this. How many times did I use
+u? Well, number of times I applied u was depending on how many bits of precision
+I need. So, I need t bits of precision, I need to apply u once, u square once, u
+cube once and so on, or u to the fourth once.  So, you can do this calculation. 
+Now, now comes the most important The next important aspect and I will spend
+some time on this because it is also very important.  What happens if the input
+is not an eigenvector? So far I have been assuming that you know it. So far I
+have been assuming that you know it. Let u times u is equal to e to the 2 pi i
+phi times u. What if I do know it and I still want to know what this phi is? 
+And in the practical applications,  For example, I showed you this application
+of permutations where this phi was not known.  So,  if you do know phi, how
+would you even generate this u?  It is not possible for you to generate.  So,
+what happens in this case? So, in general, you will not know what u is. If you
+are factoring numbers, you will not know what this eigenvector is.  Now, turns
+out that even if you do know what this eigenvector is, u is, you will still be
+able to get some clue about phi.  is not so obvious right now how, but let us
+try to understand a few basic things.  So, let us see what will happen.  Now,
+what happens is the following and this is something we did not cover earlier,
+but let us do it now.  So, you know, U is a unitary matrix, it will have many
+eigenvectors, eigenvalues.  So, let us say it has phi is one of the eigenvalues,
+but it will have several eigenvalues in general. phi 1 e to the 2 pi i phi 2 and
+so on. So, if u is d by d matrix, in general, it will have d eigenvalues and
+each of them will be a root of unit. And the phi that I am interested in, it
+could be one of these. Maybe I am looking for phi 1, but there will be many of
+these, phi 1 to phi And let us say they are all distinct. They could be, some of
+them would be same also, but some of them will be. Nakul you are asking where
+can we find the proof?  I will share the slides here.  will share the slides. 
+The proof is not, I will give you some exercises where you can try out some
+sample calculations to convince yourself about what I am saying.  You can also
+write a program if you are more ambitious to sort of generate this because you
+can plug in the value of phi and you can write down this expression.  e to the 2
+pi i phi y y.  And then you can figure out what this output is if phi is not
+equal to x by n. So you can figure out what this expression is. And then you can
+figure out everybody's amplitude. So you can write a program which will generate
+this picture for you. Try to do that.  If you want an actual proof, the proof is
+also there in these things.  So I did not do the proofs because you will not get
+much insight.  everyone would be interested in it.  So,  what if, this is the
+next important point that what if I supply to you something which is not an
+eigenvalue, what will happen then? So, suppose U is not an eigenvalue.  So, what
+will happen then? Now, so what I saying is that look,  the matrix U has several
+eigenvalues and eigenvectors.  And, eigenvalue phi 1 could be associated with
+U1, phi 2 could be associated with U2, phi d could be associated with Ud. So for
+example, if you plugged in u1 here, will get a clue about phi 1. If plugged in
+u2, you will get a clue about phi 2.  What do I mean by clue? You will get phi 1
+up to t bits of precision. If you had plugged in u2, then you would have got phi
+2 to t bits of precision.  But let's say I plugged in some random vector u,
+which is none of u1 up to u2. Now what happens is that, and this is something I
+did not prove, but one can prove that if you have a unitary matrix,  u1 up to
+ud, will form an orthonormal basis, will form an orthonormal basis for Rm. What
+is d? d is u is a d by d matrix. So, if you live in d dimensions,  the
+eigenvectors of u will form an orthonormal basis.  This is called spectral
+theorem.  I will, I did not prove it. You can find the proof if you are
+interested. But what it says is that, you know, if you flood in some random
+instead of u, a random psi here, let us say, you know, all of that, right. we
+worked it out and I did not supply you to you,  but eigenvector, but I supplied
+a random sign. And we can go through the entire process and see what will
+happen.  But the point we are making is that if you supply to me any sign, it
+can be written as a linear combination of these eigenvectors.  So, you will have
+a linear combination of these eigenvectors. So, what will happen when you run
+all of this experiment? What do I mean by experiment?  Well, what are we doing?
+are taking,  we do know U admits distinct even if they are not distinct, so some
+of these could be same.  So let us say, let me, think I see what you are asking,
+if phi 1 is equal to phi 2, what does U1, U2 mean?  If phi 1 is equal to phi 2,
+you will get two distinct eigenvectors, two perpendicular eigenvectors. I will
+give you some examples, you can try it. So it not have to admit distinct. So let
+me give an example, so that maybe. let us recall the matrix X. This matrix was
+the flip matrix. It flips AB to BA. So, this looks like this. Now, what are the
+eigenvectors and the eigenvalues? So, if you remember X times plus is equal to
+plus and X times minus is equal to minus plus. So, there are two eigenvectors
+plus if you remember is 0 plus 1 by root 2, this is your plus and minus is 0
+minus 1. are perpendicular to each other, so they form a basis. Which means that
+if you give me any vector psi,  any vector psi, I can write it as a linear
+combination of plus and minus. So, any psi can be written as alpha times plus,
+beta times minus. Why?  Because they are two vectors which are perpendicular to
+each other, they are of length 1, so they form an orthogonal basis. So, any psi
+can be written as alpha plus and beta minus. That is what we are saying. So even
+if you did not supply,  so let's go back to the overall high level picture.
+Let's not lose where we are. So what we said was that if you have a circuit for
+a unitary matrix U, a controlled circuit, and you supplied to me a control bit C
+here and eigenvector U here, what I get here in the control bit here, this will
+stay as U. and I supplied a hard amount gate here,  0 here and h here. So, what
+I get here is 0 plus e to the 2 pi i phi 1 by 4. That is what you will get. And
+then we said that you can replace u by u square u 4 and then you do all of these
+things and then see what happens. But now we are asking that what if u is not an
+So, what if u is a linear combination of the eigenvectors?  for example, here
+instead of u is not plus or minus, but you know some linear combination of plus
+and minus what will happen. So, that is very good that is what we are asking.
+But the point is any vector psi can be written as a linear combination of the
+eigenvectors. So, for example, here the linear eigenvectors are plus and minus
+and then this can be written as a linear combination of plus and minus and that
+is true for any any matrix u.  Now,  by linearity everything is linear. So, what
+will happen if you supply linear combination of the u j to our circuit,  phase
+estimation circuit. What will happen?  Well,  when you were supplying u j, I was
+getting the corresponding phase phi j. So, when you supplying a linear
+combination of u j, what will I get? I will get a linear combination of phi j s,
+by linearity.  So, again, it very easy to figure out what will happen if you
+supply in, this is a phase estimation circuit, if you supply a linear
+combination of all the the eigenvectors. Okay. And so if you measure now, right,
+if you measure now, you will not get one phi j, but you will get one of the
+phases. So what it says is that if the eigen, if you has phi 1, phi 2, phi d,
+and you don't supply an eigenvector, but a linear combination of the
+eigenvectors, what would happen is that the outcome would also be a linear
+combination of those eigenvectors. Okay. And so if you measure, you will get one
+of those eigenvectors. Okay.  So So it says in general, so what is going to
+happen?  suppose the matrix, so this is the final, in some sense,  the complete
+summary of what we have done.  So what it says is that if you supply to me
+matrix U,  which is unitary, and suppose it has eigenvalues 5 and up to 5D. And
+suppose you initially plug in a vector, which is a linear combination of the
+eigenvalues. vectors, uj. You don't plug in one of these. If you plugged in uj,
+what will come out will be an estimate of, so what is this notation? What is t
+phi j this? This is saying that phi j may not be a t-bit number. So this is the
+nearest integer close to t phi. You don't have to. You don't have to. So Nakul,
+you asking how will I express?  You don't have to know what cj's are. But what I
+saying is that whatever you plug in can be written like this. You don't have to
+know exactly how it is. So, what it is saying is that the outcome we will get
+after you do the phase estimation will be a linear combination of T phi j.  So,
+phi 1, phi 2, phi 3, you will get a linear combination of those guys. And so, if
+you measure them, you will get one of them and the probability of getting one of
+them will be exactly equal to C j square, where C j is the corresponding
+coefficient.  Is this point clear? So, you do not get phi 1, you do get phi 2,
+you do not get phi 3. What it is saying is that if you run my phase estimation
+circuit, what you will get is either phi 1 or phi 2 or phi 3 with certain
+probabilities. Why with certain probabilities? Because the initial thing that
+you fed inside that circuit, my phase estimation circuit was not one of the UJs,
+but it was one of, was a linear combination. So, let me write it in a more clear
+way so that you understand. So, what it's saying is that look, I have a phase
+estimation circuit.  If you supply to me an eigenvalue UJ, what I will output
+is, well, If phi j can be written as in t bits and exactly output phi j,  the
+phi j may not be possible to write in t bits. So, let say you are using t
+qubits.  So, suppose you are using t qubits and capital T is 2 raised to power
+sigma t.  So, what you will get is t times phi j, the closest integer to that.
+So, that is what I writing. That is what you are going to get. This is my phase
+estimation circuit. This is what we have built today. Now, what will happen if
+you give me u 1, plus u2 by root 2. What if you supply initial vector here and
+what happens when it goes through phase estimation? Well, I know that with u1 it
+gives me T phi 1 estimate of phi 1 with u2 it will give me an estimate of phi 2.
+ Now what will happen when you measure this? When you measure this you will get
+an estimate of phi 1 with probability half and estimate of phi 2 with
+probability half. What if you give me some other linear combination of u1, u2?
+alpha beta here. So, again you will get alpha beta here. Now, when you measure
+this one, you will get an estimate of phi 1 with probability alpha square and
+you will get an estimate of phi 2 with probability beta square. That is what it
+saying.  Now, if you do know alpha beta, you do know what these probabilities
+will be. You do know what those probabilities will be. But whatever you will get
+will be, sometimes you will get an estimate of phi 1, sometimes you will get an
+estimate. So, again going back to the factoring example, sometimes we will get
+factors, sometimes we will not get factors. But if you get a factor even once,
+that's good enough for me. So even if once I get phi 1, an estimate of phi 1,
+that will be good. So because in practice, I will not know what u is. I a
+eigenvector in space. I will just feed in some random thing inside.  So let's
+see.  Let's take some examples.  And this is an example where I'm saying that
+suppose u is equal to x, the circuit x. And I feed in the input here as u. input
+is 0 here. What will happen? What outcome will you get?  And when,  so let us
+see,  let us do this calculation once again and see what you get.  So, well, x
+has, let say I used 1 bit, t is 1. Why is 1 bit enough? Because x has
+eigenvalues are 1 or minus 1.  And so the phases are 0 or half. Why is it half? 
+Because e to the 2 pi i phi. If you want to write minus 1 as e to the 2 pi i
+phi,  your phi would be minus 1 is e to the pi i. So this is e to the 2 pi i
+into half. So phase will be either half corresponding to minus 1 eigenvalue, and
+phase will be 0 corresponding to eigenvalue. So this is phi. Is it clear why phi
+is half?  into the 2 pi i phi is minus 1, if phi is equal to X has two
+eigenvalues 0 and X. So, when you run this experiment with t is equal to 2, you
+will either get 0 or 1. So, for several because t into phi 2 into phi will be
+either 0 or 1. 0 means eigenvalue is 1 and the 1 here will mean minus 1. So, the
+question is when you plug in the 0 vector here, what do you get as now? And the
+answer is that know, what are the eigenvectors in the eigenvalues of X?  So, let
+us write it down. So, for X, the eigenvector is plus with eigenvalue 1 and minus
+with eigenvalue n. Which means phase is 0 here and phase is  So, 0 is neither
+plus nor minus, but 0 can be written as plus plus minus over n. You can check
+that. So, what that means is that both alpha and beta are 1 by 3. So, if you run
+this experiment with 50 percent chance, phase phi will be 0 and with 50 percent
+chance you will get phi easy. So, half the time your phase will come out to be
+0, half the time your phi will turn out to be up. So, that is what will happen.
+So,  similarly, let us look at another example.  This is a circuit.  So, this is
+your u, which acts on two qubits. So, if it is a, there is a question,  if it is
+a, let me read it out, if it is a linear combination of say alpha 0,  So,  are
+two eigenvalues, phi 1, phi 2, two phases,  probability of phi 1 and probability
+of phi 2 will not be same. And in fact, I will show you there is an application
+of that. So, let us do another example.  Let us say you have a swap circuit.
+What it does is it swaps A and B. So, if you write it down, it acts on two
+qubits that is four dimensions. So, it will have four eigenvectors and four
+eigenvalues. Now, it turns out that the first three eigenvectors 0, 0, 1, 1, 
+they have the same eigenvalue which is 0,  sorry 1, same eigenvalue which is 1,
+which means that if you apply swap to 0, 0, you will get 0, 0, if you apply it
+to 1, 1, you will get 1, 1, if you apply it to 1 by root 2, 0, 1, plus 1, 0, you
+will again get back the same. But if you apply swap to this one, it swaps the
+two things, so you get negative of this one.  And this phase is half. We just
+saw that minus 1 corresponds to 90 degree phase.  And so the question now is
+that if I supply input 0, 1 to my phase estimation circuit, what do I expect to
+see? Which phase will I expect to see?  And if you work it out, 0, 1 can be
+written as a linear combination of these two elements. So, 0, 1 can be written
+as this plus this. Now, for this one, I know that the phase will be 0, for this
+one, the phase will be half. So, again, because there is a 1 by 2 sitting here,
+it means that when you run this phase estimation circuit, half the time you will
+get a phase of 0 and half the time you will get a phase of. So,  again, this
+gives you clues about the phase, but sometimes you will get phase 0, sometimes
+you will get phase. But again, the point is that you are always going to get
+some information about phases of one of the eigenvalues. Now, if you are after
+one particular eigenvalue,  if you are lucky, will get an information about
+that. If you not lucky, then you will have to this experiment again. And the
+hope is that at some point, you will get some information. So we will see
+exactly how it plays out when we talk about factorization.  So this is another
+application that you can look at. In this example,  what is happening is that
+there are three qubits, there is 0,  there is alpha and there is beta. And the
+question is by running by phase estimation circuit.  this is the swap. 
+Remember, this is the swap gate here.  So alpha, whatever these two are, they
+will get reversed. Now suppose I supply  some alpha and beta here. So, instead
+of 0 0 0 1, I supply some alpha tensor beta. I do not supply 0 1, I supply some
+random tensor product of 2 cubits alpha beta. So, for example, if alpha could be
+0 plus 1 by root 2, beta could be 1. So, I supply 2 things here. And the
+question is,  What are the possible outcomes I will get? And you can do this
+exercise. I will leave it as an exercise for you.  The slides have the answer.
+What you can see is that the chance of seeing phase 0 here, remember phase will
+be either 0 or 1.5. So the chance of phase 0 will depend on the dot product of i
+fun.  So what this says is that you can use this circuit to estimate the dot
+product between two different qubits.  because when you run this experiment, 
+the number of times you will get 0 as the phase will depend on the dot product.
+So, you can see from the slides why that is the case. And the reason is, you are
+not supplying an eigenvector here.  What you supplying here is a linear
+combination of these polar eigenvectors. But as one of you asked, the linear
+combination,  the coefficient of this linear combination as you will see will
+depend upon the dot product of alpha. So, if you run this experiment,  the
+chance that you will see zero phase will depend on the dot product of alpha. So,
+it will give you information about, if I give you two qubits and I ask you how
+aligned are they, are they parallel, are they perpendicular, are they at 45
+degrees, can you tell me what is the angle between them?  So, if you run this
+circuit,  it says that the chance that you will see zero phase will depend upon
+the dot product of alpha. So, if you see,  depending on how often you see it,
+will tell you how aligned alpha is.  And why is that the case?  You will see
+that when you write alpha, tensor, beta, you will have to write it as a linear
+combination of these four eigenvectors, 0, 0, 1, 1. These are the only four
+eigenvectors. And you will see that the coefficient of 0, 0, that will be
+something like this, for my coefficient of the coefficient of these three ones.
+And that is why in this coefficient, as you can see, it depends on the alpha and
+beta. So it will give you some information about it. So this is another way in
+which you can use.  There are many other applications of phase estimation.  so
+where do,  in quantum mechanics,  is often used to estimate the energy of a
+cubic. So we will not go there. But of course, it is used in factoring as you
+will see.  It is used in quantum chemistry also because the unitary matrix there
+corresponds to,  you can unitary matrix basically tells you how this molecule is
+evolving. So, and so the phases phi of this molecule will correspond to the
+energy of that. So if you can estimate phi, will tell you what are the energies,
+energy levels.  It will be useful in amplitude estimation that we will talk
+about later. It is also useful for solving linear system of equations. It's
+another very famous algorithm. So all of these will use phase estimation.  so
+we've already gone through this.  now our next topic is,  our next plan is we
+will talk about factorization. This is the last remaining topic that we have. 
+And this will, again,  you will see that if you combine everything that we have
+done so far.  Combine quantum Fourier transform, look at phase estimation, all
+of these things will come back and we will find it again.  Period finding, so if
+you remember the sign-ons algorithm, all of those you will see.  Now the only
+problem is that to get to the actual meat of the application,  you have to a
+little bit of number. You will have to look at,  recall a few small things which
+you may have forgotten.  like, know,  so there's something called Euclid's
+algorithm for finding GCD of two numbers.  More importantly, there's something
+called the group ZM star, which I want to discuss a little bit today.  And the
+reason why I want to discuss today is because this plays a key role in
+factorization. I have three minutes. So I'll just say what these are. And next
+time we meet next Saturday, we will look at this in more depth.  So Let me just
+give you a sort of hint about this.  We have seen mod arithmetic, mod n.  So,
+let us say mod 16.  Now,  you can do addition mod 16.  So, 4 plus 13 is 17. This
+is 1 mod 16. So, everything works between 0 and 15.  Now, I can also do
+multiplication mod 16.  Let me not use 16. Let me use some other number,  18
+here. because as you will see, yeah, maybe 18 is a better number.  So 15 plus 13
+is 28 is equal to 10 mod 18. So I can also do multiplication mod 18. So for
+example, 5 times 7 is 35. 35 is 17.  6 times 6 is 36, which is 0.  7 times 7 is
+49, which is again 13.  So you can again do multiplication mod 18. When you do
+multiplication mod 18,  the question is, can I do division mod 18? Can I divide
+also? Can I say what is 4 by 3 mod 18?  What will be the meaning of this thing?
+If I start dividing, so I can multiply, right? Multiplication, can do addition,
+I can do subtraction. What does division mean mod 18? What will 4 by 3 mean?
+Yeah, so 4 by 3 will mean that if this is equal to some number x, so division is
+the opposite of multiplication, it is the inverse of if I say some number is
+equal to 4 by 3, it will mean that 3 times x is equal to mod 18.  So, suppose I
+can find a number x, which will multiplied by 3 gives 4.  So,  then for example,
+ if you plug in x as 13, so 13 times 3 is 13 is not what, but you can see, maybe
+some x will work, try out x is equal to 10, 12, maybe there some number which
+you plug in here, then if you take mod 18, it will give you 4. So, mayor may not
+exist.  Similarly,  you know, I can get 1 by 6 will not exist. Reciprocal of 6
+will not exist. Why? Because if reciprocal of 6 is equal to x, suppose 1 by 6
+was there, this one equal to x, then 1 will be equal to 6 into x, mod 18. Now,
+let us multiply both sides by 6, we will get 6 is equal to 6 into 6 into x 6
+into 6 into x mod 18. But we just saw that 6 into 6 is 0 mod 18. So this becomes
+0, which does not make sense.  So what this says is that 6 into 6 is equal to 0.
+ This should not happen.  This says that modulo 18 multiplication is not here. 
+You multiplying two non-zero numbers and you getting 0. And the effect of this
+is that you cannot do division. Because you multiplying two positive numbers and
+you getting 0, which says that essentially this disallowed. So,  when you
+dealing with multiplication mod 18, it does not behave as well as addition. In
+addition, everything has an additive inverse. So, you can say, know, I can
+define minus 5, what is minus 5 mod 18? It is the number when we divide it with
+5 gives you 18, 13. So, every number will have an additive. But in
+multiplication, every number will not have an additive.  Yeah.  So, this is why
+we have to be slightly careful when dealing with multiplication.  So,  next time
+when we come back, we will talk about this aspect of number theory, little bit
+about these issues.  And once these issues are clear, then we will see that
+factorization is just a quantum form. So, let us stop here. And next time I will
+give you enough information so that you can implement or think about short
+sample. Let me stop here. have six, seven minutes.  If there are questions, I
+will take questions. On the last example with u is equal to swap. If we extend
+the swap to n qubits, what is swap on n qubits? You have to say what that means.
+ It's a permutation on n qubits. So we will exactly do that actually next time.
+So u will be a permutation on n qubits. And I will feed in some arbitrary  Yes,
+Sandeep, you have very good point. I chose 18 because if it is a prime number,
+this will not happen as you observed.  remember, we are trying to factorize. So
+your number n will not be a prime number. In fact, it be product of two prime
+numbers. We are trying to factorize numbers. Yeah, you have a very good point. n
+will typically have the form, let say, 5 into 3 because you are trying to
+factorize it.  Last time I said that factorization is very difficult because our
+high school method where you try to factorize a number n, 1, 2, 3, you try
+dividing by 2, then by 3, then by 4, then by 5, that will take a lot of time. 
+The same can be said about checking if a number n is prime 1.  If I give you a
+100 digit number n, you try to find whether it is prime by dividing by 2, 3, 4,
+5, it will take a lot of time. But it turns out that there are fast algorithms,
+very fast algorithms. which will tell you if a number n is prime or not.  There
+anytime only depends on the number of digits.  So if you give me a 100 digit
+number, I can tell you in 2 seconds whether it is a prime number. But the same
+is not true for factorization. So there is a gap there. Even though both cases
+you will think that the natural algorithm is to try dividing by 2, 3, 4 and so
+on, but for one of them,  we do not have very better algorithms. Whereas for
+prime,  checking if a number is prime, we have extremely faster. So, I will give
+you some exercises today, I try them out so that you will get some practice with
+phase estimation and quantum Fourier transform,  we will put up number theory
+also.  And next time,  we will start from here and I will show you all the main
+sort of ideas that go into the short side.  Thank you. Thanks.

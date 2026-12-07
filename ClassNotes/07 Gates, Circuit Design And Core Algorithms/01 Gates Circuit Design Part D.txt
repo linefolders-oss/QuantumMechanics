@@ -1,0 +1,872 @@
+Very good morning, Professor. Good morning. Okay, good morning, everybody. So I
+hope you can hear me and see my screen. Okay.  So today we are going to talk a
+little bit about how things work in you can't see the screen.  I think I have
+been my screen sharing has been disabled. Professor, can you try once now? Now
+can you see my screen? Yes, Professor. No, screen has still not come. Probably
+has a screen come.  No.  Okay, now I suppose the screen is visible. Okay, so in
+the last class, what did we do? We actually built circuits, correct? And those
+circuits were built for this added this thing,  three plus four that we wanted
+to do. We saw that it requires about 35 CNOT gates and 35 PIN8 gates.  There was
+this notion of universality and what is the cost? means that's what we
+discussed.  When we did that discussion, we did not talk about any target
+machines.  So, we did not talk about any target machines.  Today we will try and
+look at some real machines.  So, what do we mean by implementing something on
+say real machine and what do we mean by a real machine is. So, a real chip will
+allow you only a few native gates.  And I will explain what do you mean by this.
+Native gates essentially means that which gates come to you at a less cost. when
+you try and implement it on that technology.  OK. That's one thing. And the
+other thing that we need to understand is that any DL chip will allow something
+about this notion of connectivity.  So this connectivity business is very
+important. So how are these quote unquote qubits placed with respect to each
+other? OK. And the object of the compiler turns the circuit into one that obeys
+both these rules. So that's what we want to do today.  So let's start with a
+small real life example.  So assume that you are in a room which is a noisy room
+and everyone is talking to each other and the only thing that you can do is that
+if you speak only your neighbor gets to hear you.  So you've taken up positions.
+ So there are four persons, A, B, C, and D.  And the order in which they want to
+talk is given on the right hand side. That first A wants to talk to D, and then
+B wants to talk to C, and then A wants to talk to C.  So the idea is something
+like this, that you have these four seats.  And so this could have been in this
+order, or to begin with, they are only in this order. That means they are in a
+line. Okay. So now, and we had said that AD, BC and AC, correct?  AD, BC and AC.
+Okay. So this is the order in which they will talk. That means over time, this
+is the order in which they will talk.  And the other constraint is that only
+neighbors can hear each other. So therefore, if A and D have to talk, then A
+must be here and D must be here. Okay, for this to be satisfied. For this to be
+satisfied,  B and C should be here. So this happens over time, correct? So this
+is over time. And then A and C want to talk to each other. Now, A and C,
+correct? Want to talk to each other. They cannot because they are not neighbors.
+So what do you do? You will, this is not allowed. This cannot happen. So what
+can happen is that you will bring C to D using a swap.  Okay. So you bring C out
+here and take D out here and you probably take, you would have done B and C
+also. B and sorry, you can't do B and  You could have done B and C first and
+then B and C and D. So that's clearly not optimal, correct? You need two swaps.
+Whereas here you can do it with one swap and then your A and C can. So the
+object is to do with minimum swaps. Given that this is my topology of, this is
+the topology,  have to,  the qubits are, or the places are arranged in a line,
+then I want to make sure that the condition that they can talk to each other is
+only possible.  therefore, if that is the constraint, then I want to do
+something so that this communication happens and the way it can happen is that
+if people swap seats. Okay, so. So the objective,  the optimization goal would
+be you want to do as little swaps as possible. I told you one of the techniques
+could have been then you swap C to B and then B to C has come out here and then
+you swap C and D. So this would require two swaps. And this has required a
+single swap. So hence this is a better strategy.  Okay. No, A and B cannot swap,
+correct? Because A and B are farther away in this diagram that I've drawn. Okay.
+So now, but then there is, so this is one method. I've given you two methods,
+two swaps, one swap, and probably you can do it a single without any swaps,
+because if you place,  so the other one with a single swap is you start off like
+this. You add these four positions,  you said you can say A and C do something
+like this. Okay. And then maybe if you do this, then you cannot have, you can
+have B out here,  B and C talking to each other. Okay.  Sorry. A and D like
+this. And then you can say B and C talking like this and then A and C. would
+talk like this. So this would not require any swaps.  So if you see this is a
+placement problem, you have to know that you have to place A somewhere here,  Or
+C adjacent to it.  DNA should be in this matter rather than in this way. And
+then the routing, if you didn't do it this way, if you did it this way, then you
+would have to move things around. So moving things around can be done only using
+swaps. And this step typically is known as my routing step.  So there is the
+other combination that you can come up with. Someone's written in chat. You can
+come A, D, C, and B. Again, have to place C out here.  would you do it like this
+rather than like this.  So again you have to come up with a heuristic which
+actually allows you that correct.  But the key idea is that we want to come up
+with the fewest seed swaps correct.  So if you see if this was the original
+order in which they were seeding then you would probably need two swaps and if
+you do ACB you don't need any swap just as I should.  ADCB is also another. 
+possible.  So today's lecture is about how do you solve this, look at this
+puzzle where each of this position is a qubit.  So that's to motivate this
+class.  And why are we doing this? Because every chip has its own language.  The
+language is essentially what does it implement or what does it give to you. 
+with less cost. So if you look at IBM's machines,  the single qubit gates are
+these rotation gates that is mentioned on the right. And the two qubit gates are
+the control Z.  And the Google's one is also controls rather than some sort of
+an I-swap like gate. Trap ions, it's XX or ZZ. Neutral atoms, it's again CZ. And
+the single qubit gates, if you see most of them, are only rotations.  But when
+we write our algorithm, for example, with the circuits that Amit has been
+drawing or I have been drawing,  there we don't think about these gates,
+correct? We don't think about what is available to me in the implementation. We
+just assume that we can use any of these gates. And sometimes we use universal
+gates also, or the Clifford set, et cetera.  So we use HCNOR, TIFOLY-T.  Chip
+probably doesn't have any of that.  And just as an aside, RZ is usually free. is
+done in software.  You can just remember this. And if some of you are
+interested, you can find out why it is in the IBM thing. So software can do the
+RZ. OK, you don't have to do any pulses.  OK, so how do you actually do this
+compilation process? So we write things in any. any gate that we want to. And
+then we actually try and compile it to the native gates. So you have the first
+step of your compiling is to convert it into the native gates. And remember,
+this is not just true for quantum. This has been true for the last 60 years. 
+This offer 50 years at least time we had been assigned. So if you look at CMOS
+today, CMOS is the dominant technology. And here.  the native gate is
+essentially a NAND. It is essentially a pretty cheap gate.  So the NAND 2 input
+NAND gate requires four transistors,  whereas AND out there will require six
+transistors.  So it's not that you cannot make AND with CMOS. You can always
+make it, but it will take more resources. And this is just the back of the
+envelope calculation.  So NAND also beats NOR. terms of speed so NAND is the
+gate of choice and NAND and both are universal so but what will happen is that
+in CMOS every circuit that you make will be converted into a NAND gate okay so
+in CMOS it is NAND and other gates are NOR and in this thing then and NOR in an
+FPGA for example the native gate is a lookup table so everything is converted
+all your circuits that you write in VHDL very log is converted into a lookup
+table. In QCA or nanomagnets you convert them into a majority gate,  a three
+input majority gate and in memristors memory you can convert it into NOR
+essentially an imply logic. Okay, so and just to show that they are equivalent,
+so if you look at the majority,  so in FPGA any lookup table can implement a
+function. all possible functions. So if you have a full input lookup table, it
+essentially can implement all possible full input functions.  Majority, so if
+you want to do AND of A and B, it is simply keep one of the inputs as zero and
+majority is implemented as AB0 or is AB1.  And is a native for CMOS, it is not
+for every technology.  So this is the first step of any compilation process. you
+will try and compile it to the native gates.  So this is the first step.
+Synthesis tools like ABC convert your end and notes convert your logic into end
+and notes and cover it with gates which the technology provides. So today this
+is what you write your circuit in and they will probably be converted into this
+if you are compiling for the IBM machines. OK. So. So if you have an edge gate,
+it will be converted into this. This is your native implementation in an IBM
+machine. So these two are essentially for free. The RZs only thing that you have
+to do is a square root of X.  So if you do the examples have this done in
+detail.  So if you do the adder, which we have done in the previous classes, 
+you can actually see that remember we said we need 35 control nodes okay and so
+these become my numbers okay so this comes from this one okay so 35 controls
+that's is equal to 35 CNOTES from last time level one removes and then you do an
+optimization you can remove six of them because you go and use the identities
+that we have and so for example we know that h and h together will give me
+identity so therefore I don't need to do anything so I have removed two gates so
+this is basically optimized version 35 you can come down to 29 so 35 is mostly
+no technology optimizations this is on the target technology what are the
+optimizations you can do so for example H is RZ there three gates correct but as
+I told you RZ is free it is done in software so it still a single gate so square
+root of x is the gate that you apply.  Okay so there is the other problem that
+we have which I have probably started to mention. So remember I initially
+started this diagram by almost doing this okay. So these are two dimensional
+arrangement of seats correct. So instead of a line I am putting them in a
+rectangle or a square. So then you can see that if I put A out here and maybe we
+can do something probably. So you can probably do something like this that B and
+C can talk, A and C can talk and A and D also can talk. Okay.  So in that sense,
+is a better gives you more leeway. Okay.  So whether the target technology or
+the target chip is a line or linear array.  CD are just qubits.  Baby CD is
+basically something from here that I have four persons and I want to see them. 
+So if you can, the constraint does that. You can only talk to two persons at a
+time, to your neighbor.  So if you can talk to your neighbor,  then you can talk
+to neighbors on both sides. And now you take it to a square. So therefore a
+square every point would have actually two neighbors, correct? So now you can
+three neighbors in some sense. So in this case, these all three are neighbors. 
+So therefore the idea is that the once you come to a real chip, how these are
+arranged,  these qubits or the gates, correct? If it's classical, is NAND, NOR,
+et cetera. And if it's quantum, it is basically the qubits. how are they
+arranged, whether they are arranged in a line or in a grid makes a difference. 
+Okay, so you're to have them arranged at in a line so then each qubit would
+actually have or each gate would have at most two neighbors.  can arrange them
+in a ring. They actually have exactly two neighbors because these cannot talk.
+Okay, and it is in one direction only. The other arrangement which IBM now uses
+is this thing known as a heavy hex arrangement where you have this as the
+topology and some of these are the have three neighbors some of them have only
+two neighbors this guy has this this and this has the three neighbors whereas
+this guy has only these to as neighbors.  Okay, so how do you describe this? You
+will describe this topology.  The topology is described by this coupling. Okay,
+so most of your superconducting qubits or the superconducting computers, they
+actually have a very limited connectivity. They can only talk to their
+neighbors. Trap  is actually something we can talk to everybody.  for most of
+our this thing, disk implementations, we are actually doing it for a
+superconducting thing.  So the coupling map is very important.  OK. So if you
+look at the classical versus quantum.  So in classical, you can either make an
+FPGA circuit on an FPGA or an ASIC. In FPGA, the routing lines are fixed. All
+the lookup tables are in their proper position. All you have to do is figure out
+which block sits on which lookup table. Then you find a path through those
+blocks.  in an ASIC, you figure out which cell sits on the die. And you draw new
+lines. Here, the lines are fixed. So in quantum, you figure out which physical
+qubit will have a logical qubit. And then you move the qubits around to
+implement your algorithm.  So the key difference is that in classical when I
+draw this circuit, I draw this circuit information flows like this, correct?
+These gates are in space that means they are laid out. So you're doing an AND
+here followed by a OR. So in time also they are you're first doing AND and then
+you're doing OR. but you doing it on two different places in the circuit, two
+different places in the circuit. Okay. If you're doing it in two different
+places in a circuit,  therefore they are being done in space. In quantum,  this
+gate might be doing a Hamiltonian, this qubit might be doing a Hamiltonian H
+operation first, which is Adamant or the H gate. And then you might do a X on
+this gate. Okay. So therefore the computation is on is in time.  So the gates,
+so this qubit implements H and X at different times on same qubit. So this is
+very important. So this is the idea about in memory compute.  think I told you
+that music qubit is both a repository for data and for. the logic,  okay.  So,
+data and logic, okay. So, data and operations, okay.  So, essentially what we
+are trying to say is this,  that,  so if you have a, so this is the circuit,
+correct. So, if this circuit is there, then you have this in time, your result
+will come here. This is the time at t0, at t1 and at t2, your result will be
+available. So, between T1 and T2 when you are here, nothing is happening here,
+correct? Nothing is happening to this particular gate. So not doing an operation
+out there. Okay. But this gate, this is a gate. This is data. The data and
+operations or data and logic are completely different. Okay. So information
+flows. Okay. Your gates are stationary. The gates don't move in. So if this gate
+is doing an AND gate, it is doing an AND gate, doing nothing else. On the other
+hand, So this are your data, right? And this is your result. So now instead of
+that, the other paradigm is this, that you have this three as your memory
+elements or data elements,  as your data elements. On this, somehow these two,
+you do an operation, which is your AND. You do the AND operation. You do the AND
+operation. So you do the operation on these two.  The result also, must be in
+one of them.  Okay. And then you do an operation or using the results from here
+and here you do the operation. So the operation is done on these three. So no
+data movement happens. Everything data stays in their places. Okay. So this is
+an example of your in memory compute. Okay. So data stays in its own place. The
+only thing that is happening is the logic is being changed.  So you apply the
+logic on those elements.  So this is what I meant by. So in qubits, so this
+would be my q0, q1, and q2.  I'm doing a hand operation. So you really can't do
+an operation in these two. So you probably do, say, a c0. between these two and
+then you are doing say ccz on these three qubits ok and you already know that c0
+one of these bits will be changed the other bit will not so the result will be
+in this qubit when you are doing a ccz the result will be on this qubit I hope
+this is clear. So this is just not necessary as not a term that has come in
+quantum this is a term that is there in classical thing also where we when we do
+computing using memory stores or magnets Okay, so placement is something that
+does mean where the guests should sit and In general this problem clearly is
+very very hard to solve so this is the classic routing problem placement and
+routing problem Okay, the only additional complication that we have out here is
+that we cannot do any copying qubits cannot be cloned. That means you don't have
+a copy of another qubit and no information flows.  And two qubits interact only
+if they are coupled. So routing means moving the qubits. Okay. So remember we
+started with this ABCD thing, correct? So let's look at,  there we wanted, we
+motivated it by saying that these persons want to talk to each other. Okay. So
+suppose we look at the GHZ on 4 qubits and we want to do it on a line. So this
+is the circuit that we did it in the first class when we were doing coupling is
+correct when we started with circuits first was in lecture we actually gave this
+as a problem in the lab notebooks also and GHZ the 3 qubit entangled structure
+so. that also requires two CNOTs and one Hadamard correct. This will require
+three CNOTs and one Hadamard and the easiest way to describe this is to actually
+say have a Hadamard on the first qubit which actually puts it into a
+superposition state and then you couple the other three qubits using CNOTs
+because remember CNOTs is the only gate which allows you to do this coupling. 
+Okay so this is your circuit.  Now I want to implement it on so this is a
+circuit which does not the theoretical circuit or the logical circuit does not
+bother about how the qubits are arranged in reality.  So and that what I told
+you today we are talking about how things are done in reality.  There is one
+theory part of it which is essentially saying this is how you will get a
+completely  a bell state using four qubits,  very good, but how do you actually
+get it, okay, and under the constraints of a real implementation. So, here the
+real implementation is this word or the real thing that I have to be bothered
+about is this word called line. The qubits are arranged in a line, okay. Now, Q0
+wants to talk to Q1, Q1 wants to, Q0 also wants to talk to Q2. that's where I
+have a problem because they are not adjacent and my thing is that qubits can
+only work if they are talking to their nearest neighbor okay and in some cases
+only nearest neighbor in one direction so Q0 and Q1 there is no problem they
+have a they are near close to each other but the other two Q0 Q2 and Q0 Q3 you
+have a problem and I cannot talk. So remember I can now actually have a K G H Z
+K. So for K minus one of those things,  K minus two of those qubits, I have a
+problem because they are not needed to each other.  so so this and this are a
+problem for me. OK, and you cannot wired wires, doesn't that there's no concept
+of wires in a quantum computer because they are in their qubits only. doing
+computations on them, they close to each other and that is why they can
+influence each other. There is no wire that is going from one qubit to the
+other. The wire is only in on paper when you want to explain something. So if
+you want to get them close to each other, you have to do some swap.  Remember
+this H is happening at time t0. This gate has to be done after the first atomon
+has been applied. So this is being done at T1. This is being done at T2 and this
+is being done at T3.  So once I have done finished T1, that means I have spread
+the entanglement between Q0 and Q1. The result stays in Q0 and Q1. So now next,
+what do I want to do? I want to do between Q1 and Q.  Q1 and Q2,  Q0 and Q2. So
+what do I get? And I need to make them adjacent. So what will I do? I will
+actually swap Q0 with Q1 or Q2 with Q1.  So, so therefore, because you can't add
+wires, so the only thing that you can do is swap. So what I will do is I will
+try and introduce a swap operation here. So if I introduce a swap operation
+here, now you can clearly see that now from a four gate operation or four time
+steps. Now this becomes a five time step operation.  Assuming swap can be done
+in one using one gate, but at least logically I can do it using one swap. And
+then once this has been done,  so then what happens is Q0 has come here. You now
+have Q2. So the Q0 and Q2 are close by. So now again, there's a problem because
+I need to do between this Q0 and this Q3 so then I'll have to introduce another
+swap out here so that they become adjacent and then you do have a Q0 and Q3 so
+this entanglement can happen and then maybe you want to for subsequent things to
+happen with Q0 here because remember that this is not the only part of the
+circuit there might be other things that this circuit does this is the part
+where You're doing GHZ with three, with four bits, four qubits. So, but you
+might want to restore the original ordering. So to do the original ordering, you
+must do some more swaps. So from a four gate circuit, now you can see that you
+have introduced at least six gates or even more if you want to restore it to the
+original ordering. Okay. So this is a,  the problem that we want to see.  The
+optimization question is how minimum, the minimum number of swaps that need to
+be inserted in your circuit to perform this routing. So there is no wire, so
+there is no transmission. The circuit will always be reversible because you're
+introducing a reversible gate. So the swaps are introduced by the compilers,
+okay? Because you have to tell basically, What is the gate for which you are
+compiling? OK, but for the time being,  it is still no technology part has come
+in. We're still doing routing of the placement of the qubit so that it can be
+implemented on the coupling graph. OK, so we still haven't said that what is the
+native gate. At least we need to know the target technology's coupling graph. 
+And then the thing is that you have these two kinds of gates.  whatever we have
+been talking about are the logical gate and this thing.  So swap, for example,
+is a logical gate that really cannot be implemented without a single operation.
+For that, you need three CNOTs. That's what we have seen also. So when you do
+the swap, you would have not introduced a single extra gate, which is a swap
+gate. You would have introduced three C0 gates. So that is the three reason why
+we want to have an algorithm which minimizes the number of C0 codes that are
+implemented.  Q0 and Q1 are talking by coulombic interactions. So that's why
+it's quantum, correct?  So for example, if you have a magnet, correct? Does it
+have to be connected using a wire? doesn't, correct?  So similarly, if you have
+two electrical charges, they can actually talk to each other without being
+connected by a wire. So you don't really have to have a wire to connect two
+things to be able to talk to each other. You can,  actually can talk to each
+other. Okay. So, so you have to insert so that every two qubit gate acts on
+neighbors using as a QSAPs as possible. And that's what is known as the routing
+problem. Okay. So if you do this GHZ by hand, you start with this problem is how
+the algorithm has been written that's how the circuit has been set up you place
+your logical qubits on the four physical qubits q0 q3 are the logical qubits you
+place them on your physical qubits correct you do a c0 on q0 and q1 the
+neighbors on it it runs and then you swap 0 and 1 so that 0 and because you have
+to do this Therefore, these two are adjacent, so you can run it. And then you
+swap one and two so that these two are there. OK, so then you can run it. OK, so
+you need to do two swaps here one and here one, which means you have to bring in
+six extra CNOTs into the the original circuit only had three CNOTs. And you can
+clearly show that two is the fewest possible from this starting line. via brute
+force method.  That depends on the coupling graph, depends on whether it is
+unidirectional or bidirectional, depends on the target technology. So physical
+gate depends on which chips we are dealing with. Swap always needs three
+C-notes.  Yeah, by definition they are neighbors, correct? This is our swap.
+This is the logical swap, this is the physical swap.  So this was if you had
+placed them in this order. Remember the example that we started with, said ABC
+and D are the four guests that you are they go and pick up sit in the chairs in
+which they have arrived, ABCD being the order of arrival. So they went and sat
+in and that's basically what we did out here also. Q0 assigned to physical Q0, 
+Q logical Q1 assigned to physical Q1. But maybe you could have done a different
+placement. correct as we had seen in the previous example correct in the guess
+example if you had started with a previous with a different placement you
+wouldn't have to do any swaps okay so for example here if you had started with
+this configuration where the logical qubit so these are my logical ones correct
+so these are my logical these are my logical ones the q0s this is logical and
+you have placed q0 in this position which is my physical qubit.  So, q0 is
+adjacent to q1, q0 is adjacent to q2.  So, now this placement requires only one
+swap.  So, q0 sit next to the sink, so you require one swap. So, therefore the
+key takeaway from here is that the seating matters as much.  Therefore,
+compilers choose a layout first and then do a So that means you first do
+placement and then do a route. So you want to figure out how best you can
+perform a CT.  So suppose you have these four qubits.  The circuit is this. The
+algorithm is this. It is doing some operation.  So you have these four qubits,
+the logical qubits.  Q0 is There's a c naught with q3, then there's a c naught
+with q1, and then q1 and q2, there is a c naught.  So suppose you do a physical
+placement like q0, q1, q2, q3. That's the same as the logical one.  And then the
+other placement is q3, q0, q1, q2. And q3 goes on physical q0. And then the
+other one is q3, q0, q3, q2, q1. So which one has the fewest swaths? Walk it
+out. Why? We will see that.  So how is the qubit initially created on this
+physical server? I did not get that question. The question is the,  if you go
+back to your classical thing, you say this is a gate, this is an AND gate, you
+can call this A and B, data A and B. Or you could have called it this.  So now
+you have four qubits. These are your four qubits. Whether you going to call this
+Q0, or you are going to map the data for Q0 out here or your algorithm will
+treat that as Q0 or it is going to treat it as Q3 depends on you, correct? That
+is how you set up the circuit. Someone had said B,  with A you would need 3
+swaps and with C you would need 2 swaps but with that configuration Q0, Q3, Q0,
+Q1 and Q2 you just need.  no swaps. And it's pretty intuitive because if you see
+these two are together, correct? So you move them somewhere. These two are
+farthest. So you actually take this on top. Okay. So then this and Q3 and Q0
+become adjacent. So if you take Q3 and Q0 become adjacent. So, so then what have
+you done? You have taken Q3 out here, correct? So now you're reduced in next,
+your ordering becomes what? This is my physical Q bit. is one, this is two and
+this is three that's basically and if you see that's how the mapping has been
+done. So Q3, Q0, Q1, Q2.  So when you're doing it for four, three or four qubit
+or five qubit combinations you can actually see that it can be done easily
+because you can brute force your way out.  but if you have a very small number
+of computation and if you have 20 qubits you would have to look at 10 to the
+power 18 possible combinations and finding the fewest number of swaps in that
+case is known to be NP hard. So you are not changing any of these control or
+anything you are just moving things around.  When you actually take Q3 out here,
+ so the circuit simply looks like this.  So Q3 is out here.  It was a circuit
+like this. It remains a circuit like this. Nothing has changed.  Okay. Because
+it was a Q0 with Q3. Q0 with Q3. Okay? And you have Q0 with Q1. So Q0 with Q1.
+Correct? This is Q1. So you have a gate out here. And then you have a Q1 with
+Q2.  So let's just correct.  So the only thing is that these are the physical
+positions. are the four physical positions. You just mapped physical qubit 0 to
+logical qubit 3.  the objective is that Q0 can, this circuit can now be placed
+on a line. Previously the circuit, this circuit as it is cannot work. This
+circuit can work. Where? on a line where only neighbors can talk to each other. 
+So you,  and the reason why you're not doing any swaps is because you've done
+the physical placement of the qubits in such a way that their interaction is
+only with their neighbors.  Okay. So whenever you have an NP-hard problem, you
+look for heuristics. That's what computer science has always been doing. So all
+of all, in fact, I have claim that says that  I often say this that all useful
+problems in computer science are actually NP complete or hard and we are in the
+profession because we can find smart heuristics.  So, they give you good
+answers, but they are not necessarily the optimal thing. So, how do you
+formulate this as a problem? We formulate this as a problem by treating the
+circuit as a dependency graph because that is essentially what it means that to
+perform a certain operation, some other operation, some other qubit has to be
+close to it or some other needs inputs from some other place.  So, that is
+basically your dependency graph.  So, that means something which is in a lower
+layer has to wait for things in the upper layer to have been completed. If you
+go back to the circuit,  then you can see that this gate cannot start operating
+before this has finished.  that's basically what is written out there cx q0 and
+q1 must be finished q0 must be finished before q0 q0 q3 must be finished before
+q0 q1 okay and q q0 q1 and q2 q3 q0 q1 q2 and this is this graph okay so so q0
+this is like this so this would be a circuit like this with this and Q2 with Q3
+then Q1 with Q2, Q3 with Q0 and then Q0 with Q2. If you have a circuit like this
+then you can see that Q0 Q1 and Q2 Q3 both these operations are independent they
+can be done at the same layer okay but only when these two layers have on these
+two operations are complete can you do this one okay. and you can possibly do
+this one.  And once these two operations are complete, you can do this one. That
+is an essential dependency graph, compilers depend on this.  So, if you want to
+route this, then how do you go about it? There is a greedy approach, obviously,
+that is the first thing that you try and do. You try to place q0 to q4 on this
+and you you want to do this line,  correct, followed by this line.  So you bring
+these swaps closer to each other. You want to do Q4 with Q0. So Q4 with Q0, you
+can either bring it this on this direction or you can take it along this
+direction. So that's a call you want to take.  So Q4 to Q0.  So and you have 5
+qubits ok. The placement has been done such that the physical qubit is sitting
+on the logical, the logical qubit is just sitting on the same physical qubit
+number ok. And you have 2 gate operations that you want to do. The first one is
+q4 to q0,  the asinode between q4 and q0 and the second gate operation you want
+to do is with q1 and q4. So, therefore this is dependent on the result of this
+ok. So now, so the first one is Q0,  you want to do a control node between Q4
+and Q0.  Okay.  So these two must be, they're not currently adjacent. So you
+have to make them adjacent. To make them adjacent, you can move Q0 to Q3 or Q4
+to Q1. Okay. And then you want to do an operation between Q1 and Q4. Okay. So
+keep this in mind. Okay. So both direction help in this particular case, help
+gate one equally. ok. This is the one that you want to this thing greedy picks 1
+without looking at gate 2.  So, hit will just move will try to satisfy this
+condition that is the greedy approach ok. So, it will require 3 to 6, so will
+depend on his choices,  is 3. So, you move q4 to the left you move it out here
+and then next to q0 to q1.  So, as You will see in the notebook, it can actually
+take between 3 to 6 moves.  What I am doing is a real world example, alright? If
+you are building a 4-knot,  thing,  a GH set with 4 qubits, that's a real world
+example. This circuit is also, this condition is also a real world example. You
+might have this in your algorithm, right? By greedy, it means it doesn't look
+ahead, yes. So not looking ahead, I just looking at this line, performing the
+swap. You can move Q0 to Q1 and Q4 to Q3 at the same time, yes. No, I didn't
+understand that last part is initial placement cannot be changed. I've started
+with that placement, correct? Now I have encountered these two lines in my code,
+so I don't want to change the place. So to change the place, I can't change the
+placement in between an algorithm.  Remember, this two lines can come at this
+can be say after executing 10 lines of my code. This is the current state of my
+qubits. And now I want to do these two lines after that. So these are my 10
+lines. I start at this point at this point.  This is the state of my machine,
+the five qubit machine. Now I want to do these two operations.  One after this
+is the first operation. This is the second operation. Now what do I do? So now I
+want to be able to make them adjacent to each other to make them adjacent to
+each other. I need to have in.  Yeah, it is up to the court. So it's always a
+part of the entire algorithm is just not this. OK, so it can be it can come
+anywhere. OK, so whenever it comes. So, you will have to actually come up with a
+policy so that you have to before you so you are going to do insert this swap
+step so that means so that the these operations can complete currently C4 C0 on
+Q4 and Q0 cannot happen.  For that to happen, you must actually make them come
+side by side.  And so you make them come side by side by inserting swaps, the
+greedy approach ends at that point. The non greedy approach or the better
+approach would be look at what are the operations which are coming after it. Can
+you actually make this movement or insertion of swaps so that the other
+succeeding steps also benefits.  So, this is something that we will summarize
+now. So, what is my problem? So, the problem that we looking today at is that I
+have a logical circuit.  This logical circuit uses all possible gates that we
+know. So this is therefore logical. Now what are my constraints? My constraints
+are number one, when I go to a target technology,  that target technology has
+two features. One that it has some notion of native gates,  gates which are low
+cost on the public.  The analogy is that in CMOS it is NAND which takes 4
+transistors that's why it's cheap if you do AND it is 6 transistors that means
+it is more expensive. It is not that you cannot build NAND using and using CMOS
+you can but you would prefer to use you'll say NAND is what I give it give to
+you so if you give me NAND I will have to make all my circuits come down to NAT,
+ NAT is the universal gate, anything I I want to do, I can do using NAT. Some
+other gate might be, some other technology might be majority, but I can convert
+everything to a majority plus invert, which is also a universal gate. Okay. So
+that's the one part of the target technology feature. The other thing is that
+target technologies are, so these assume the logical,  possible gates plus they
+also assume all connected.  So you have three qubits, they can be entangled. You
+have 10 qubits, they can be entangled, which essentially means that all of them
+are, you can do a CNOT between qubit 0 and qubit 9.  Without bothering, how are
+they interacting? So that means it must be in a 10 dimensional space.  If you
+have 100 qubits and you say that the first one can be coupled with the 99th one,
+then you need a 100 dimensional  place,  correct?  Logically in maths you can
+have any number any vector space, correct? So you can work with n dimensions.
+Unfortunately in reality you probably work with only 1, 2 and 3. I do think you
+can go beyond 3.  So therefore there is this notion about how do you build them.
+So if you want to start building them then you actually think first what we tend
+to do is that first we might work with a line. or with a 2D structure. You can
+have 3D but I have not seen any 3D. I suppose it is more difficult to see. So 2D
+and the same. So this is my coupling graph. So now I have my, so what is this
+logical circuit? It is a set of say 15 or 200 lines of code. Every line of code
+out here is either a single qubit operation or a two qubit. operation.  So if
+it's a single qubit operation, there's no problem. You're only working on the
+same qubit. If it is a two qubit operation,  our constraint is that it must be
+near neighbor. So when you say near neighbor, that means it can either talk to
+its immediate neighbor or immediate two neighbors. So it means two or three is
+the connectivity. So what is my compiler's job? Whenever there is a qubit
+operating with So, qubit k and so you have a have a entangled unitary which is
+working on say qk and qm and m is greater than or we can write it something like
+this. You can say k minus m is greater than say two or three. Then you have to
+insert swaps such that you are doing an operation between qk prime and qm prime
+where k-m prime is less than 2.  So, this is the problem that we are trying to
+say that the compiler has to solve and for that we have heuristics. So, you can
+look at a greedy approach or you can look at a more look ahead type approach. 
+So, that is it. So, that is the summary. Now, it is not two dimensional. So if
+you have, so if you have four qubits, correct, the four qubits can be arranged
+in a line, that is one dimension is the placement of those qubits is not what it
+can represent.  And then if you have,  if you want to arrange them in a two
+dimensional space, it is 2D space, correct? If you have, and so in a two
+dimensional space, every qubit can talk to its,  two dimensional neighbor.  And
+so if you have, so it can talk to things like, so if you have a line, it is on
+this, correct? So this guy can talk to this guy or to this guy. If you have a
+two dimensional structure, then this guy can talk to this guy, this guy, this
+guy, this guy, and this guy. So, so it still has a fixed number of,  it's still
+not an all connected graph because if you look at this grid,  this guy cannot
+talk to this guy.  But when you actually do this in the logical qubit, you can
+talk to each other. Every qubit can talk to each other.  So in that sense, is an
+all connected graph. So it must be in dimension.  you talking of alignment only.
+ So I suppose this file out here now that I have written summarizes what I have
+been talking in the problem. in the morning.  So,  I suppose we can take a short
+5 minute break and then I come and talk about the state of the art saber
+algorithm which is used in Gasket.  So, we will meet in 5 minutes. Where is 2 or
+3 coming by? So, you see, 2 or, so you see it can be more than that also because
+I said 2 or 3 if you are in a line. If you are in a line this can. either talk
+to this guy and this guy.  it is so that means it can be 1, it can be 2. So,
+these are numbers that depends on the technology that you are working with.  So,
+in the hexagon case remember we had said some of these guys can talk to two
+other guys, some others can talk to only this guy and this guy.  So,  this
+corner one can talk to this one, this guy can talk to this, this and this. This
+is the three and this and this is two. This is for hexagon. OK, so but if you
+have larger things for a line, it is just two, one or two. If you're just going
+in one direction, it is one. So this is a constraint that comes from the target
+technology. I was trying to summarize it using a specific number. It's two or
+three, it's not 0.66. Sorry. OK, so we will come back again at 11. in three or
+four minutes.  You can examples.  Okay. So let's begin out here. So the out
+there was the qubits are required to be physically close to each other too.  So
+that question is a little ambiguous because it's a little frame. The reason is
+if you have, see with teleportation, what did we do? We said you have to prepare
+a joint state, correct? That was the qubit. which was entangled and then one
+half of the qubit was with Alice the other half was is it with Bob and then you
+did something else that some measurement on her qubits and one of her qubits and
+send that result and then Bob did something some measurement on his qubit
+correct based on this.  So that is entanglement at a distance. So you achieve
+that but to get entanglement they have you have to prepare a joint state and
+then the joint state has to be in that case you have to be close to each other.
+So, that is the meaning of this thing. So, that how the entanglement is achieved
+the spookiness happens over hundreds of kilometers, but to get the spookiness
+you have to first prepare and share something where they are close to each
+other.  So,  let us get back to the. look ahead strategy.  So the greedy we see
+that we can actually be non-optimal.  The four qubit example that we start with
+the four places example that we started with the greedy approach.  you look
+ahead, you might be able to do better.  That's thing.  So silver is the two
+ideas.  One is this look ahead. The first idea is a look ahead thing. So You run
+every front gate whose qubits are neighbors.  And then you list the swaps that
+touch the front layer qubit. And give each a score. And you repeat until the
+circuit is done.  And the score that I have chosen is this. And remember, this
+is not the score in the paper or what Qiskit does. The reason is what they do is
+they add a damping factor. I didn't want to use a damping factor out here
+because I haven't done noise with you and so I want to give you more a feel of
+the algorithm how it works rather than the hyperparameters.  Okay, but it's not
+the exact kiss kit algorithm but the one it or even the one that is there in the
+paper but it embodies most of the ideas that they use. So we can say that the
+distance of the front layer gates plus half into the distance of the next few
+gates. So this is taking  these two things into consideration.  Distance between
+distances,  how far are they apart?  One means they are neighbors.  So this
+first part is to say what is happening now. I have to solve, I have to get the
+first C not done, correct? Because that's important. So that's why I give full
+weight to that. and then if something else depends on this move, I'll give half
+of its weight.  So this is the paper which default layout and placement and
+layout this thing method with a little bit of modifications as I said, damping,
+etc coming out there. So some more terms come out here that will leave those
+things for the time being.  So we're trying to do this. So this is my front gate
+and this is the next level and we can see that we are doing q4 and q0 and then
+q1 and q4. So, if I am going to bring q4 to q1 then I need to think about q1 out
+here ok.  So,  that is and then also q4 is out here q4 is also out here.  I want
+to keep that in mind ok. So,  the so these are the parameters on which these are
+the column heads on which I will build this table. So, if I move qubit 0 to 1
+that means qubit 0 will go to the qubit 1, the front distance is 3, the next
+distance is 4 and this becomes my score.  So, how does that come in? This comes
+from here. Remember this diagram? If I move this,  I am trying to do q4 and q0, 
+So, if I move this one to this place, then my distance still 3 and for q4 to q1
+distance becomes 4 and 3.  So this is the current gate and this is the next gate
+that I am looking at. If I move the other direction, I move 3 to 4 that means
+you move q4 to the left remember there are two ways in which we could move this
+thing.  Suppose I come this way because I am looking at only these two gates
+correct and I want to figure out which gate which makes more sense. Okay,
+whether I want to go left or I want to go right. If I go left,  then I move
+interchange three and four, the front distance becomes three and the next
+distance becomes two and hence the score is four. So maybe we will accept the
+lower score. So it will move Q4 left and keep screwing the same way until it
+finishes in three swaps, which is the true minimum. Okay. Saber on the circuit
+gives the same. Okay. And then if you run it with greedy,  okay.  So just to do
+this comparison. what I, I will just do this a little more in detail because,
+um, not, or it shows some more like an animation. Okay. You want to do this and
+you want to this and you're trying to do both greedy and so greedy will always
+move it in this direction. Here you're trying to decide whether to move this way
+or this way. Okay. So this gate distance is obviously 4, 5 minus 1 and this is
+at 3, Q1 to Q4. So this interchange has happened. On this case, you have
+interchanged these two.  Now you have interchanged these two and you have
+interchanged these two. Then you have interchanged this and this and you have
+interchanged this and this. So in the greedy approach, you need four swaps. In
+the Saber approach you need three swaps.  Now this will run and this will run.
+Q1 and Q4 are now adjacent. In the previous slide they were not adjacent. So
+this swap has to be done. So now Q1 and Q4 are adjacent. So altogether you need
+six swaps in ready.  Whereas Sabers look ahead, walked it to both gates.  they
+weighted some, gave you some weightage from the next where the next gate where
+it would be needed in the next gate or what was the next gate operation and did
+the movement.  Okay. So in this particular case, greedy lost out, but there are
+other cases where greedy would also probably give you the same result as same.
+Okay. As a look ahead and that's, that's the optimization that these people came
+up with and hence, or this, the up to heuristic that these people came up with
+and it seems to work.  So the second idea is to actually not just move it.  You
+run the circuit forward as well as backward. Okay.  So you take any layout,  you
+route the circuit following the step one principle.  Yeah, I have shown it up
+till one.  If you do it more levels, you'll probably this thing. So instead of
+that, they have done the second one, which is finish of the circuit. 
+Intuitively it looks like it will do it better, but then you are making the
+problem harder. So, instead of that they chose the other one which is to run it
+backwards as well.  So, you take where the qubits ended up and then you route
+the reversed circuit,  so that you get a better start.  So, the end of the
+forward pass let qubits where the last gates wanted them. Remember you're
+looking one ahead at the one gate or one gate operation ahead. So by the time
+you have finished it,  have actually did the you have done the optimization for
+the last gate. That's basically what it means is that the end of the forward
+pass leaves the last gates,  less the qubits where the last gates wanted them. 
+Even if you go back to this particular example, this was the final state is
+basically where Q1 and Q4, that is my last operation in this two-need operation,
+that is the second and the last one. So, the circuit has been optimized for, so
+it leaves it at a place where Q1, Q4, C0 can happen.  So, that is the meaning of
+this line.  Now, if you run it in the reverse mode,  this circuit will leave it
+where the first gate wants them.  So, now if I run it from here,  so if I run it
+from now I do an optimization from here,  you will end up this is my last thing
+that I need to do. So, I will optimize it for Q4 Q0 C0 to happen as with the
+least number of resources. So, I actually go this way once finish up a circuit
+and then I running back this way and keep on doing this for a certain number of
+times so that you at some point might end up with a minimum.  So this is the
+second idea is so you want to so someone had asked correct I would also like to
+know what the initial placement should be. And remember any of these heuristic
+algorithms or any of these optimization problems often give you results which
+are dependent on the initial state.  So this is a method to actually come up
+with a better initial state because remember you do a forward pass and a
+backward pass, you are again starting at you now have a better initialization.
+Let's put it that way.  as usual if you do it on the three different chips.  So
+essentially on this three chips,  some one three chips essentially here means
+that what are the gates available and what is the routing that is available.  So
+if you have the routing is or the topology that is available or the coupling
+graph that is available. So you do it on a line, you do it on a ring and you do
+it on a heavy axe.  These are the three circuits,  GHZ4 and the 4-bit QFT.  So
+assume that these are algorithms for which there is a circuit. Someone has
+proved the algorithm works, or someone has said that this is the algorithm that
+has to be run. And your job is to be able to come up with a circuit which can
+run on a real machine. On a real machine, you have a certain number of gates,
+and you have certain coupling map.  So that coupling map is what and the native
+gates differentiates these three chips. So that's what we're seeing. We're just
+now for now, we're just looking at the line at the coupling map. The coupling
+map is a line. And if you do trivial, then you get two for JZ star chain, you
+get no swaps. And here you need seven and five.  And here you need 12 and. So
+you have come to the number of swaps.  So you see in ring,  some of them will
+require no swaps.  If you do a trivial method on heavy X, you need six swaps. If
+you do saber, you get zero.  So I said six swaps for the chain. So that's what
+we call as our routing, the same tax.  Okay. So this is the original circuit
+that we said, the adder circuit three plus four. it requires 35 CNOTs and if you
+don't think about the of reality means everyone is connected to each everyone
+else then you obviously don't need any swaps but if you're doing it with an
+align on a 9 qubit system you need 68 CNOTs and 11 swaps you need 68 swaps
+correct you need 11 swaps 11 into 3 is 33, 33 plus 35 is 68. So this is
+essentially the overhead that you are paying.  So from 35, you can see that on
+some technologies you might actually go up to 113 gates.  So what is the
+implication?  The implication,  are repeating,  so that's an optimization
+problem. So that's computer science knows how to solve. That's easy to solve
+those problems.  So if you're oscillating between two states, you're not
+oscillating because that's basically you would actually have a counter, correct,
+saying that you can't do anything better. So you'll choose the lower of the two.
+ So you see,  the implication of this is that not only do the gate counts
+increase, the  Delay of the circuit also increases and both of these are very,
+very critical. So therefore, this part is very important. How do you actually
+get circuits to have less number of gates when you really implement it, when you
+implement it for real hardware?  So the way to read this is that 51 % of the
+CNOTs, you can save up to that. KLS setting can be more than 3x. 35 into 3 is
+more than 3x. And for every CNOT gate, you are bringing in one more error.
+Remember, this is exactly what these first capstone is trying to tell you,
+correct? You can have errors on every gate. And those errors can be essentially
+at least a phase gate error, a phase error, or a flip error. And they can be
+random. And the more gates you have, the more noisy the circuit becomes and when
+we say noisy it is prone to more noise.  So that is one more reason why quantum
+circuits have to be very very you want to cut down the number of gates that are
+that you want to introduce. So therefore greedy approaches you don't want to do
+quantum optimization will do that later. Okay. I don't want to link it because
+see this is how so quantum optimization is if you have an optimization problem,
+how do you solve it? So we'll do it for when we do QAO. I will do that. But for
+now, what we are saying is that routing can be done by a classical machine so
+and it's not a very big circuit okay so it can be done okay so in industry what
+are the choices that you have so lime ring used by for small test ships and the
+routing pressure obviously is the highest because you can only talk to your one
+or two neighbors correct the ring you can talk again remember neighbors are two
+heavy x2 or three square grid you can go up till four and trapped ions you can
+do all to all Okay, so but they are slower. There are other issues with it.
+Well, when we and I do a little bit of the technologies, I will you will see
+that trapped ions are good, but their room temperature also in some cases.  So
+some people are doing that.  But the superconducting ones are the low
+temperature ones are the ones that at least are making the bigger headlines.
+Okay, so fewer couplings means less crosstalk. So why do you limit connectivity?
+That's the question that might ask that's essentially to reduce crosstalk. 
+Okay, so for example, if in a class I don't I allow one person to talk to three
+persons at the same time, then all three might be talking correct and then
+becomes or four might be talking. So might be difficult to maintain to
+understand what is happening for me to understand.  If three people talk at the
+same time, it might be difficult for me to understand. And that is basically
+what actually happens. So if you limit the connectivity, you are saying that
+only one talks to me at any given time.  So the neutral atoms business,  they
+can actually move atoms next to each other. So that means the qubit itself can
+probably move and but moving takes time.  is,  so you want to do QFT on 4 bits. 
+the I don't have you done QFT by now in Amits class anyone has a quantum full of
+you haven't done okay so maybe this is not a good question that okay leave this
+part out okay okay you have done it okay so if you have done it so then so if
+you remember the circuit okay that's silly way you can probably I'll leave the
+slides in the slides will be there okay so these are the this is the pipeline
+from from a Qiskit point of view.  So you initially break up your circuit into
+one, two, and three qubit gates, because IBM also supports three qubit gates.  I
+think two is the best. I don't think three we need to to.  And the word is not
+wiring. The word is routing, because there are no wires floating around. So keep
+that in mind. It's more an example of in memory compute.  So the first step is
+to break it up into three qubit gates and then you do a layout to choose which
+coupling map you're going to use. And then you insert your swaps and then you
+translate to native gates.  So till this point, it is technology independent.
+This part is technology independent. And this part is technology dependent. So
+why three qubits? So one, two, and three, because IBM gives you the CCX and CCZ
+and all that.  So you don't go beyond three qubits, correct?  So that's the,
+because remember some of these qubits can, that there's a three neighbor, the
+heavy X gives you the ability to talk to three neighbors, correct? And the
+optimization for transpile runs all of them.  The optimization level tells how
+much effort they are going to put at each stage.  So the ordering matters you
+routing you do before you do the translation to native gates and then you clean
+up and.  So these are the four optimization levels that did and that gives you
+the first one is trivial setting only routing or cleanup.  First one looks
+where.  Tries five times does light clean up 20. times 20 times and then
+Obviously, optimized level 3 is the hardest one puts in more effort. So you take
+the adder on the A B X native gates. So these are the numbers that you get Once
+you run it,  okay, if you're doing level 0 then then remember it is controlled
+not 35 control nodes that can be done by control sets. So 113 of them and the
+depth is 178 and you are using 26 swaps and if you look at optimization level 3
+doing it with 38 and then with 85 depth circuit and 5 swaps.  So this is
+something interesting.  So level 1 is the just seating you just place placing
+them so that you get the minimum number of swaps and level 3 is the most compile
+time and for this circuit it does not really give you too much. Okay, and this
+was so if you have ties and break it at random, you start with a different seed.
+So these are things that you will see in the.  So today I wanted to show you
+something that. So is this visible?  Okay, so this is a simulator that we run,
+which is actually a little bit different from Qiskit. It actually. doesn't take
+a Python program, it actually takes the gate level description.  The thing that
+you draw on paper or the algorithms you directly write out here. Say for
+example, this is using three quantum registers and two classical registers.
+Classical registers are basically what you do after measurements.  what the
+algorithm is that you are doing a Hadamard on the first qubit and then you're
+doing a control X with 0 and 1 and control rex after that with 1 and 2 and then
+you are measuring the qubits.  So, if you see the simulation,  so there are many
+different simulators.  So, there are many different simulators that you can
+have.  Even in cascade,  they are there, but they don't tell you. If you
+actually can implement them from the papers that you think. because your graphs
+or your algorithms can have the code that you write, correct? This particular
+code that you write, as I showed that you can actually build a graph. So this
+graph can be wide, this graph can be shallow,  this graph can be deep, okay? All
+those properties. So for different types of graphs,  different simulators are
+better. and we have this built into this thing. And then we also have noise in
+our system.  So the reason why I wanted to show you was that what you should be
+able to see is, OK, so first if I do this transpile and run, you'll see that
+this is the, remember this is the circuit that I have done, HCX and CX, which
+essentially is this HCX and CX. So whatever we do that with the draw MPL
+business in Qiskit, a similar thing happens out here. It also tells me how many
+gates I have used.  And it also tells me I haven't done any routing. So this is
+the technology independent part.  Now, if I want to do routing,  so if I do
+routing, I'll have to tell him what is my coupling graph. I can do it on a 3
+qubit thing or on a 5 qubit linear array or a 2 by 2 grid or a 3 by 3 grid or
+the IBM, Lima, IBM, Jakarta. You can keep on giving him. It's a customizable
+thing.  I can keep on adding the coupling graphs.  Okay. So now once I do that
+and ask him to do, and I ask him how much to insert swap gates so that it can
+run the circuit. Okay. So if I transpile and run,  and then you see the circuit
+becomes like this, because I had to do a, okay. So let's not look at what it had
+to do and why the swaps were inserted, because we will go to that a little
+later. But if you see the gate count would have increased, I need five control
+axes and I need,  the depth has also increased. and now my qubits are placed in
+this manner. Remember I was doing it on a 5 qubit thing,  5 physical qubits and
+my logical circuit was Q0, Q1 and Q1 and Q2. Q0, Q1, Q2.  And if you see Q0, Q1,
+Q2 have been placed in this map.  and this is where the probabilities come in if
+I'm whatever am I measuring whatever that circuit is doing not interested in
+that suppose I had introduced noise which we will come later in one of the the
+thing you'll see if I now run this circuit the probabilities are not no longer
+0.5 and 0.5 for the other basis vectors all other measurements also on other you
+will get some probabilities because noise is coming.  So this is a link that I
+will send. This is something which requires a little bit of load balancing. So
+all of you might not be able to access it at the same time. I'll provide the
+link for that at some point.  But you can try it at different times.  And when
+it's slightly loaded, you can run small pieces of code out here to immediately
+see what is happening without writing by. This part of the code has to be
+written. Obviously, this is a circuit. For the rest of the code, don't have to
+write. You can see everything that is there.  This it also goes and generates
+these RF pulses.  that because that's actually what is the most important thing
+because this the this piece of code.  This piece of code is actually executed by
+these pulses which go into my qubit plane. OK. And it tells me when the pulses
+have to be applied and for what duration. Okay, so this is one part of the
+story. The other part of the story was, you wanted to see this was the lab,
+which is there in your.  So the lab exists there, but I will execute from my, so
+this is the accompanying lab. So this is what the first one is essentially. This
+is the libraries that you have to import and he's actually listing out the half
+added and the full added.  stuff.  So, the adder requires how many of those
+control not operations and the control control not operations. And then if you
+are implementing it on the IBM machine and you are saying basically I am going
+to implement it using H and only CX.  And you are using the transpile this
+thing. basis gates are IBM and your optimization level is 1. So it tells you
+basically H is this, CZ is this because these are the IBM,  IBM has only RZ
+remember and the square root of X and the headers in the native gates how do
+they map. So it requires 118 levels, 182 levels for the level 0 and level 1
+respectively. And then if you give him the coupling map,  okay. So in the, you
+have to give this as the name of the, you give him the coupling map, you tell
+him it is a ring or a line. Okay. So then he goes and executes it and gives you
+that on a line. This is the connection that you have on a heavy X. This is how,
+what I did was I showed it to you in a diagram. And then we talked about this
+routing.  Okay. Okay. This is the routing part that I did. I showed you the
+results that tells you where the minimum number of subs happen. This is the
+greedy routing part. And then if you do it on this kit, this is the last part,
+which is the for the adder. He tells this is the table that I showed in the
+slide. And then this is the last part, which actually ties up, that is up
+things,  the optimization levels. So all of these pieces of code work, they all
+have to do is that you should understand what is happening out here. just the
+slides give you the context. Okay, so I didn't understand that question. What do
+you want?  Which notebook? The one that I just showed? That's code. What do I
+have to explain in code? I don't explain code. No prof explains code. Code is
+something that you should be able to understand. What is there to explain? These
+are functions being called. I can't explain anything out here. There's nothing
+to explain. What is it that you don't understand?  Sir, there is something
+called Heavy and level what is that we are passing actually that is what I want
+to understand this In one of the slide you have mentioned that for optimization
+Check the notebook number 8. So I went there and check that one actually and
+what is the issue? So basis gates is IBM correct optimization level is coupling
+map is there basis gate is there So what is the issue in the notebook 8, sir?
+This is notebook cell number 8, correct Yes, Yeah. So what is there? So this
+what is what is this heavy and level means here actually,  like this is heavy
+means what is heavy level is level correct optimization level is equal to level
+level you have to set somewhere earlier correct. Correct. No, sir. The second
+argument adder comma heavy is there. And what is it in compiled stats?  There's
+there are four arguments. One is  adder and comma there is heavy also written
+over here yeah so heavy is basically which is the coupling map the heavy hex
+okay and level is basically you are giving zero to three correct zero to four
+one to four zero to zero to three okay so it's code not a code this code is code
+correct code is nothing to explain okay thank you sir anything else so reason
+why we don't explain code is because this code is always specific to a company
+correct and we don't want to promote any company. So obviously when I write
+code, I understand everything, but I'm not going to teach that because then I'll
+be promoting IBM. And we are very particular about, don't, when I teach
+architecture, never talk about, I teach things from Intel architectures, but I
+never, we never talk about Intel, we never talk about ARM.  So that's the reason
+why we don't explain code, that's not important for us. For us,  the slides are
+more important or what I write on the... the slides is more important. Okay. Now
+I'm not doing the three levels of optimization in, because that is IBM specific,
+correct? You can look it up. It's basically, what are the heuristics they are
+using?  That's an IBM specific three levels of optimization, correct? I have two
+levels of optimization in my, this thing. So one is greedy. One is looking at
+how many, so the two levels were,  one was five levels, this thing five times
+you will do this repeat business. forward backward the other time he was going
+to do 20 times and then there are other tricks that he uses in the remember I
+told you that the cascade thing is that it has two other parameters in that
+scoring function in the scoring function that I used was just the forward gate
+and the half of the distance of the next gate that is going to be used. Correct.
+But I told you there are other parameters out there so you can play around with
+those parameters and get a better circuit. So it's an items that part is
+specific.  So it's good specific. Okay.  So, okay. Okay. Then I think if there
+are no further questions, I think stop here.  And now this for a further,
+because he, you have to know what a coupling graph is. You have to know that it
+has a meaning in the context of technology and implementing real system.
+Tomorrow, if someone gives you a new coupling graph, say a 3d coupling graph,
+you just have to figure out how to change the algorithm, correct?  Plug in
+nothing in the algorithm for 2Ds, nothing actually changes.  So it's a graph. 
+It's basically how do you work with graphs? So there's not much.  So if you have
+done line and 2D, I think you're fine.  I didn't do square. I showed you with
+hex. can do it square.  Okay, then thank you. Fine. Oh, this is again IBM
+specific. That is again another IBM specific question. So that's technology,
+correct?  The qubit placement,  the crosstalk, et cetera. You want to get the
+maximum packing as well as least crosstalk.  Okay. So Pentagon won't give you
+the maximum packing. Remember you're just not doing 12 qubits, correct? You're
+doing 433 or 1000 qubits or 5000 or 10,000 qubits. So you're placing them, the
+hexagon is the... one which gives you the best packing density. Done.  So a
+hexagon somehow optimizes the packing density in a way?  Yeah, that's from
+geometry itself. Interesting.  OK. To think about that. Thank you. Thank you for
+another lovely session, Professor. Thank you so much.
