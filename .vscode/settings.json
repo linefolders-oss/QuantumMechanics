@@ -1,0 +1,5 @@
+{
+  "markdown.preview.scripts": true,
+  "markdown.preview.securityLevel": "allowInsecureContent",
+  "markdown-preview-enhanced.enableScriptExecution": true
+}

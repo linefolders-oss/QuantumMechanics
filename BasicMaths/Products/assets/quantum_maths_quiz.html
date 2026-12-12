@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>From Mathematics to Quantum Computing — Quiz</title>
+<script src="products-embed-init.js"></script>
+<link rel="stylesheet" href="qm-embed.css">
 <style>
   body {
     font-family: Arial, sans-serif;
@@ -54,20 +56,30 @@
     margin-top: 16px;
     font-size: 1.15rem;
   }
+  html.is-embed body {
+    margin: 0;
+    max-width: none;
+  }
+  html.is-embed .intro,
+  html.is-embed .question {
+    margin: 10px 0;
+  }
 </style>
 </head>
 <body>
-<h1>From basic mathematics to quantum computing</h1>
-<div class="intro">
+<h1 data-qm-embed-chrome>From basic mathematics to quantum computing</h1>
+<div class="intro" data-qm-embed-chrome>
   <p>Test your understanding of vectors, products, matrices, tensor products,
   complex amplitudes, quantum gates, CNOT and entanglement.</p>
   <p>Select one answer for each question, then choose <b>Check answers</b>.</p>
 </div>
 
+<div data-qm-embed-root>
 <form id="quiz"></form>
 <button type="button" onclick="checkAnswers()">Check answers</button>
 <button type="button" class="secondary" onclick="resetQuiz()">Try again</button>
 <div id="result" aria-live="polite">Your score will appear here.</div>
+</div>
 
 <script>
 const questions = [
@@ -206,6 +218,7 @@ function renderQuiz() {
     section.appendChild(feedback);
     form.appendChild(section);
   });
+  if (window.qmEmbedNotify) window.qmEmbedNotify();
 }
 
 function checkAnswers() {
@@ -237,6 +250,7 @@ function checkAnswers() {
   document.getElementById("result").textContent =
     "Your score: " + score + " / " + questions.length +
     (unanswered ? " — " + unanswered + " question(s) unanswered." : "");
+  if (window.qmEmbedNotify) window.qmEmbedNotify();
 }
 
 function resetQuiz() {
@@ -247,9 +261,12 @@ function resetQuiz() {
     feedback.className = "feedback";
   });
   document.getElementById("result").textContent = "Your score will appear here.";
+  if (window.qmEmbedNotify) window.qmEmbedNotify();
 }
 
 renderQuiz();
 </script>
+<script src="products-embed-fit.js"></script>
+<script>if (window.productsEmbedFit) window.productsEmbedFit();</script>
 </body>
 </html>

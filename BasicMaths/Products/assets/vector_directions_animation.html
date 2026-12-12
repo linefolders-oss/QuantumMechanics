@@ -14,6 +14,20 @@
       padding: 22px;
       background: #f4f7fb;
     }
+    html.is-embed .panel {
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+    html.is-embed .metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    html.is-embed .explain {
+      min-height: 0;
+      margin-bottom: 4px;
+      padding-bottom: 2px;
+    }
     .wrap {
       max-width: 850px;
       margin: auto;
@@ -117,9 +131,9 @@
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <h1>How the angle between vectors changes the dot product</h1>
-    <p class="sub">Choose a relationship. Vector A stays fixed while vector B moves.</p>
+  <h1 class="page-title" data-qm-embed-chrome>How the angle between vectors changes the dot product</h1>
+  <p class="page-sub sub" data-qm-embed-chrome>Choose a relationship. Vector A stays fixed while vector B moves.</p>
+  <main class="wrap" data-qm-embed-root>
     <section class="panel">
       <div class="tabs" role="group" aria-label="Vector relationship">
         <button type="button" data-mode="same" aria-pressed="true">Same direction</button>
@@ -246,6 +260,7 @@
       document.querySelectorAll("button[data-mode]").forEach((b) =>
         b.setAttribute("aria-pressed", String(b.dataset.mode === mode))
       );
+      if (window.qmEmbedNotify) window.qmEmbedNotify();
     }
 
     document.querySelectorAll("button[data-mode]").forEach((b) =>
@@ -253,5 +268,6 @@
     );
     choose("same");
   </script>
+  <script src="products-embed-fit.js"></script>
 </body>
 </html>

@@ -179,6 +179,8 @@ qubit.
 
 ## 2. Dot product
 
+The dot product is also known as the scalar product because it takes two vectors and returns a single scalar number rather than a vector. In Euclidean space ($\mathbb{R}^n$), it is also commonly referred to as the standard inner product.
+
 ### 2.1 The basic rule
 
 The dot product multiplies matching components and adds the results.
@@ -241,31 +243,210 @@ $$
 
 The answer is one number, not a vector or matrix.
 ### 2.3 Dot product and angles
+
 The dot product is also related to the angle between two vectors:
 
 $$
 A\cdot B=|A||B|\cos\theta
 $$
 
-
 Here:
+
 -   $|A|$ means the length (magnitude) of vector $A$.
 -   $|B|$ means the length of vector $B$.
 -   $\theta$ is the angle between the vectors.
 -   $\cos\theta$ tells us how aligned the vectors are.
+
+The component formula from Section 2.1 ($A\cdot B=\sum_i a_i b_i$) and the geometric formula above are the same rule in two forms. The rest of this section shows where $A\cdot B=|A||B|\cos\theta$ comes from.
+
+#### Visualize two vectors from the same point
+
+Imagine two vectors, $A$ and $B$, starting from the same point $O$.
+
+- Vector $A$ goes from $O$ to point $P$.
+- Vector $B$ goes from $O$ to point $Q$.
+- The angle between them is $\theta$.
+- The vector from $P$ to $Q$ is $B-A$.
+
+![Conceptual triangle: $\overrightarrow{OP}=A$, $\overrightarrow{OQ}=B$, and $\overrightarrow{PQ}=B-A$ (schematic)](assets/dot-product-triangle-opq.png)
+
+Think of the triangle $OPQ$. The three sides are:
+
+| Triangle side | Vector length |
+| --- | --- |
+| $OP$ | $|A|$ |
+| $OQ$ | $|B|$ |
+| $PQ$ | $|B-A|$ |
+
+The drawing is schematic; only the lengths and angle at $O$ matter for the algebra below.
+
+#### Apply the Law of Cosines
+
+For any triangle with side lengths $a$, $b$, and $c$, where $\theta$ is the angle **between** sides $a$ and $b$:
+
+$$
+c^2=a^2+b^2-2ab\cos\theta
+$$
+
+For example, if $a=5$, $b=6$, and $\theta=120^\circ$, then
+
+$$
+c=\sqrt{5^2+6^2-2(5)(6)\cos(120^\circ)}\approx 9.54.
+$$
+
+Now replace the triangle sides with our vector lengths:
+
+- $a=|A|$
+- $b=|B|$
+- $c=|B-A|$
+
+Therefore:
+
+$$
+\boxed{
+|B-A|^2=|A|^2+|B|^2-2|A||B|\cos\theta
+}
+$$
+
+![Law of Cosines on $|B-A|$, $|A|$, and $|B|$ with special cases for $\theta$](assets/dot-product-law-of-cosines-summary.png)
+
+That is the geometric starting point. The link to $A\cdot B$ comes in a few steps.
+
+#### Why is there a minus sign?
+
+The minus sign is not arbitrary; it comes directly from the Law of Cosines. Three familiar situations make the meaning clear.
+
+**Case 1: $\theta=0^\circ$ (same direction)**
+
+Both vectors point the same way. Then $|B-A|=||B|-|A||$: the separation of their tips is the difference of their lengths (when they are collinear and aligned).
+
+![Same direction: $\theta=0^\circ$, so $|B-A|=||B|-|A||$](assets/dot-product-case-same-direction-0.png)
+
+**Case 2: $\theta=90^\circ$ (perpendicular)**
+
+The vectors are perpendicular. Since $\cos90^\circ=0$:
+
+$$
+|B-A|^2=|A|^2+|B|^2
+$$
+
+This is the Pythagorean theorem—the third side is the hypotenuse.
+
+![Perpendicular: $\theta=90^\circ$, Pythagorean theorem for $|B-A|$](assets/dot-product-case-perpendicular-90.png)
+
+**Case 3: $\theta=180^\circ$ (opposite directions)**
+
+The vectors point opposite ways. Since $\cos180^\circ=-1$:
+
+$$
+|B-A|^2=(|A|+|B|)^2
+$$
+
+so $|B-A|=|A|+|B|$: the tips are as far apart as possible along that line.
+
+![Opposite direction: $\theta=180^\circ$, so $|B-A|=|A|+|B|$](assets/dot-product-case-opposite-180.png)
+
+#### Connection to the dot product
+
+We can also write $|B-A|^2$ using the dot product. By definition,
+
+$$
+|B-A|^2=(B-A)\cdot(B-A).
+$$
+
+Expanding (dot product distributes over addition, and $A\cdot B=B\cdot A$):
+
+$$
+\begin{aligned}
+(B-A)\cdot(B-A)
+&=B\cdot B-B\cdot A-A\cdot B+A\cdot A\\
+&=|B|^2+|A|^2-2(A\cdot B).
+\end{aligned}
+$$
+
+So
+
+$$
+|B-A|^2=|A|^2+|B|^2-2(A\cdot B).
+$$
+
+Comparing with the Law of Cosines expression $|B-A|^2=|A|^2+|B|^2-2|A||B|\cos\theta$, the matching terms force
+
+$$
+\boxed{A\cdot B=|A||B|\cos\theta.}
+$$
+
+That is why the geometric formula holds whenever the component definition from Section 2.1 does.
+
+#### Why is $\overrightarrow{PQ}=B-A$?
+
+To use the triangle picture, we need the third side to be $B-A$, not $A-B$. Here is why.
+
+Suppose $A=\overrightarrow{OP}$ and $B=\overrightarrow{OQ}$. To go from $P$ to $Q$, call the unknown displacement $X=\overrightarrow{PQ}$. Walking $O\to P\to Q$ is the same as going straight $O\to Q$:
+
+$$
+\overrightarrow{OQ}=\overrightarrow{OP}+\overrightarrow{PQ}
+\quad\Rightarrow\quad
+B=A+X
+\quad\Rightarrow\quad
+X=B-A.
+$$
+
+So $\overrightarrow{PQ}=B-A$.
+
+**Numeric check.** Let
+
+$$
+A=\begin{bmatrix}3\\2\end{bmatrix}
+\qquad
+B=\begin{bmatrix}7\\5\end{bmatrix}.
+$$
+
+Then $P$ is at $(3,2)$ and $Q$ is at $(7,5)$. The displacement from $P$ to $Q$ is
+
+$$
+\overrightarrow{PQ}
+=
+B-A=
+\begin{bmatrix}7\\5\end{bmatrix}
+-
+\begin{bmatrix}3\\2\end{bmatrix}
+=
+\begin{bmatrix}4\\3\end{bmatrix},
+$$
+
+four units right and three units up.
+
+![Coordinate picture: $P=(3,2)$, $Q=(7,5)$, displacement $\overrightarrow{PQ}=B-A=(4,3)$](assets/dot-product-displacement-b-minus-a.png)
+
+In words: **displacement = destination − starting point**.
+
+$$
+\boxed{\text{Vector from $A$'s endpoint to $B$'s endpoint}=B-A}
+$$
+
+Similarly, $\text{vector from $B$'s endpoint to $A$'s endpoint}=A-B$. Subtraction is not “length minus length”; it gives the directed step from one tip to the other.
+
+#### Signs of the dot product and orthogonality
+
 <iframe
-  src="assets/vector_directions_animation.html"
+  data-qm-embed
+  data-embed-id="vector-directions"
+  src="assets/vector_directions_animation.html?embed=1"
   title="Animated vector directions: same, perpendicular, and opposite"
   width="100%"
-  height="520"
+  height="712"
   style="border:1px solid #dbe3ef;border-radius:12px;max-width:850px;display:block"
-  loading="lazy">
+  loading="eager"
+  sandbox="allow-scripts allow-same-origin">
 </iframe>
 
-*If the animation does not appear in preview, open [vector_directions_animation.html](assets/vector_directions_animation.html) in your browser.*
+*If the frame is empty in Markdown preview, [open the animation in your browser](assets/vector_directions_animation.html).*
+
 -   Acute angle (less than 90°): positive dot product.
 -   Right angle (90°): zero dot product.
 -   Obtuse angle (greater than 90°): negative dot product.
+
 A zero dot product means the vectors are **orthogonal** (perpendicular).
 ### 2.4 Vector magnitude and normalization
 The magnitude of a real vector is its length.
@@ -1957,15 +2138,21 @@ Select one answer per question, then choose **Check answers**. The page works
 offline; the source file is [quantum_maths_quiz.html](assets/quantum_maths_quiz.html).
 
 <iframe
-  src="assets/quantum_maths_quiz.html"
+  data-qm-embed
+  data-embed-id="quantum-quiz"
+  src="assets/quantum_maths_quiz.html?embed=1"
   title="From Mathematics to Quantum Computing — Quiz"
   width="100%"
-  height="900"
+  height="4365"
   style="border:1px solid #dce2ed;border-radius:12px;max-width:850px;display:block"
-  loading="lazy">
+  loading="eager"
+  sandbox="allow-scripts allow-same-origin">
 </iframe>
 
-*If the quiz does not appear in preview, open [quantum_maths_quiz.html](assets/quantum_maths_quiz.html) in your browser.*
+*If the frame is empty in Markdown preview, [open the quiz in your browser](assets/quantum_maths_quiz.html).*
+
+<script src="assets/products-embed-host.js"></script>
+
 
 ---
 
