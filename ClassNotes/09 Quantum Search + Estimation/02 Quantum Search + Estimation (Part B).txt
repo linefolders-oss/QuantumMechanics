@@ -1,0 +1,998 @@
+I hope we can start like hash relation. Do we start or wait for some more time? 
+Yes, sir. I think we can start.  Okay. So, so till now what we have seen like
+come in the last two hours is you're seeing what, how to get a phase oracle from
+bit oracle.  And you've seen one diffusion operation, definite diffusion
+operation specifically around diffusion operation, is which is a reflection
+around a uniform superposition state. So it says that initially your state is a
+uniform, let's say you have a uniform superposition state over all your basis
+states. And then if you give me any, any state and you apply this diffusion
+operation,  it will like, if you give me any state, will rewrite that as a some
+component, which is in the direction of a uniform state,  uniform superposition
+state and rest of the component, which is orthogonal to the uniform
+superposition state. And then you see the impact of this diffusion operator. It
+will keep the component in the direction of the uniform superposition state as
+it is. And everything which is in the orthogonal direction, will flip it and
+pick you. So this is what it will do. So but when we design the subcrate, we
+know that because the way to create this uniform superposition is by applying
+Hadamard to the all zero state. So you can convert this diffusion operator into
+something like.  diffusion operator into something like this,  where Hadamard
+comes in both front and back, and in the middle, the operation can be seen as
+that you are doing the reflection around all zero state. And we know that
+designing the circuit for this one is very easy, and that is what we have seen
+in the previous slide.  Okay, so this is all we have seen.  And till now, a few
+points which we have not discussed is...  y, this is a y face, oracle y, this is
+a reflection. We see that this is a reflection by definition. This by definition
+doesn't look like a reflection because here the operation is, so this, this we
+need to see.  And how combining these two gives us something more exciting where
+we are increasing the amplitude for the good state. Because what we are seeing,
+like if you recall in the first, first slide, we are seeing that if you
+initially have this all uniform state and on this one, if you'll apply this a
+face Oracle, what you will get on this one. If you apply the face Oracle ZF, you
+will get one old square root 10, summation minus one to the X and X. And is this
+thing useful right now? It's not like if you do a measurement over here, the
+probability is not changed from just doing any form sampling. So there's nothing
+which we're going to do with the, but we'll see a way where we can get something
+exciting from here. Okay. So let's move this. We've already seen. So right now. 
+every phase oracle and every this reflection,  this diffusion operator, they can
+be implemented in around order of end gate. So let's move to the next part. The
+next part is that both steps of growers are reflection. One is of course a
+reflection. Why we are saying that the phase oracle is also a reflection. So if
+you try to visualize the phase oracle, this is how it looks like. So what we are
+doing is that this unmarked, there are two states.  One is unmarked. which is
+marked.  So these are all the states like this is a uniform superposition
+uniform superposition over all unmarked states unmarked basis state. And this is
+a uniform superposition over marked state.  So this is what we have. It's all
+good.  And can I say like both of them are orthogonal to each other? Yes. No.
+Any answers?  Yes.  Okay. So one more thing, which is slightly weird that then
+there are many, many of you who are attending the lectures, but I see very few
+of you responding.  Please, please try to respond and also put your queries.
+think it will, it will help me figure out what are the game gaps are there.  And
+it will also motivate you to learn these concepts. Like, otherwise there's no
+point in attending classes if you're not putting any efforts.  We are trying to
+simplify the content as much as possible, but Please, please ask question. So
+someone has mentioned no.  So this also gives me an idea that there is something
+which is missing.  So most of you are saying, yes, they're orthogonal.  Let me
+give an argument why they're orthogonal.  So mark them and mark. Both of them
+are superposition over basis states. So whenever we talk about superposition, we
+talk about some basis state.  And according to that, we say this is a
+subposition over all basis states are part of the basis states. Here,  this
+mark. basic states and unmarked basic states, they are disjoint sets. So if a
+element is marked, it will not be a marked element.  Like one element can go
+into either marked element or an unmarked element. So if you have elements from
+0 to, let's say, 0, 1, 2, up to n minus 1, few of them will go to the marked one
+and few of them will go to the unmarked one. One criteria is, let's say, marked
+as 2 and marked as rest all, like 0, 1, 3, 4, to n minus 1. All these are
+marked. So if you try to see what is the marked state, so this marked state,
+which is over here, this is a uniform separation of ket 2. So it is just ket 2.
+This is a uniform separation over all unmarked states. So this is 1 over square
+root of n minus 1,  ket 0, ket 1, ket 3,  ket 4, up to so on, ket n minus 1.
+This is what it is. And of course, an element comes in marked. It will not come
+into unmarked. So now if you try to take the dot product, it's 0. Is that clear?
+Because we have divided the basis states into marked and unmarked. And only for
+marked states, you taking this, you're creating this superposition called
+marked.  So this is good. Now, this side, like if you pick any vector,  so if
+you pick a vector side, which is in some kind of superposition of marked and
+unmarked, then it's a reflection.  So, or just to say in this way. that if you
+write psi as some kind of a times unmarked plus whatever that orthogonal
+component is, then if you apply this operation, if you apply this z-hospital, 
+it will flip the amplitude for rest of the states, but it will keep the
+amplitude for marked states as it is. Is this correct? Do you see any gap right
+now? Can I say this argument or do you see a mistake over here? We have already
+discussed all the tools which required to argue whether this thing is correct or
+not. You already understand what is a reflection saying it's correct. So no one
+has doubts on me.  Usually I'm not a correct.  Like I usually make mistakes and
+I make a lot of mistakes. So here this is not correct. This argument,  like
+let's say if you're able to write something as unmarked, like unmarked plus
+something like this, it doesn't mean that this orthogonal component will not
+have anything from this cat zero, cat one, cat three, like from unmarked
+elements. So if you write any form separation, will, it will not be necessarily
+like this. So let me give you a state side for which you will not be able to do
+it. So let's say state size, uh, get zero or one or four, get one is one over
+three, get, uh, get two is one over four and rest of the amplitude, whatever it
+is. like 1 minus 1 over 16 minus 1 over 9 minus 1 over 16 square root. This is
+the amplitude for character 3. This is my states.  It's a valid state. And let's
+say 2 is the marked element. So this is the marked element.  you try to break it
+down into uniform like A times unmarked plus some orthogonal component? The
+first thing is we need to find A. How to find A? So unmarked is uniform
+superposition. So let me define what is. unmarked over here. So unmarked is,  so
+there are three states.  So one over square root three,  get zero, get one, get
+three. This is my information over all unmarked states. How to find A, I need to
+take the inner product of unmarked inside.  So look at unmarked. What is this
+inner product?  So one over square root three times one by four plus one by
+three plus this one minus one over 16. Okay, this is the inner product. But do
+you do you feel like if I multiply A with this unmarked, all the components of
+cat 0, cat 1, cat 3 will be captured of psi in A times unmarked? It will not be
+because what you are doing is you are saying that A times unmarked. So A times
+unmarked will also be equal component equal amplitude for 0, 1 and 3. But if you
+look at the psi, it doesn't have equal component for 0, 1 and 3. So it's
+impossible for you to capture all the amplitude is 0, 1 and 3 in A times
+unmarked. It will be left in some something will be left in this orthogonal
+component.  So since orthogonal component is also a weird superposition over 0,
+1, 2 and 3 these four states. And when you take this when you apply this ZF it
+also flips the amplitude for some of these states some of the basic states in
+this one and for some it will not. So again it will not flip the sign for this
+orthogonal component. This will only flip the sign of this orthogonal component
+if this complete orthogonal component will turn out to be something like b times
+marked state. If this is the case,  then this will obviously not flip the
+amplitude for a marked one. It will only flip the amplitude for marked states. 
+So,  base oracle is a reflection as long as we are able to say that the state
+psi is some superposition of this marked state and unmarked state.  Marked state
+is uniform superposition of all marked bases and marked bases states.  Unmarked
+uniform superposition of all unmarked bases states. So only if this is the case,
+will be able to do the reflection. Otherwise, if you want to create a circuit
+which is a reflection around only unmarked states, then you will require
+something like this. If you have this as the operation, This is the exact
+operation which works for any Psi and it takes its reflection around unmarked.
+But Zf is not this matrix. It's something else. So this acts as this and Zf.
+They both plays the same role if your Psi is a superposition of marked and
+unmarked states. If it's not,  it will... the both can play a different role. 
+Is this clear? Any doubts?  Hello?  Any doubts, Aiman? So again, to summarize,
+let me write it again.  So what this is, if size a times marked plus b times
+unmarked, then this is a reflection. Why? Because we know that zf, what will zf
+do? For all the marked states, all the marked states, it will introduce the
+amplitude minus 1. And for unmarked states, it will introduce the amplitude. It
+will keep it as it is. So what will be this?  Minus a times marked. plus b times
+n dot. So this is a reflection around unmarked, only if your size of this form. 
+And throughout our algorithm, this will be the case. That we'll always consider
+is superposition of marked states and unmarked states. Or we'll call them good
+states and basis state. Good states and a bad state. So this marked is good
+because those are the elements whose amplitude we want to increase.  Unmarked
+are bad because if you want to decrease their amplitude, we don't want If you do
+a measurement, get n marked state.  Is this OK?  Any doubts?  OK. Let's move to
+the next one. Just to confirm,  marked at 1 and unmarked at 0.  No, no. there's
+marked at 1 where I think you want to confirm that marked at 1 where f of x is 1
+and unmarked at 1 where f of x is 0. That can be one interpretation we can take.
+ OK. So we're good. Now.  diffusion.  So diffusion by default, it's a reflection
+and it's a reflection around uniform superposition of all the basis states. 
+Okay, so both of them are reflection. The first one face Oracle, it's a
+reflection only under the assumption that the state psi which is given to you is
+a superposition of marked state plus unmarked state.  so let's say if you have a
+state,  let's say  capital N is 4 you have a state psi which is 1 by square root
+3 cat 0 cat 1 plus cat 4 and let's say sorry not 4 like it should be let's say 3
+is marked rest all are unmarked so there are four states 3 is marked and the cat
+3 is marked and rest all are unmarked so if I apply psi if I apply zf space
+oracle on zf Does it look like a reflection? Please type yes or no.  What about
+others?  Other states are also there.  Let me give you one more example where
+this side prime is.  So 1 by square root 6, get 0. 1 by square root 6, get 1. 
+So there two things.  You have psi and you have psi drag.  Even in this one, is
+marked. So for both the streets, three is marked.  So many of you mentioned that
+this is a, like if you apply ZF Psi, your goal is to answer yes or no, whether
+it's a reflection.  Is ZF Psi a reflection?  Same thing you need to answer is ZF
+Psi had a reflection. Reflection around unmarked vertices.  So I think other
+than like two of you said that it's not a reflection.  And one person has
+mentioned because other states are also there. What about psi hat? Can you tell
+me it's a reflection or not? This is also not a reflection.  One easy way to
+verify this is if I try to write this, can I write this that A times what is a
+marked state over here? Marked state is ket 3 and B times unmarked states.  What
+is unmarked? Okay. So if I'm able to write this as A times marked, B times
+unmarked. So what is unmarked uniform superposition over unmarked is 1 by square
+root 3, ket 0, ket 1, plus ket 2. Can I write like this? No, these three
+questions will not be satisfied because it says that the amplitude for 0 and
+amplitude for 2 is same, but amplitude for 0 in this side is non-zero and
+amplitude for 2 is 0. So this cannot be written as a uniform,  it cannot be
+written as a superposition of marked and unmarked. Okay, this is not possible.
+The same thing if you try it over here, you will realize that it's not possible
+to do. Can I write this as a times ket 3 plus b times 1 over square root 3 ket 0
+plus ket 1 plus ket 2? No, because it says that in this side,  the amplitude for
+0 and amplitude for 2 is the same. But if you see over here, the amplitude for 0
+and 2 is different. What you want is the state should be written as a times
+marked, b times unmarked. One more example where this thing works is, so one
+more example, let me take one more example, size, let's say, is this like over
+this, is this the reflection? Yes, because this thing is A times marked plus B
+times unmarked. So this is complete unmarked, like there's no mark.  So it
+anyway lies on the marked one.  It's a reflection. But if you write something,
+which is, let's say, over here, And let me change a little bit.  one by six. So
+this is one by three plus is this under this side, you will get a reflection. If
+you fly ZF, thing to check is this should be eight times marked. What is marked?
+Square root eight times three plus B times at zero plus cat one cat two. And
+yes, this is true. What is the value of A is root of 2 over 3 and b is 1 over
+square root 6.  So you just need to check whether it's a uniform superposition
+of marked and unmarked. Sorry, not uniform, a superposition of marked and
+unmarked. And marked is a uniform superposition over marked states. Unmarked is
+uniform superposition over all unmarked states. So uniform superposition comes
+inside these two and the psi can be any combination of these two.  And diffusion
+by itself,  if you have a state psi, And this is a uniform separation of all the
+basis states. If you apply D on psi, it will always take a reflection around
+this uniform separation cat-week.  And the matrix for this one is,  so here we
+have theta degree below B, so we'll go theta degree above B. So this is good. 
+Now, the only thing we need to be careful whenever we talk about reflection that
+we always have a states of this form. And this will, like, we'll always make
+sure this is the case.  So let's see these things more in the geometric point of
+view, because that is a setup we have done till now.  So this marked and
+unmarked, I will translate that into good and bad strings.  Let's say there are
+t marked states.  So this is a uniform supervision over all marked states. This
+is the uniform supervision over all unmarked states.  Remember, like, recall,
+what is m? m is... fx equals to 1.  So m is all the x where fx is equals to 1.
+So this is how we define cat A and cat B. And from now onwards, remember that we
+want to increase the amplitude for cat A,  which means that we want to decrease
+the amplitude for cat B. So I'll use good and bad on marked and unmarked, cat
+and cat B, any of these. What has actually happened when superposition is under
+marked versus unmarked? So there is nothing which is happening right now. What
+we are saying is this is a valid state. This is a valid state and this is also a
+valid state. If you are able to create cat A, you do a measurement on the basis
+states, whatever X you will get, that's a marked element. So that that's what we
+want to do. Like eventually,  initially when we start, we'll start with some
+superposition of cat A and cat B and that superposition will be so bad that most
+of the amplitude will be on cat B. But when we'll apply the operations, we'll
+somehow translate more and more amplitude to cat A. So that when I do the
+measurement with my standard basis, I always go to some state from cat A, not
+from cat B.  So it's not possible to directly create cat A or cat B because it
+requires the knowledge for which is a good string or which is a bad string. But
+given any uniform superposition, given a uniform superposition over all states,
+I can... write that as a superposition of ket A and ket B. That is what we'll
+see.  So one thing to notice over here is this ket A and ket B are orthogonal to
+each other. So there's logical reasoning behind why we are considering marked as
+a good and unmarked as bad. Yes. So why we are considering marked as good is
+because those are the x. So if I,  at the moment, I have any quantum state. And
+when I do a measurement, want that I land up at the X which is from M, which is
+set of marked elements.  So and all those X which is from M,  I've captured them
+into this one. So that's why these are the X's for which I want to increase the
+amplitude. So for all the X for which I want to increase the amplitude, I
+captured them into ket A. So that's why I'm calling this as a coordinate. And of
+course, if you want The total amplitude is fixed, like the total amplitude sum
+is 1. So if I want to increase their amplitude, it means that I have to decrease
+the amplitude for the rest of the state. And the rest of the state is k-th. Does
+it make sense?  So A and B, they are orthogonal because,  OK, so again, let me
+just repeat myself. So what we have initially is, initially we have all the
+superposition over. This is what we have, or this is what I can create. uniform
+superposition over all the states x.  This state contains x from m, like x which
+are marked elements. This also contains x which are unmarked elements.  And I
+have some way of identifying whether an element is marked or unmarked by
+applying those oracles. This f is an oracle. Now,  if this state can be written
+as some combination, which I'll see just after this, that this can be seen as
+some combination of a times ket a plus b times ket b. And if somehow after doing
+some operations, I'm able to increase a to some a prime and b to some b prime,
+where this a prime is very, very large. It is closer to one. So then if I do a
+measurement,  a measurement in the standard basis, I will likely get a x from
+this one because the amplitude for this one is i. So then when I do a
+measurement, very likely I will get a x. which is a marked element because to
+getting unmarked, it depends on this amplitude B prime and I'm saying B prime is
+very small. And that is what we are capturing.  So A is contains uniform
+superposition over all the elements, which are good for us. Right now we don't
+know this state that there is no way for us to directly create this. What we can
+create is only this.  So in our program where we are not starting with the
+uniform superposition,  but the marked state is present in the given
+superposition, we will approach this still works inside. So if you're directly
+given cat A, you're done. Just do a measurement on the standard basis with cat
+A, you will get one of the X from the marked states. Your problem is already
+solved.  I'm saying like,  whatever that initial superposition is, I'm treating
+that initial superposition into two parts.  Rather than considering that as a
+superposition over all two to the n states, I divided that into two orthogonal
+states. And I'm saying for one, part which is good which consists of all the
+marked elements, I'll try to increase that amplitude and one which is consist of
+all unmarked elements whose amplitude should go down.  if one's amplitude is
+increasing, obviously the amplitude for the other one should decrease. If you
+have some magical way of directly getting ket A, then you are done. Just do a
+measurement on ket A under a standard basis, you will get x and that x is a
+marked element. You already solved the problem. The problem here which you want
+to solve is to find the marked element.  We are basically partitioning the
+underlying space as a direct sum using that. So f like over all the inputs, f is
+kind of a partition. So on the input 0, 1, 2 up to n minus 1, f kind of does the
+partition. It partition all the inputs. If their value is zero, it comes in the
+one part. If their value is one, it comes in the other part. So if the value is
+one,  these, they come to the marked states. If values zero, they come to the
+unmarked states. And initially, this is the state which we have. This state can
+be seen as some separation of ket A and ket B. And if you are able to increase
+the amplitude of ket A, that means that if you apply the uniform separation on
+this one, then very likely you will get an x, which is a marked element.  So
+currently, these are just a notational states ket A and ket B. We don't know
+these states from the start. as sum of squares of amplitudes being O does what
+being reduced goes to the amplitude that yeah so if amplitude for it so if the
+total amplitude is fixed so if you increase the amplitude for cate it means the
+amplitude of cate will decrease and one more thing which will be consistent
+around this algorithm is whenever the amplitude will increase the amplitude for
+all the good state will increase in the same fraction and all the amplitudes of
+the unmarked state will decrease with the same fraction Because it will always
+be a superposition of that A and that B. Yes. So total is bounded by
+probability.  So let's move like,  let's spend some more time on this. If there
+are more questions, we'll come back.  This is a very important fact. And if
+you're still confused, please take five minutes more. Like let me try to explain
+more and then we'll come back and again, take your questions.  So this A and B
+are orthogonal because they are uniform superposition of X, which are from two
+disjoint sets.  And if you take the inner product of A with A or B with B, it's
+one because they are valid quantum states.  So this is what I have written
+earlier that V is a uniform superposition over all the elements which can be
+written as uniform superposition of mark plus uniform superposition unmarked. 
+So, and if you try to replace A over here, so KT comes with 1 over square root T
+normalization. So what you will get is the square root t over n normalization
+for ket A square root n minus t over n normalization for ket P. So this uniform
+supervision of V can be seen as a superposition of ket A and ket P. That's fine.
+ So initial state is a superposition of ket A and ket P and this is the initial
+amplitude. So initial amplitude, the square root t over n, that's quite less if
+the number of marked elements are very, very small. We need a way to increase
+this amplitude square root t. over n to something large.  And the square root t
+over n from now onwards will consider.  Okay. So do you agree that can I say
+this is some sine theta and cos theta because both the terms are less than equal
+to one. We know that the squares of both of them sums to one.  So that's why I
+can say these are sine theta like the square root t over n I will replace that
+sine theta. So this term directly comes as the cos theta. You can do one minus
+sine by theta and this by root you will get exactly this.  So this is the setup.
+Now onwards, I will just assume that my V is of this form. And you will see why
+I am saying this is sine theta and cos theta.  When I vectorially represent V as
+a supervision of A and B, you will see where this theta will come.  So this is
+good. Now let's move forward.  So this is My ket v, the state is sine theta ket
+a plus cos theta ket b. And if I draw this diagram in the x-axis, I have a ket
+b. In the y-axis, I have a ket a. Then ket v is exactly theta angle away from
+ket b. This is the meaning.  This is the way when you write states as a linear
+combination of two orthogonal states, this is the meaning of theta.  So it's a
+theta angle above the bad axis P.  And usually, because when we start initially,
+most of the amplitude is on the bad state. So this theta is very, very tiny in
+the start.  And now let's move to the next part. What we'll do is we'll apply
+this phase-throttle.  So again,  we use sine theta ket A plus cos theta ket P.
+So when you apply the phase oracle, can I say it's a reflection right now?
+Recall what was the condition which you mentioned that it should be a
+superposition of unmarked and marked. So this is a marked state, this is an
+unmarked state, and it's a superposition of these two. So this will be a
+reflection because when you apply ZF for all these states,  it will introduce
+minus in the amplitude and for all the bad states, it will not change their
+amplitude. So it will take you over here. So what is this thing? You will get
+minus sine theta. at A plus cos theta cat B. This is what you will get.  So in
+this diagram, currently you are theta angle below your cat B. This is fine. We
+are okay up to this point.  Now let's move to the next step. So what we did is
+we initially created a uniform spartation state, then we applied one phase
+oracle.  So initially we were here, we applied one phase oracle, we come down to
+this point. Now we'll do the next part, which is diffusion. This reflection
+around uniform superposition state. Let's see where this thing will take us. So
+this is the uniform superposition state that we this is the place where is it. 
+It's theta angle above from here and your ZFE is even theta angle below and we
+know that this diffusion operator which is two times at v minus identity this
+always makes a reflection around cat v. So you are two theta angle below your 2
+theta angle below ket v so you will go 2 theta angle above ket v so you will go
+over here and if you try to see what is this angle from the bad this ket b the
+total angle is this is 3 theta so what what you will get when you all apply this
+diffusion operator you are 3 theta angle above from the bad axis so from the ket
+b so what you have over here is sine 3 theta ket a plus cos 3 theta cat v. Does
+it make sense? Because like what we are doing is in the first step we are going
+like we were initially at cat v by applying the reflection we go slightly far
+away from the cat v and then we do apply this diffusion operators which throws
+us in the other direction of cat v and the other direction is good because that
+is towards the good state that is towards the cat a. So If you go slightly far
+away, so if you go more angle down from cat V, it will throw you more angle
+above from cat V.  And if you are able to go above cat V, you are going closer
+to cat A. And that is what we want to do. If we are going closer to cat A, means
+we are increasing the amplitude for cat A.  And even in this step, like at this
+point, after applying one operation, if I'll do the measurement, what is the
+probability that I'll get a marked element? double.  Give me concrete value. So
+in the start, the value was sine squared theta. When you just create a uniform
+superposition and you just do a measurement over there, what was the probability
+of getting a marked element? That probability was sine squared theta, which is t
+over n. After this, after applying one operation, if you do a measurement, the
+chances that you will get an element from ket A is sine squared three theta. So
+you moved from sine squared theta to sine squared three theta.  So this is what
+we are able to get at this point.  But the good thing would be if I'm able to
+make sure that sine squared,  this three theta is exactly one. This three theta,
+or if I increase my theta so that I exactly lengthen ket A, that is the best
+thing. I change my state in a way that the amplitude for ket A becomes one and
+the amplitude of ket B becomes zero. That's the best thing I can do because
+after this, know if I do a measurement, I'll always get a marked element. That
+is the correct thing to do. But we don't know like how to go to directly jump to
+CAT-A. We need to repeatedly do the same thing. In the next step, now you are 3
+theta above CAT-B. First thing you will do after this, like let's repeat the
+same step again. You are 3 theta angle above CAT-B. You apply reflection. You
+will go 3 theta angle below CAT-B. Now, if you try to see what is your angle
+from CAT-B. So, let's say so this is the state. On this state, if you'll apply
+the face oracle you will land up something here zf which is this total angle so
+this angle from beta was 3 theta so this complete thing will be also 3 theta so
+this is 3 theta now when you'll apply this reflection again this mirror around
+cat v so from cat v this complete angle is this is theta and this is 3 theta so
+total 4 theta and then you apply the mirror around this so you are 4 theta angle
+away from this point.  So this will be the state which will get this is 4 theta
+from here which means 5 theta from the bad state. So every time your theta will
+increase by 2 theta. So there will be addition of 2 theta. So you will move from
+sine theta A plus cos theta B to sine 3 theta A plus cos 3 theta B. Then you
+will move to sine 5 theta A plus cos phi theta p. So you'll go on. Again, this
+is good.  And your friend has, Sandeep has asked,  is it possible that we'll
+cross pi by two? Yes, because no one is stopping us. Like we, we will cross pi
+by two. But what is like algorithmically, when should we stop?  So, so Sandeep,
+you're right here that if you cross pi by two, your probability will keep on
+decreasing. So once like when you go closer to pi by two, its probability is
+increasing. And when you start going away from pi by two, the sine theta value
+will keep on decreasing, so your probability is also decreasing. So what you
+want is whenever you are closer to pi by 2, that is the time you should stop. 
+So that is the time when you should stop. So we'll do this analysis like, so we
+know when to stop and we know how many marked elements are there. We also have a
+trick to stop when we don't know how many marked elements are there. In both the
+cases, we can find a solution with constant probability. So we'll do this
+analysis. So Sandeep, your question will be answered.  When we know the marked
+element, I'll answer this question right now. And the case when we don't know
+how many marked elements are there, that I will answer in tomorrow's class.  So
+I hope this picture is clear. So in one phase oracle plus diffusion moves you
+two theta angle closer to the good state. And if you repeat it again and again,
+you always get the addition of two theta angle. And so you will get after k
+operation, will be in your state will be something like this signed to k plus
+one theta at a plus cause to k plus one theta at b where k is the number of
+phase oracle and diffusion operation that you applied till now. So this is from
+here to here, you go in one phase oracle, one diffusion. This one requires one
+more phase oracle, one diffusion. So that's how we go.  So let's move on. So
+this is what we're seeing that every rotation just improves your angle by two
+theta. So any questions up to this point about moving two theta angles?  So I'll
+just assume that all of you are able to follow.  So this is again a of what
+happened. initially we started with ket v, which is an uniform superposition. If
+you write that as a superposition of ket n ket v, this is theta angle. above cat
+p you apply reflection so you go t-tangle below below cat p and then when then
+you apply this diffusion which rotates around cat p so because now you have two
+t-tangle below cat p when you apply this you go two t-tangle above cat p which
+is which makes this complete state three t-tangle above cat p so the moment of
+two t-tangle is always from this state no So the two theta angle is an additive
+improvement which you are getting.  So initially, so what this diffusion will do
+is whatever angle you are below from V. So in the initial thing, are two theta
+angle below V. So look at the third diagram.  Look at this B position. Right
+now, are two theta angle. This is two theta angle below V. So this diffusion
+will take you two theta angle above V. So the total angle is two theta plus
+theta. But now let's think about one more step on this one. This is the state
+right now. If we'll apply the face oracle on this one, the face oracle will take
+your reflection around cat B. So from cat B you are three theta angle above. So
+this will bring it down to three theta angle below. And now think about applying
+diffusion. Diffusion takes you.  Diffusion is a reflection around cat B. So from
+cat B you are four theta angle below.  So cat B will throw you three theta sorry
+four theta angle above type V.  So after this when you'll apply the rotation
+from here you get four theta angle above. This is where you will get from G, G
+and this complete angle is four theta plus theta. This is five theta.  So this
+angle from theta will always increase by two more two theta more because every
+time when you go down from reflection it throws you even even below and then V
+throws your power. And why there is an improvement of only theta? Because the
+gap between V and cat B,  this angle is theta. So these two are reflections, but
+these two are reflections around two different axes. And those two different
+axes are just theta away. So once you do a reflection around one, it your theta
+angle slightly far and the other one also contributes one more theta angle. So
+the impact of both of them is you have moved two theta angle further from both
+of them. Does make sense, Prakriti? So I'll wait for two more minutes, like if
+you have more patience.  So we would choose cases that two k plus one theta is
+closest to pi by two to maximum. Yes, yes. If you already know theta, then you
+can choose cases that two k plus one theta is closest to pi by two. That is the
+thing which we want to do, yes. Is it always two theta? Then this is always an
+odd multiple. Yes. So your angle will always be 2k plus 1 theta.  it turns out
+to be rotation, but you should think about that. These rotations comes from two
+different operations, which we know how to do it.  So one rotation is coming
+from the phase oracle, one rotation is from the diffusion operator. We don't
+have too much control on how to rotate. If I have a control, probably I will do
+the rotation in one shot and directly go to the cat A. That will be the best
+thing to do.  these operations are so restrictive that they always... allows us
+to move two theta angles closer to ket-3.  else?  Okay. So we are probably good.
+Let's move.  So this is what we have seen that every time we move two theta
+angle closer to ket-3. Or let's say two theta angle far away from ket-3.  So
+good part is we are always inside the plane that we are not touching even
+number. Even number of frictions and rotation due to the fact that it flips
+orientation.  Yes. So that is the case because there are two reflections and
+both of them are happening in almost parallel planes, theta apart from each
+other. So these two reflections turns out to be rotation. Yes. Your intuition is
+right.  So one good part about both the operations is they never touches cat N
+cat P. They will change their amplitudes. So you always see that all these
+states, they are always like a times cut a plus b times cut b. They will change
+these a and b, but they will not touch the amplitudes in how amplitude is
+distributed inside cut a and cut b. So it will always lies in this
+two-dimensional plane. It will always be the case that if you look into the
+state,  the amplitude for all the marked states is the same and the amplitude
+for all the unmarked states is the same. You mentioned that the rotations are
+arbitrary. So is there any finite number of steps that... Repeat this during
+implementation.  Yes. So we'll discuss that.  So let me give you a quick
+explanation here.  So Ranjan asked me when should we stop? So if you already
+know, so what we know is sine theta is square root t over n. So if you know how
+many marked elements are there, then you can compute what is your theta, because
+t is the number of marked elements, n is the total number of elements. So you
+compute square root t over n. That is equal to sine theta. You take inverse, you
+get the initial value of theta. Now what you want is you want this 2k plus 1
+theta to be pi by 2. Of course, this will give you a value of k, but that value
+of k will not be an integer. If it's an integer, that's good. Then you can
+directly go to, you can, you can directly reach over like after k number of
+rotations, you will exactly reach at that A. But if that is not an integer, you
+need to pick k always as an integer because the number of operations can only be
+multiplied integer number of times. There's nothing like half operation over
+here.  So this thing now, from here, you choose the key, which for which 2k plus
+1 theta is closer to pi by 2.  And when you try to do this complete thing, you
+will realize that at least there will be k for which your algorithm will have
+half of the amplitude on cat A. We'll do that complete analysis. So I'll be
+formally discussing that part in the next few slides. But this is the intuition.
+ I think all of you are able to see this.  If you know the marked elements, then
+there is always a way to. guess at which point we should stop.  So you're seeing
+that these two reflections are so good that they always keeps you in the plane
+which can be seen as a linear combination of cat and cat B.  So your first
+operation is this one.  If you see that, so now I'm vague over here and writing
+cat A and cat B as the two different states and define operations on them in
+this form. So ket b, this looks like if you apply on ket a and ket b, so this
+would be a and b, where initial state is a times ket a plus b times ket b. So
+this is how the rotation,  the phase oracle look like, and this is how diffusion
+operator looks like in terms of the basis of ket a and ket b. And if you'll
+combine both of them, what you will see is if you apply both the operations in
+sequential order, So first thing you will apply one zero zero minus one and then
+you'll apply cos two theta sine two theta sine two theta minus cos two theta.
+The combination of these two will give it to you.  Cos two theta. What are the
+matrix entries?  Cos two theta one zero sine two theta zero minus one. So this
+is this cos multiply with one zero and this cos multiply with.  This is minus
+sine 2 theta.  This is cos 2 theta. Is this correct? So in a two-dimensional
+plane, if you think about what is this, this is a matrix for rotation by 2 theta
+angle. So if you multiply this matrix by any uniform superposition of two
+orthogonal states,  then this is the matrix for rotating them by angle 2 theta. 
+And also one more thing to notice over here is If you multiply this matrix by
+itself, you will get a matrix for rotation by four theta.  That is also one more
+way of verifying that this is always a rotation operation. So this is
+reflection. This is a reflection combining these two gives you a rotation
+matrix.  So this is what we've seen two reflections makes a rotation.  Let's
+leave this part because this is what I already discussed right now.  Because
+this is one operation which rotates by two data. If you'll apply it k times,
+you'll rotate everything by 2k plus 1 theta.  So after k rotations, this is what
+we get. So this is the state which we'll get after k rotations. And then if you
+try to measure in the standard basis, you will measure in the standard basis,
+and you want to find the probability of getting a good state.  So you take
+uniform superposition of all the good states, and you try to take the  total
+success probability, this turns out to be sine squared 2k plus 1 theta.  So we
+are saying like for all good x, if x is good, the probability that that good x
+will come when you do the measurement with standard basis, this is the
+probability. And then you are summing up with all the marked elements. And this
+turns out to be sine squared 2k plus 1 theta.  This is good.  I think this part
+we can skip for right now that this like  If you have two rotations and if you
+combine them, you again get a rotation by alpha plus beta angle. So that's going
+to leave it for right now, I think. And that thing is not required.  Okay.  So
+this part, we already discussed that it comes as two K plus one theta angle
+above.  So this is a repetition. Okay. Now let's do the XS cases. What's the
+application of this algorithm? We'll come back to this.  We'll spend a lot of
+time on application of this. So,  okay, so let me like, because I will be
+covering many things related to this. So I'll be covering one element, the
+signature problems,  minimum finding problem. Like many of these interesting
+optimization problems will be solving using Growers. I'll also be doing some
+very, very old research, which were even before Growers, when we talk about
+crypto,  quantum cryptography, I'll also talk about an idea of bomb diffuser,
+was a thought exercise, which we'll do that.  What was the intuition of that and
+how that intuition is related to growers and how that intuition is also related
+to quantum key exchange. So all these ideas are very, very simple. They're
+connected and we'll see applications.  Don't worry.  You will see a lot of
+applications for growers because we are solving a very, very general problem of
+doing a search over all the elements.  Now let's do this exercise. So here the
+example is, so the number of marked elements are n over 4. So total number of
+elements are capital N, and marked elements are capital N over 4. Can you tell
+me what is initial angle theta, and how many iterations of Grover do I need to
+make so that I find a good element or a marked element?  So take two minutes, do
+the exercise, then I'll also do it in front of you.  Our initial state is ket v
+is sine theta ket a plus cos theta ket e.  So among your questions is, suppose
+we have multiple marked states and even after multiple measurements, we are not
+guaranteed to discover every marked state, right? Yes. So to find all the marked
+elements, that is possible, but not directly with this approach.  So you need to
+change your function oracle in a way that if you already find a marked element,
+it should not evaluate to one on those elements. So there is a way of doing it,
+but not directly.  So right now our focus is that maximize the probability of
+finding one marked element. We are not focusing on finding all the marked
+element, but you can also do that. And that is also not hard. Like that can be
+done in square root and number of queries.  So if time permits, we'll do that in
+one of the TS sessions. So initially this is what we have and cat B is sine
+theta A cos theta cat P.  So what is sine theta? Like if you remember sine theta
+is square root of P over n. What is T? T is n over 4. So what you get? What is
+sine theta for us? It's 1 by 2.  So 1 by 2 is theta. So this gives us theta
+equals to pi by 3. Sorry, pi by 6. Is that correct?  So theta is pi by 6. So
+this is where we are. We are here. This is cat B. This is cat A.  are somewhere
+here, treat equal to 5 by 6.  Now, if you will do one,  so let's apply ZF. We'll
+draw the diagrams,  So let's apply ZF. Again, this is cat A, cat B. And if we'll
+apply ZF, it's a rotation around the bad basis. So right now you have pi by 6
+angle above, so you will go pi by 6 angle below. This is your ZF.  And this is
+where your initial view was. Now you will do the diffusion. So diffusion of
+operation.  Now what will happen in the diffusion? Diffusion gives you rotation
+around this uniform superposition. So for uniform superposition, are totally how
+much angle away from V?  You're pi by 3 angle away from V. So it will throw you
+on the other side with pi by 3 angle. This angle is pi by 6. So if you think
+about what is the vector when you go pi by 3 angle from this. So this adding pi
+by 3 will directly take you over here. Pi by 6 plus pi by 3 is pi by 2. So you
+will directly come over here.  So after this, if you'll draw the diagram,  this
+is ket B, ket A, and let's say this was B. So After applying D to ZFE, you will
+exactly end up over here. D to ZFE. So this will be exactly ket A. So in one
+round,  you have exactly reached at ket A.  And what is the good part about this
+algorithm now? That if you'll do the measurement, you'll always get a marked
+street. So can you do something like this with a classical algorithm? Can you me
+how many queries do we need to do the same thing with the classical operation?
+So if you design any classical algorithm and you want to find the marked element
+with probability one, and you know there are n over four marked elements,
+whatever like elements you'd query, if you query less than three n over four
+elements, it's possible that all of them are unmarked. So you need to query at
+least three n over four elements to find a marked element with probability one,
+three n over four elements. And here I'm saying that you make one phase oracle
+call, you make one diffusion. operation, then you can find a marked element with
+probability 1, which we know that it's impossible to achieve in less than 3 and
+over 4 coracles with probability 1 by using classical operations. Does it make
+sense?  OK. So let's move. So this is the one exercise we've done. Like one
+query is enough.  Now let's move to the next exercise. So this is the case that
+when t is n by 2, So in this case,  your goal is to show that the success
+probability is half for every number of iterations gained. Or in other words, we
+are saying that there is no advantage from quantum computers in this case. Think
+for a moment, I'll answer this problem in one or two minutes. So if you know the
+answer, please type in the chat. Pramod, you answered the query,  but read the
+problem again. Like your goal is to answer that whatever number of iterations
+you'll do,  your success probability will always be half.  So let's do this. So
+if you look at again the initial state,  p is sine theta ket a plus cos theta
+ket b. Again, what is sine theta? This is square root of t over n. t is n by 2.
+So this turns out to be 1 by square root 2, which gives us theta is pi by 4. And
+this is square. And what we know from Grover till now that after every
+iteration,  your angle goes from sine theta to like angle goes from theta to 3
+theta then 5 theta then 7 theta so it goes from pi by 4 to 3 pi by 4 to 5 pi by
+4 7 pi by 4 and what we know is that sine square of 2k plus 1 pi by 4 what is
+this value so for every k this value is this value is half for every k sine
+square of pi by 4 is half sine square of 3 pi by 4 is half So what we are doing
+is that initially, initially this,  is what we have. This is cat A, this is cat
+B, this is where your V is.  You do one rotation.  You first go pi by four angle
+below. Then you are pi by two angle away from this one. You apply reflection,
+you go pi by two angle from this point, which will take your vector over here.
+So this is after one Grover iteration,  this angle pi by four. Again, you apply
+Grover iteration where you will go. So this will be rotation around this one. So
+you will always be rotating around in the space with exactly angle pi by four.
+So you will always be away from ket A by angle pi by four. So your probability
+will always be half. So if you do, you apply one Grover iteration, then do a
+measurement, you apply two Grover iteration, your success probability will
+always be half. And the same thing you also get when you do uniform sampling by
+any classical algorithm, like you have all the marked elements. uniformly sample
+a mark uniformly you all the elements you uniformly sample one of the element
+that element is also a marked element with probability half. So even by quantum
+you are not getting anything in this case.  So right now like up to the
+explanation which I given to you right now you are not getting any advantage.
+There are ways of applying Grover in a tricky way to convert that into a case
+where you also succeed with probability one in one Grover's step. But that is
+something which will leave it for the future classes.  So comparing with
+previous problem, this is counterintuitive. T has increased, but probability has
+reduced from one to half.  No, so at least this idea in the current form, it
+behaves slightly weird when you have too many marked elements.  So if you have
+too many marked elements,  then sometimes your rotation is so bad that it goes, 
+it's never possible to increase it more than half. But even in this case there,
+like if you already know that the number of marked elements are more. you can
+always do some tricks in your reflection operation.  And even in this case, you
+can achieve the probability one result. That is possible, but in the current
+form, this is slightly weird that even if the number of elements are more with
+one or two, like with every grower step, you are not improving the success
+probability.  And this is true because that's how these rotations are. But there
+are techniques by which you can, can and get rid of this issue.  And that
+technique will always be that you can adjust your reflection operation. So
+currently your reflection operation is such a way that your V is fixed. So you
+know this is how it will rotate.  one of these operations, your, so there are
+two operations over here. One is from the face oracle. That is something which
+you will not be able to control because if you want to control that we are
+changing our function. But this rotation around V, this is something which we
+can modify. Why I need to just rotate around V which is a separation. Can I find
+one more vector which is over here and around this I will rotate so my total
+rotation angle will be smaller so then I can end up over here. This thing is
+possible. So let me just again point out what my idea is. So here the technique
+is if I rotate around V which is a uniform separation this technique will not
+give me anything good but I'm saying why I will rotate around V I will rotate
+around some other U which is some alpha angle away. So what will happen like
+initially you were at some state, you go down.  Now this alpha plus whatever
+this angle is, you will rotate by this angle on that side. And if you rotate by
+that angle, you exactly end up over here, then you're good. So you only need to
+change that why I should do a reflection around the uniform separation. I should
+be able to figure out some other vector u so that my rotation takes me closer to
+pi by two or takes me exactly in pi by two. It's a kind of model so that we
+always read. not a model operation. will say this is completely about picking a
+good reflection vector.  So one reflection is around the face Oracle, which we
+don't have any control. The other reflection is corresponding to some state we
+picked at V as a good state because that is easy to create and it's circuit is
+also easy to design. But I can also create a one more state, which is some
+something in between V and D and I do a rotation around this so that I know that
+Because I'm doing rotation around V, it throws me away from pi by 2. If I do
+rotation from something which is between V and B, then maybe I will be closer to
+pi by 2. That is something which we can create. So we can always play with the
+choice of theta by changing the diffusion operator.  Yes, we can always do that.
+But that will require us to, first of all,  deciding what kind of diffusion
+operator we need to apply. What is the good choice, depending on this number of
+target points. And the second thing will be for that diffusion operator, can you
+efficiently design the subject? So these two are the conditions which we need to
+take care of.  This is doable.  I'm not saying that this is not, this is doable.
+So again, yeah, this is also one more thing, which I'll leave it for the TA
+sessions or if you get the time.  love to discuss about this because this
+slightly tricky, like it's a very  mathematically rigorous argument, how to
+think about this, you have to design the circuit for you. And then you exactly
+argue that you go to, uh, get it. Okay.  So,  So this, this is what we need to
+do. And this also says that for every, every growers operation, uh, in many
+cases you've seen, like we always choose to get plus one data so that it's equal
+to it's closer to PI by two,  not just this. can always make sure that I can
+change my diffusion operator in a way. that 2k plus 1 theta exactly reaches pi
+by 2. So I can always modify my Grover's. If I know the number of solutions, I
+can make my Grover algorithm deterministic in nature that it will always like
+when I do the measurement in the end, I'll always find the amount element that
+is also do it. But that requires me to modify my diffusion operator, which I'll
+prefer not to do it right now because this is the first time many of you are
+seeing the Grover's algorithm and that is quite tedious. But the message from
+this thing which you want to take is that with square root n over t number of
+queries, you can always find a marked element with a constant probability, like
+with a probability 1 over 4, at least 1 over 4. That is what I will do.  Just by
+following the algorithm which I mentioned till now, which we have discussed, the
+same diffusion operator around the uniform's proportion and the phase solical,
+just by using these two, with probability at least one by four, I can find a
+marked element with square root n over t many queries. This is something which
+you want to take away from this because if you want the similar kind of
+probability from any classical algorithm, it requires n over t number of
+queries, which is way more than square root n over t in our case. So practical
+purposes,  this is good enough. But if you really care about in every case,
+beating the classical argument, then that can also be done.  Okay, so let's
+move. So this is what we do in that every time we rotate by 2k plus 1 theta is
+always multiply 2k plus 1 pi by 4 will always give you this sine square of that
+will always give you half. So that's success probability is always half. Okay.
+Now one more example where you will not like the over is when the number of
+targets number of marked elements are more than capital N over 2. So in this
+case, can you tell me like  What will be the success probability with the
+blower? Again, here the similar issues will be coming that you will always be
+moving around the pi by two.  And here the classical algorithm is good where you
+directly sample a random element because that is good with probability at least
+one by two.  So here you don't need to apply the blower, but if you care about
+the randomized algorithm, you can again change the diffusion operator and do
+something so that it gives you a deterministic algorithm compared to the
+classical one.  Okay. So now come, now let's come to the part where we talk
+about number of iterations.  Okay. So I'm showing you the graph, which, which
+talks about,  is in the first case, and there are, there are two curves, which
+we are drawing over here.  The first curve, is for t equals to four. So this is
+what equals to four. And this is 40 equals to one when the target is one and the
+total number of elements in both the cases is 1024. If you see this is the graph
+for science square science square, two K plus one data.  So equals to four. It's
+looks like 10 queries are enough for equals to one. It gives me the best.  It
+gives me the one when, uh, number of iterations are 25.  And if I try to do the
+similar thing, number of 25 iterations, 40 equals to four. my success
+probability will be zero.  So, so it doesn't gives me anything exciting. So we
+need to be very careful when to stop because if you stop at the right moment,
+you're closer to pi by two, your success probability is good. If you go farther
+from the pi by two, again, your success probability will go down.  one second. 
+So we not apply X ket and flip in case greater than n by two?  What do you mean
+by flip?  Sandeep, do you want to repeat yourself?  But what's the advantage
+like if you do this? If your number of marked elements are anyway way more, do a
+random,  do a classical sample that is way better than applying this algorithm.
+And if this marked and unmarked are very close to n by 2, even if you flip
+around, it will not give you anything. Remember our goal is always to go like if
+you flip around, then your good will change to bad and bad will change to good.
+So again,  you're right. Now you want to close, go to the x axis rather than
+going to the y axis. So it will not change anything.  So here the message which
+I want to give you is it's very important to identify when to stop because if
+you cross the number of ideal number of iterations,  your success probability
+will go down.  So after k states, the angle is 2k plus 1 theta. The angle jumps
+by 2 theta.  So usually it's possible that none of them lengths to pi by 2. So
+the goal is to pick the right k whose angle is nearest to pi by 2. So which is
+with this formula that we want Ideally, want is that 2k plus 1 theta is pi by 2,
+is, so 2k plus 1 is pi by 2 theta. So k is pi by 2 theta minus 1 over 2.  So
+this is the exact k which you want. If this is not an integer, we round it off
+to the nearest integer. And that is what we are saying. This is the right number
+of rotations which we need to do.  With this, like round of this, so k equals
+to, so the actual number of iterations which you make is round of rounding pi by
+four theta minus half to the nearest integer. And we want to argue that this
+gives us the nice and probability, or at least with probability one by four,
+we'll find them marked element if we repeat our algorithm for these many times. 
+Let's do this.  So surrounding moves k by at most half. So the angle misses pi
+by two by at most theta. I'll fake it with min. This because every time we are
+moving by 2 theta. So either if I am at any point, let's say this 7 theta is
+closer to pi by theta. If its angle is less than theta, angle between ket e and
+this 7 theta, it's less than theta. Then I'll pick 7 theta as my good number of.
+This is where I will stop. If this is more than theta, then I'll apply one more
+round and I will go on this side and this angle will be less than theta. So in
+any case, there is a round. where my I am at most theta angle away from pi by 2.
+That is the guarantee which I have if I choose k as the round of pi by 4 theta
+minus half. So I'm at most theta angle away from pi by 2. So if this is the
+case, then my success probability will always be more than sine squared pi by 2
+minus theta because I'm either theta away on this side or theta away on this
+side and that value will always be more than sine squared pi by 2 minus theta.
+And this is cos squared theta. And if you remember what cos squared theta is 1
+minus sine squared theta. And sine theta was square root of t over n. So this is
+1 minus t over n. And we initially assumed that this t over n is small. So this
+gives us that this 1 minus t over n is something closer to 1.  So this is the
+success probability which we get away.  And so with. k almost equals to pi by
+four times pi root of n over t. Your success probability is one minus t over n. 
+So this is good. So if you compare this with a classical algorithm,  like let's
+say your n is two to the power 20.  And if you want a success probability of
+0.99,  how many times do you need to repeat this? You need to repeat this around
+0.99 times two to the power 20. And in this case, we are saying that if you're a
+pie growers, You just need to apply 824 operations and that will give you the
+desired result.  Okay. So this is good. Now let's, so if, if you'll, if you'll
+not stop at K, which is, which is the nearest integer of this part, then again,
+your probability start decreasing.  Okay.  So this, this, we have already seen
+that why this success probability is one minus T over N.  I don't think this,
+this we need cargo.   So success probability 1 minus 2 over n with k equals to
+round of this possible value of k is good enough for us.  So now just to
+summarize what we've done is what is Grover's algorithm is you first prepare a
+uniform superposition. So you start with all ket 0 states. You apply Hadamard on
+all the states. You get an uniform superposition. And then your complete thing
+will be you apply Z f then then you apply diffusion and you repeat these things
+k times. And then when you come over here after this you apply a measurement on
+standard basis. And when you apply the measurement whatever value of X you will
+get that is a marked element with probability one by four or with probability
+let's say I should not write one by four I should write with probability one
+minus T over n. That's what we were discussing.  And this is what we get. So
+this is the complete description of the Glover's algorithm.  You start with all
+zeros. You apply Hadamard. You apply phase and diffusion, phase and diffusion,
+phase and diffusion around square root n over t times. And then you do the
+standard measurement. So can we do the gate count over here? How many times we
+are applying standard gates? So Hadamard, we are applying n in the start. So n
+Hadamard gate. I'm saying small n Hadamard gate.  So number of elements is
+capital N, which is two to the small n. So we required these small n, like small
+n many Hadamard gate. Then we are applying k many times these operations.  Zf,
+this is a face oracle. So we are applying k face oracle. And then this d is a
+diffusion operation. So diffusion operations, remember, diffusion operation has
+n Hadamard in the start and the n Hadamard in the back. In the end, so diffusion
+operation also has 2n Hadamard and if you recall 2n X gate and 1 control,
+multi-controlled Z gate. So all this will get multiplied k times because you are
+doing this k times and where k is around square root n over t. So these are the
+total number of gate counts which we'll get. Again, this can be converted into
+controlled Z gate n or n plus 1 or n plus too many. control set gates.  So this
+is what we have. So this is how Grover's algorithm works.  So let's move
+forward.  So around order of K and many other gates.  So, so Grover need only
+square root of N over T queries and it succeeds with probability 1 minus T over
+N. And if you compare, let's say, if you have around one marked element and the
+total number of elements is 2 to the N. then Grover requires around 25 many
+iterations and the success probability is 0.995.  And if you go to the 20
+elements, Grover requires 804 and the success probability is very high, very
+close to one. So if like just notice the terms over here that whatever the term,
+whatever the total number of elements, we are almost square root of that as the
+number of iterations. Why we are slightly off? Because of this pi by four
+factor,  which makes us slightly smaller than that. Okay. So this is what we get
+from the Grover's algorithm.  Let's move.  Okay. This part we already discussed.
+It means to the queries.  Okay.  So we need to still do the square root of n
+over t queries. Yes. So we have not discussed the square root of n over t
+queries because we just know that sine theta is square root of t over n.  But
+how do we argue that the number of queries square root n over t? That comes from
+a very small argument that theta is always greater than or equals to sine theta.
+ So in this case, we know that sine theta is square root t over n. So theta is
+greater than sine theta. So it also implies that theta is greater than square
+root t over n. And if you remember, the initial formula over k was round off pi
+by 4 theta minus 1.5. So this complete thing will be k is around pi by four
+times square root of n over t. This is what you will get.  So this gives us the
+spound that our number of queries will be less than equals to this surrounding. 
+Okay. So order of square root n over t, n over t queries, because pi by four is
+a constant. So I can just ignore this and capture this in this bigger notation. 
+So if some of you have not seen this notation, so usually when we have any
+constant like here that what we are interested in is capturing the number of
+queries as a function of n and t. And if there are other constant times which
+are coming, usually capture them in this big on rotation. It says that it is
+hiding some kind of constants, but we don't care about them. Usually we should
+like if constants are too large, we should point out that, but here the constant
+is anywhere where response we can ignore.  So this is good. Now let me give you
+one more view of Grover's cellcard. So right now we have seen a geometric view
+where we are rotating the state. But now let's see the amplitude view, which we
+have started like when we initially discussed the Roar's algorithm and we apply
+the phase oracle. We saw that the phase oracle just changes the amplitude for
+all the mouth states.  Their amplitude, which was initially positive, it goes to
+the negative amplitude. But how do we see that? What is the meaning of this
+diffusion operator on the amplitude? And can I see pictorially that amplitude of
+the good states is growing and the amplitude of the bad states is going down? So
+that is the view which I'll try to capture in the next two slides. So already we
+have seen the Grover's algorithm. We have seen one geometric interpretation, how
+to argue the correctness, how to argue the number of rotations. But here we'll
+see one more way of seeing this algorithm.  So about diffusion operator,  what
+I'll see is that diffusion operator, what it tries to do is that initially you
+have some amplitude like all the states. Let's say these are all the states and
+I'm drawing the amplitudes. So this bar denotes their amplitudes, how big and
+small is. So let's say these are their amplitudes, some of them also negative
+amplitude.  Okay. So what it will do is it will flip the amplitudes around the
+mean. So for this one, let's say this is the, this is the mean of all the
+amplitudes. It will flip them, uh, amplitudes around the mean. So for this
+state, the new amplitude will be this remaining part. or restates the amplitude
+will go on the above side with the total value of this. So this as a similar or
+it comes with a similar interpretation which we seen in the geometric case, but
+here we will formally prove that. So let's say this size the initial state which
+is given to us and alpha hat is the mean of all the amplitudes. So if when you
+will apply this diffusion operator, it will flip the amplitudes around the mean.
+So it will be two time the mean time alpha x. That is the impact which will have
+from the diffusion operator. So remember your diffusion operator is two times v
+minus identity.  So here let's try to do this.  d times,  let's try to apply
+this.  So two times at v times this minus identity times psi which is. 
+Summation, two times cat v times x. And let me take alpha x over here. This is
+amplitude.  And minus,  let me rewrite this. Two times alpha x cat v. This is
+good. This is what will be the final state.  So v is the uniform superposition.
+So what will be this quantity? can someone tell me what will be the product of v
+and x, v and ket x. So ket v and ket x is summation x, 2 alpha x, ket v.  This
+will be like x is a basis state and this is the influence of the motion of all
+the basis states with amplitude 1 over square root n. So this complete thing
+will be alpha x times,  sorry, this complete thing will be 1 over square root n.
+So this will come over here, 1 over square root n minus alpha x ket x. This is
+what we get.  And if you'll try to capture this.  Yeah. So this is good.  So let
+me take everything out from here.  So this is cat v, but having amplitude from
+all the x's. So there are how many n many x's.  So the total amplitude for cat v
+will be square root n times 2 alpha times cat v minus summation alpha x x. And
+what is the state?  This complete thing can be written as... So if you notice
+your alpha hat over here,  can you see any relation between alpha hat and this
+square root n to alpha v? Sorry, 2 alpha x v. So this is square root n. So minus
+alpha x is already there. So I just need to write that this complete... This
+part is summation x to alpha hat times ket x minus... alpha x times get x and
+okay yeah because this is the contribution which we are getting from all the
+states so this is this is what you get over here that all the amplitudes which
+were initially alpha x they moved to 2 alpha hat minus alpha x so this is what
+we have done and i think i also did a proof over here so can you can also go
+through the same proof but i think it's the same part which i've done over there
+So what happened, pictorially, if you try to see. So initially, let's see this
+example, and we'll just stop after this. So let's say we have 16 elements, and
+there is one marked element. This is the one marked element that you have. So
+initially, these are the amplitudes for all the states. They all are equal. They
+all have 1 over 4 amplitude.  And when you apply this phase circle,  you change
+the amplitude sign for the marked element.  When you apply this, when you
+calculate the mean, it will be seven or 32. If you'll do this before applying
+this phase oracle, the mean is same as the amplitude for all of the states. So
+it will not change anything. But when you will, when you did this phase oracle,
+now the mean has changed. So mean has moved at this point.  And now what we are
+doing is we are saying that the meaning of diffusion oracle, if you try to view
+in terms of the amplitude, it is just a flip around those amplitudes. So from
+this point,  whatever the part which is above this, that will go below this, and
+this part will go above. So it will be flipped around this point. So everyone's
+amplitude will be flipped around this point, and this will be the new amplitudes
+which we'll get. And that's how the amplitudes, because this one will have a
+total amplitude of this part. So that's how the amplitude of the good states
+will keep on increasing, because now... As long as the contribution of
+amplitudes for bad states is more, they are the one who are having mean towards
+them, but you are flipping around the mean. So you are always increasing the
+mean for good states. But again, as we did for the geometric interpretation
+after some time, when the amplitude for the bad states start going down and then
+you again compute the mean, it looks like mean will be towards the good states.
+And then you flip it around, the amplitude of bad states will increase. So this
+is the same interpretation, but people also discuss this in terms of the
+amplitudes. But that's quite messy because it requires too much effort. I think
+the geometric interpretation makes more sense because it's just a
+two-dimensional picture, and that's how states are auditing.  So this is just a
+way of seeing all the operations in terms of amplitudes are changing.  So yeah,
+so similar kind of exercise which we've done earlier, I will also advise you,
+like I leave these two exercises in the slides. So you can, you can try by
+yourself that how the mean will look like, let's say, and you have four elements
+and you have one target and apply the one go over operation by seeing the
+amplitude interpretation. So what was the amplitude interpretation?  Like first
+time you're in uniform superposition, you apply the phase oracle,  your
+amplitude for the good state will Flip it will change its sign. And then in the
+diffusion operation,  you compute the mean and you flip the amplitude around the
+mean. You do these steps and then try to see what happens to the amplitude for
+good states. So try to do the same exercise. And this N equals to four and T
+equals to one exercise by applying the amplitude idea.  Okay. And so this is,
+um, yeah, so I also have solution. So I'll put this on the website and let me
+just see like, okay. So I think we are in the end of the slides now. So if you
+have any questions, please ask me right now. So there are a few parts which is
+just to summarize. So we got a quadratic improvement over any classical
+algorithm for search. We have not assumed any structure for function f.  The one
+thing which you assume right now is the number of solutions.  But in the next
+class, we'll also, we'll also do this without making any assumptions on the
+number of solutions. So that is something which we'll do. That part is left. 
+So, these are the only two things. Anything else? Okay. And the operations are
+very simple. They use oracle and diffusion.  So if you are able to figure out,
+if you are able to build a quantum computer, which is large enough, which
+handles the superposition really well, then running a Grover's algorithm will be
+easy. But the only tricky part about running Grover's algorithm in today's
+quantum computers is how to establish a superposition on so many qubits.  So
+having equal superposition is on too many qubits is the only bottleneck for
+implementing Grover's algorithm. Usually because these Grover's algorithm is a
+quadratic speedup, so you also want your number of marked elements to be very
+huge to see a practical improvement.  So of course your number of qubits will be
+large. And for those number of qubits, can you create a valid superposition that
+is the thing which is where we need some improvement. If such improvement is
+possible, we will be able to implement growers and see some practical
+implications.  So any questions?  By the time you're writing questions,  let me
+give you one question over here. Let's say if I give you a satisfiability
+problem, which we discussed in the start over N variables, N Boolean variables,
+are given a satisfying satisfiability problem using quantum computer or using
+Grover's algorithm. How much time it will require. If you see a brute force
+classical algorithm, it will for satisfiability. If you apply brute force, a
+classical algorithm, it will require around two to the N time. Just converting
+the same routine with Grover's algorithm, you can do it in two to the n over two
+time.  This is what it is possible.  But now if you guys are following that with
+OpenAI,  it's by OpenAI or like one of the LLMs, they are able to come up with a
+very exciting algorithm for site which works in sub-exponential time algorithm,
+something which is way, way faster than all of this.  There are many things
+which are changing in recent days. What is the name of that algorithm?  OK,
+about said you're asking.  So read about this paper called, so there's no name.
+It says that ETH is false. So ETH is the hypothesis,  which used to say that the
+satisfiability problem requires exponential time. And they are able to find an
+algorithm which is sub-exponential. And they call that paper as ETH is false. 
+This is what you covered in today's class and for tomorrow we will do the first
+we will solve this problem when okay first is when T is unknown that is the case
+we will solve like when we don't know the number of solutions how to run the
+global algorithm how to solve this with the constant probability that is the
+thing which we will do and the second case is we will do something called as
+amplitude amplitude amplitude  amplification which says that if you give me any
+quantum algorithm that succeeds with probability p and boosts its probability to
+any large constant with one over square root p many repetition of that algorithm
+and which is which is also very exciting because classically it requires around
+one over p repetitions to improve any algorithm's complexity from p to some
+constant.  So these are the two cases which we'll do. And then if time permits,
+we'll solve other exciting problems like element distinguish and finding minimum
+in a list. So you are given a list of elements. Your goal is to find the minimum
+number in that list.  So classically, if you think about it, you need to go
+through the complete list. So you need to visit all the elements, but quantumly,
+that is something which can be done in square root and many queries.  depending
+on your interest and time, we'll try to see how much we'll be able to cover in
+tomorrow's class. But if you have any questions,  please share with Scalar. So
+I'll be happy to take the questions.  I think most of the time,  I'm not most of
+the time, all the time, I am the only one who is talking.  And this is a little
+bit weird. This is first time for me when I'm not seeing the face, when I'm not
+hearing the voice, but still teaching. So if you have any feedback, please try
+to convey. It will really help me plan my lecture.  And also tell me which part
+you want me to emphasize more, because you're Like it will be great to know your
+expectations from these lectures. So I don't see any other questions.  So
+Sudarshan, are we done?  Yes, sir. I think we can close the session. OK. So
+we'll meet tomorrow at 1130. That is the time?  Yes. Yes, professor. Tomorrow,
+1130. OK. OK. And please take questions from all the students and share with me
+if possible. Like about today's session, you'll connect it today, it's better.
+Also help me prepare for tomorrow. Sure, sure, professor. They already have the
+form of questions,  each and every question which they ask, right? It will come
+directly to you via email. So you can answer that and those answers will be
+redirected to learners automatically.  Thank you so much.  Thank you for the
+lovely session, professor. Thank you so much. Thank you, learners.

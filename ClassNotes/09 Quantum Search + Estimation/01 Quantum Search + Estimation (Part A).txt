@@ -1,0 +1,1002 @@
+Hello.  Good morning, Rajendra sir. Good morning. Sudarshan,  you are handling
+today's session?  Yes, yes sir. I will be there for the entire class. Yeah, so I
+have one issue like I want to join through my Zoom account not through browser
+because with Zoom I will be able to share my iPad screen directly and this is
+not possible to browser.  So what should I do?  So you would be sharing your
+iPad screen. from your zoom contact you want to share it?  the thing is like I
+only joined through my laptop but through cable I will be connecting my iPad and
+that screen share is only allowed when I join through zoom not through browser. 
+Is it not showing the iPad screen while you click on screen sharing?  No, no, so
+it's not showing because I'm connecting right now it's open in the browser. So
+when I try to do it, it says that only like direct screen share is allowed. And
+when I also checked on the internet, it says that through browser, you will not
+be able to do it. need to the zoom app. You switch zoom app right last night. 
+In the iPad, is it the zoom app or the browser you are using?  Yeah, it has zoom
+app. Zoom app, right? So I'll share you a link. You can just click on that link
+if you can.  It is not showing right as of now keys you can see here from iPad.
+Yeah.  So can you give me just a meeting link which I can open in my zoom? 
+Yeah, I'll share you that.  Let me me try. Let me try copying directly your link
+and putting into the zoom app. I hope that can also work.   Sir, is WhatsApp
+there in your iPad? I can share you in WhatsApp. Yeah.  Sir, can I call you on
+WhatsApp?  Yeah, sure. can do it there.  Hello? Okay. No, no. Like I'm not
+joining.  Okay. Hello. Are you able to hear me? Hello.  Hello. Hello, Sudarshan.
+ Are you able to hear me? Yes, sir, I'm able to hear you. There is some echo. 
+Can you speak again?  Hello.  it's clear. No, I'm hearing my voice again.  Okay.
+  So is it possible if you can use the laptop's microphone?  It's clear but it's
+a bit lower.  Is it better? Yes, it's better now. Even now I am able to hear my
+voice back.  Sir,  can you just switch off the speaker on your iPad?  in order
+not to the audio. it will sound very good. But speaker is not working.  No, in
+the iPad the speaker is working so that's why we are getting the echo.  That's
+it. You can lower the voice in the iPad. would work fine.  Now you are talking. 
+Even now like I've disconnected my iPad I'm able to hear the echo. Hello.  Is it
+better now? Like are you able to hear me? Yes, sir. It's better now. Yes. Okay.
+Okay. So,  it's completely fine.  And even my slides are visible. Yes, slides
+are also visible. Okay. So let's, let's get started. are already 15 minutes
+late.  Okay.  So, hello everyone. So you like this is my first lecture. So let
+me introduce myself. So I'm I'm Rajendra Kumar. I'm a faculty in the computer
+science department of IIT Delhi.  And in this course, the content which majorly
+I'll cover will be related to cryptography and security. And I'll start with
+today's lecture, which is not related to them, but this is a very, very exciting
+algorithm which originated by a person who was from IIT Delhi. So if you
+remember the first slide,  Professor Collin mentioned that. Lou Grover was the
+guy who gave this covert search algorithm.  And today I will explain that.  So
+before I start,  like, so it's very, very difficult to give a lecture to someone
+without knowing their faces.  Like, so I don't see anyone's face, but that's
+fine. think it's early morning for all of us.  But whenever you have a question,
+just type in the chat, or if you want to talk to me, like you can also type in
+the chat to unmute you. And I think Sudarshan will handle it.  and meet you for
+some time.  So feel free to ask questions. I will try to go as slow as possible.
+There is also a problem that I'm teaching and I'm taking the first lecture in
+the middle of the course. So I don't have much idea about like what's your exit
+background, how much you are able to follow from the previous lecture, which
+thing is obvious for you, which thing requires more explanation. So maybe a
+proactive feedback from you during the lecture will help me decide the speed.
+And also, I'll be able to cover this content way better than which I'd be able
+to do without your feedback. OK, so let's get started.  So what we'll do is
+we'll talk about Grover's search algorithm. So what you've seen in the classes
+till now is that there are oracles. So we are given a problem statement. But the
+problem statement is something like this, that you are given a function. And you
+know that this function has certain properties.  So one example is, let's say
+you take this burn scene was in any problem. So in this one, you're given that
+this fx equal to s.x mod 2. So here this dot is the vector product, s is a
+vector.  And you know that fx is either 0 or 1, depending on like s.x is even or
+not.  And your goal is,  like given x is to this function f, you want to find
+value s. But here the catch was that you need to make minimum number of queries
+to function F because every time you call function F, it carries some cost.  And
+you might have seen that classically you can do this in n number of queries. 
+take a moment and just try to recall how you can do this classically in n number
+of queries. So if you remember, if you do something like this, that f of x,
+let's say x equals to f of x equals to even. Let's say I'll just write f of e1.
+This is equal to the first one.  So what is e1? e1 is the vector which only
+first coordinate is 1. Thus, all are zeros. And similarly, e i is one vector
+where everything is zero except the i-eth coordinate. So this is the i-eth
+coordinate. And if you call f on input e1, the output will be s1 mod 2. Because
+if you do any vectors in a product with s, What happens is the first vector,
+first coordinate multiplies with the first coordinate of s, second with the
+second one, and then you take the summation of all this multiplication. But
+because in E1, rest of the coordinates are zero, so f of E1 is s1 mod 2.
+Similarly, f of E2 is s2 mod 2.  Keep on doing this. You get multiple values.
+Like you get what's the value of s1 modulo 2? What's the value of s2 modulo 2?
+What's the value of sn modulo 2? And we know that s1 to sn are 0's and 1's. So
+this modulo two doesn't make a difference because taking a modulo operation on
+zeros and one,  modulo two operation on zeros and one keep them the same. So you
+are able to exactly find S1 and S2 by making these end queries. And what
+Bernstein and Vazirani was able to do is they're able to find S just by making
+one single query.  So I hope these things are covered and you understand that. 
+So let me know if there are any questions.  Yeah, so the second problem which
+you might have seen in the previous lectures is the Simon's problem. So here the
+function is slightly different. So what is the function? So function can take
+any values,  but function has some relation between the inputs.  if inputs are
+related, so if y is equal to x, x or s, then f of x is equal to f of y.
+Otherwise, Like if this condition is, so this is if and only if condition,
+otherwise the functions value will be different. And you're given access to this
+function F and your goal is to figure out this vector S again, here the vector S
+is a zero one coordinate vector.  So classically this one will require two to
+the n over two time or two to the n over two queries, not time. And two to the n
+over two queries to the function F.  And what Simon was able to do with a
+quantum computer is with n number of of n number of queries, you can figure out
+this.  So this is what was done by Simons. So again, here there is a big
+improvement. And the last problem which you might have seen very recently is
+Schwarz problem.  So what I have defined over here is a period finding problem,
+which is if you solve period finding problem, you solve the source factorization
+algorithm. So in this case, you are given a function. It computes like f of x is
+equals to a to the x mod m. So let's say m is a large integer. and you have
+fixed A, and if you compute f of x, it gives you A to the x modulo m.  And with
+this goal,  given this function, your goal is to figure out what is the period
+r. So there is the smallest value r such that A to the x modulo m is equals to A
+to the x plus r modulo. So this happens for many different values of r, but your
+goal is to figure out the smallest value of r. for which this happens for all x.
+ And this is what Shor was able to do.  And if you're able to find this, what
+you can do is you would use this period r to find the factor of any integer. So
+this is all which you've seen in previous classes.  Now, so to summarize these
+algorithms,  all of them gives us almost exponential speed up. So in the case of
+Bansi-Nuazjani, you go from a constant to two terms, which is linear. In Simon's
+classically, had an algorithm which is exponential number of queries,  but
+quantum you are able to do it in linear number of queries. Again, Schwarz
+algorithm and the best algorithms are almost exponential,  but with quantum you
+are able to do it in polynomial time. I hope you understand the meaning of
+polynomial, especially in the Schwarz algorithm. Because here we talked about
+polynomial in the number of bits to write that integer. So we want to, we want
+to, our algorithm to be polynomial in the number of bits to write that integer. 
+So these are like all very, very exciting developments and they all were done by
+early nineties.  Then what happened is the content of this lecture comes where
+Grover tries to take a problem, is, which is without any structure. So here we
+are given an oracle. Oracle has a lot of structure.  if you see that algorithm,
+the algorithm only works because the specific structure is very nice. And
+somehow by introducing this face Oracle, doing some interference, you are able
+to get these exciting improvements. And at this point,  it looks like other than
+the source algorithm,  the other two problems are not too exciting. It looks
+like you defined the problem just to show some quantum improvement.  Maybe
+quantum improvement is not possible for...  other exciting CS problems.  So what
+we do in today's lectures is we'll talk about a very, simple problem, which is
+very easy to define. Let's say you have an Oracle. We'll not put constraint
+about the type of the Oracle, but we'll say that Oracle,  you have a certain
+inputs, which you can give it to the Oracle.  And Oracle just tells you if the
+input is yes or no. You don't know on which inputs it will say yes, which inputs
+it will say no, but it will say Yes to some inputs, they might not have some
+pattern in between all the yes cases, but it just says yes. And using this power
+of oracle, like this very simple power from oracle that it should only be able
+to distinguish whether the state is yes or no. Your goal is to output a yes
+string. And it's possible that all the states which is given to you, almost all
+of them are no strings.  So for you to randomly go to a yes string is it's very,
+very unlikely. So if you try to just find the random string and check whether
+it's yes or no, will usually get a no. But even in this case, there is an
+algorithm which will be able to find the yes case, yes strings, way faster than
+what we can do classically.  So what we'll do is we'll give,  like first we'll
+talk about the Grover algorithm, is a search algorithm, and it will require
+square root of n number of queries, where n is the number of elements from which
+we are searching on.  Then we'll, I think the second half of this lecture, we'll
+see a variant of Dover, which is amplitude amplification. So which, which is
+even stronger result, which is that if you come up with any quantum algorithm
+and the success probability of getting a good status P, I can boost up that
+success probability way faster than what I can do classically. So classically,
+if an algorithm succeeds with probability P, and if you want to, if you want to
+increase its  If you want to increase its success probability, you need to
+repeat it. Let's say if you want to make it constant, you need to repeat it
+around one over p times. But here we'll be able to do that. I think one over
+square root p times. So there is a question by Sandeep. If there is no pattern
+in when it says yes, then it's like a random numbers under there. So there is no
+pattern among yes strings,  there is a distinguishable says that this is a yes
+instance and this is no instance. So function is fixed.  So given a string,  so
+let's say you have n-min inputs and you have a function. So function is a
+deterministic. Given a string, it knows whether it's a yes or no. When I say
+there is no pattern means if you are given, if there are multiple yes strings in
+this one, there might not be any relation between them. We'll see an example of
+a problem where this setting is exciting. And maybe after a couple of slides, it
+will be clear. But if not, please ask me again.   So yes, so if you're working,
+so what you asked is every time for same input, it will give same output. Yes.
+So if your problem is fixed,  so by problem is fixed means your function is
+fixed. So your function is a deterministic function. Given input, it knows
+whether it's a yes or no. And then in the NIFT time permits, I'll also show you
+that this is the best we can do with quantum computers. So if you want to search
+in a string where there are n elements, you will not be able to do it in better
+than square root n number of queries using quantum. So that is the limitations. 
+So here the speed up is quadratic.  Like classically we will be able to do
+everything in n number of queries. We see the complete function on every input.
+If we see the functions value on every input, we know which is a yes string,
+which is a no string. And I can just output that this is my yes string.  So
+classically I can do it in n number of queries.  Quantumly I'm seeing that you
+can do it in square root n number of queries.  speed up is quadratic and we'll
+also show that this is optimal. You can't beat the quadratic speed up. You will
+not be able to get something like N to the one over three or N like log N
+something like this is not possible.  So this is okay.  So the question for
+today's lecture is what can a quantum computer do when there is no pattern to
+find? So we only relies on the functions value to find the yes strings, but we
+know that functions function might not have any pattern on the strings.  This is
+the formal definition of the problem which we'll talk. So what we want to do is
+we want to do an unstructured search. So we are given a function f. So this
+function f is a deterministic function. So given any input, it will give me
+either 0 or 1. And my inputs are like 2 to the n possible inputs. So these are 2
+to the n strings of length n of 0s and 1s. So we have 2 to the n inputs.  And
+what we are interested in is finding an element from this set M. So M is a set
+of the inputs where the value of f is 1. It may be possible out of these two
+inputs only one value of x is there where fx is equal to 1. It may be also
+possible that there are many, values where f gives us 1. And our goal is to
+output one of the values.  And right now we'll assume that there is at least one
+value where x will give us there is at least one x where fx is equals to 1. So
+we'll assume that t which is the size of this set, that is at least 1. So this
+is the setting and we are given oracle x is to f. So on any input you can
+compute the value of x and this oracle is quantum in nature. So it also allows
+us to compute the value of f on superposition of input.  So this is what which
+is allowed to us. And every time we call this function f, we'll count that as
+one query.  And under this setting, our goal is to find some x where fx is equal
+to 1. And the cost which we capture in this model is the number of queries which
+we are making. So one example for this is,  so why this oracle access? Why this
+is useful?  So I hope you guys are aware about this problem called set or
+satisfiability. So what this problem is, you're given some CNF formulas. So
+you're given some Boolean variables. So let's say x1 to xn are Boolean
+variables.  So by Boolean variables, mean they can take values either true or
+false.  And using this, you create clauses. So let's say clauses of x1 or x2 or
+negation of x3. This is one clause, x4 or x5 or x1 negation.  So negation here
+means that  Let's focus on this clause. So this clause says that if x1 is true,
+this complete formula is true. If x2 is true, this complete formula is true.  If
+x3 is false, then x3 negation is true, so this complete formula is true. So
+there is only one input where this complete formula will be false when x1 is
+false, x2 is false, and x3 is true.  So these are the literals which are given
+to you. Let's say this is one more literal, so there are n number of literals
+which is given to you. And your goal is to find one assignment to these initial
+variable x1 to xn. So assignment means you will assign them either true or
+false. And what you want is in the end, all these clauses are true or they are
+satisfied under that assignment. So if you're able to find that assignment, you
+solve the problem of satisfiability.  So this is the problem, is the backbone of
+computer science. So this problem can be converted into the search problem.  So
+what we do in this case, If I give you any assignment, if I give you the value
+of X1 to Xn, like if X1 is true or false, like if I give you one particular
+assignment, you can easily check for each clause that whether this clause is
+satisfied or not. So just checking an assignment is very, easy. But if I ask
+you, give me an assignment that satisfies all these clauses, that is a hard
+problem. So,  but when you look at this Oracle F, Oracle F just says that you
+give me any input. I should be able to say whether that input satisfies like fx
+equals to 1 in this setting will mean that whether x satisfies all these clauses
+or not. So for set your function will be that you give me any assignment for x1
+to xn I will tell you its value is 1 when it satisfies all the clauses its value
+is 0 when it will not satisfy at least one clause. That's how I'm defining my
+function f. So evaluating F is easy. So it just needs to go through all the
+clauses and it will tell me whether it satisfies all the clauses.  And using
+this very, very simple oracle, which I can create,  what I'll be able to do is
+I'll be able to find an X which satisfy these clauses.  And with converting this
+into the above search problem, I'll be able to do that in 2 to the n over 2
+time. I'll be able to find a solution for the satisfy problem in 2 to the n over
+2 time using Grover's algorithm. So this you will be able to figure out by the
+end of this lecture that I just shown you how to write the set problem into the
+search problem where you have 2 to the n many inputs. You can create your
+function f or I can say you can create an oracle for your function f and this is
+the setting which you are right now and in this of the lecture we'll see how to
+solve search problem on 2 to the n size input in time 2 to the n in number of
+queries which is 2 to the n over 2 and we'll also see that Other overheads,
+other than the number of queries,  all the overheads is also of the same order.
+So your algorithm works in around 2 to the n over 2 times.  So let's discuss
+their classical, their randomized, and then I'll talk about the powers
+algorithm. But let's discuss the classical algorithm for this search problem. So
+I hope the definition of the search problem is clear to everyone. Any questions,
+please ask me.  So let's move. So let's say,  let's do some small exercises, I
+think they're very, basic in nature.  I'm just trying to test your knowledge of
+simple algorithm thinking and basic property. That's it. You're given this
+function f,  and that takes input from 0 to n minus 1, and its output's 0, 1.
+And it has exactly one element where it will give you, where f is 1. For rest of
+the n minus 1 inputs, its value is 0. So now, and this i. We don't have any idea
+about this i. This i can be anything from 0 to n minus 1. Now,  so an algorithm
+learns about f only by query. So there is no other way of learning about f
+because this i can be any index where f gives us 1. For us, the index, it's 0.
+So there is no way to just guess that value. So how you learn about f is you
+pick some input and you calculate it or you give that input to the oracle f. And
+it gives you a suffix. So can you tell me classically, like given a classical
+computer,  how many queries do we need to output a correct guess? Or let's say,
+let me frame it in this way. Okay. So someone has mentioned that you need two
+queries.  N queries, N minus one queries, anyone else?  Two to the power N. 
+Okay. So here, like we are talking about input is from zero to capital N minus
+one. So there is no small n over here. 10 by 2.  So let's think in this way. So
+first answer was we need two queries. So if you make any two queries,  like here
+we are talking about classical algorithm, not a quantum algorithm. So if you
+make any two queries, let's say two queries are you calculate x and you
+calculate y. So you know f of x and you know f of y. And it's possible that my
+function is one outside these values. So there are functions where F is F, F i
+equals to one only when i is equal to zero and you have not queried on i equals
+to zero. So in that case, you will, there are many inputs where you will not be
+able to fit it. So if you are talking about a algorithm which succeeds with
+probability one, of course, with only two inputs, you will not get any idea
+because that this i might not be equals to x or y. If you make more queries,
+like if you make query on zero, you make query on one, you make query on two,
+still possible that i is where f of i equals to 1 that i is not from 0 1 2. So
+you keep on making those queries even up to n minus 2. If you got all f all the
+values of f on these inputs equals to 0 then you certainly know that f of n
+minus 1 is equals to 1. Before that let's say you're not queried n minus 2
+you're only queried up to n minus 3 up to this all of them are 0 still at this
+moment there is a possibility that either f of n minus 2 is 1 or f of n minus 1
+is So even up to this point, you are not certain. You need to make at least n
+minus one queries to certainly answer that this is the index or this is the
+input on which my function gives us value one.  So someone mentioned binary
+search. How do you do a binary search when there is no pattern in F? You only
+know that this function or this oracle gives you one on one of the input. F
+takes bits of values. F takes full values. So it needs the complete input to
+output zero one. So is it clear to everyone like to correctly or to answer and
+to find the exact I where f of I equals to 1, you need at least n minus 1 number
+of queries. Before that, you will not be able to see with certainty that this is
+the I where f of I is equals to 1.  First pass with all first half bits.  So
+Sandeep has a query that then first pass with all first half bits set to 1. So
+this is... Okay, so what do you mean by pass with all half bits set to 1?
+Because this f requires a complete input to give you the value. So if you're
+giving more than one input to f, it will not... If you get 1 before n-1, we
+are... Yes. So if you get 1 on any of the input i, then you stop. know that this
+is the index where f of i is equal to 1. But in the worst case, it's possible
+that... all the queries which you have made till now, get zero. So you need to
+make at least, you need to make n minus one queries to be certain that within
+these first queries, you will always find index i. And this will happen with
+probability one.  So I think I've answered all the queries, but I'm just
+confused with what Sandeep is saying. So Sandeep, I don't see your argument how
+to pass all the first half bits. Yes, yes, you can unmute yourself.  Sudarshan
+can you allow Sandeep to unmute?  Yes sir I am unmuting.  Yes Sandeep you can
+speak now. Yeah good morning sir. Sandeep? Yeah sir I was saying if f is
+taking... Am I audible? Yes yeah. Yeah good morning sir. So I was saying sir if
+f is taking full value then let's say n is 3.  Then the values range from 0 to 7
+right? So first we pass it with the first... Let's say n is 4. No,  give me the
+value of capital N. So what is the value of capital N? Capital N is let's say 4.
+ So first, if you're not passing bits to F, then first you pass with the first
+two bits set,  just three. F of three. Okay.  Yeah. So that would be 0011,
+right? No,  the bit,  so F doesn't care about the exact bits. It only care about
+what is the value I given to. So let's say your function F is You tell me any
+number of queries and I'll define my function.  Sir, I am confused whether F
+takes one single bit or one full number. It takes one full number. So here the
+number which you can give it to F is 0, 1, 2 up to capital N minus 1. These are
+only n choices of input which you can give it to F. Right. Okay. Yeah. So it's
+possible that if your capital N was 4, you compute F of 1, you compute F of 2,
+you compute F of 3, all of them are zeros.  Because here f of zero is one. 
+Right. So what whatever three values will compute.  Yeah. Okay.  So here, here. 
+So this function is fixed. It knows that you give me a proper input. Then only
+I'll tell you whether I'll put zero one.  will never take any any any order of
+things. I was thinking f will tell me which of the n bits is set in the number
+which you've passed it. No, no, that is not what I'm saying.  Okay.  So this is
+good. Now, now let's try to answer the question, is, which is there in the
+slide. So here the question is like, we know that in worst case you require N
+minus one queries.  So to find I, need N minus one queries. So why N minus one?
+Because if you, if you are not able to find in N minus one queries, then we know
+that the one query which is left, that is the place where F is.  This is about
+finding the index i with probability y. So now I'll change my question in a way
+that I'm asking you after making q queries, what is the probability that you
+output a correct guess for i? So of course, if q is less than n minus 1, then
+the probability is less than 1. But can you calculate the exact probability that
+you'll be able to find, you'll be able to make a correct guess with q number of
+queries. So 1 over n minus 1 over n minus q 1 over Yeah, one of those.  And so
+tell me, if I make a single query, what is the success probability? So with one
+over capital N probability, like, if I call a, if I pick a uniformly random
+index and I come, let's say, if I pick that random index and if I compute f of
+x, f of x is equals to one with probability one by capital N. So at least with
+probability one by N, I will just be able to pick whatever x I picked randomly
+that x might have value 1. So 1 over n is that probability. So that directly
+comes from the query. But after making query, I'll also get a chance to announce
+you that this is the index where f of x is 1. So with 1 over n probability, I
+can succeed directly. Now I will get one more chance if I fail that I can
+randomly pick index and I will tell you that this is the index where f is equals
+to 1. So the probability is, what is the total probability I will succeed? So
+with 1 over n probability, I will succeed. Let's say n minus 1 over n
+probability,  f of x is not equals to 1. In that case, I will pick one of the n
+minus 1 possibilities and I say this is the one where f is 1. So the probability
+for that succeeding is 1 over n minus 1. So the total probability I will succeed
+is 2 over n. So this is the total probability with which I will succeed in
+guessing the correct index where f of x is equals to 1. So this happens only
+with a single query. If you repeat this with q number of queries, what you will
+get is that you can find i with probability q plus 1 over n. Why that is the
+case? Let's say if you make q number of queries,  your index i is hidden in
+these q number of queries, that probability is q over n. That is the chances
+that you pick one of the elements as a query.  And in other case, if that is not
+the one, you pick one from rest of the n minus q and you make a random guess
+from that and that complete thing will give you q plus one over n. Is that
+correct like any questions over here? So I think many of you are writing okay so
+some of you written q over n but you get q plus one over n because you also get
+a chance like with q over n this is the probability that in q number of queries
+you have queried the i where f of i is equals to one.  So and you get one more
+chance of like if you filled in all these q carries you make one more chance of
+making a random guess.  So is this good? Any questions over here?  So let's move
+to the other case.  So this is about the randomness algorithm. I think we've
+already done this. So this is q plus 1 over n. This is what you've seen over
+here. No.  Same question.  So now let's come to the second one.  So in second
+one,  this is the random algorithm. And here, you can also show that. you
+require Q plus 1 over n queries.  I'll just skip this part.  So now in the last
+setup, what we already discussed, we required at least n minus 1 queries. And I
+think I'm repeating the same thing over here. So I'll also skip this part.  So
+classically, it says that if you want to succeed with any constant probability,
+because what we have seen is if you make Q number of queries, your success
+probability will be Q plus 1 over n. And if you want to succeed with any
+constant probability, what you want is your Q should be some small constant
+times N. If you want to succeed with probability 2 over 3, you need your Q to be
+at least 2 to the N over 3 minus 1. This is what you want. So classically it
+says that if you want to find your element i where f of i is equals to 1, then
+you need to make at least 2 to the N over 3 queries, which like here we always
+hide the constant and we say that This is a term linear in capital N. So capital
+N is the number of elements on which you are querying. And you need to query at
+least 2 third of those elements to exactly find an element where, and to find an
+element with probability 2 over 3. So this is what we can do classically. And
+with a classical computer, if you don't have any idea about how this underlying
+function works, you will not be able to do better than this.  whether you use
+randomness or whatever you do, you will not be able to do better than like order
+of N queries. So you need at least those many queries to find an element with
+constant probability.  Okay. So this is good. Now let's move to the quantum
+part.  That's more exciting. So what we do in the quantum part.  So now we'll
+talk about this function F and how we query.  So the first thing is like, you
+seen this face oracles? Like I'm assuming that You've already seen the phase
+oracle in the previous lectures. So ideally what is given to us is we are given
+these bit oracles. So you are given access to the function f. You call the
+function f on two registers input. One is your actual input. The second one is
+your ANSALA register.  And when you call this function f, the first register is
+the same. In the second register,  the f of x value will be absorbed with your
+value which is there in the ANSALA register. This is what happens.  So take a
+moment and tell me like, why, why can't I just define that F O this, this should
+also be a way to define my F O fix. So can I like, I can consider this as the
+way of querying my Oracle, why I need to call my Oracle or define my Oracle in
+something like this. Can I define my Oracle in this form? Is this a valid form?
+Please, please type your answer. Like if you have, if you know the reason, like
+why. where this is not the right way of capturing the function f oracle.  Okay.
+So, okay. So this is one thing like which, which I think all of you should know
+because we have done a lot of algorithms till this point.  So anything in the
+quantum, which we do at any stage, like we started some number of these tools.
+And after this,  there are two things which you are allowed to do. One is we can
+apply a quantum operation or we can apply a measurement on the state. And all
+the quantum operations which are allowed to do,  they need to be a unitary
+operation. That is a constraint. And more than that, it needs to be like to be
+unitary, it should be a reversible operation. So if you talk about,  so Harshika
+has correctly pointed out that it's not reversible. So what happens in this
+case, if you see the below, the thing which I've written that this operation,
+what it will do is you give me input X, I'll output F of X. But if I give you
+value of F of X, can you compute X? No, not certainly because if you are f of x,
+let's say it takes values,  let's say x is x can be anything from 0 to n minus 1
+and f of x is 0 or 1, there are many values where there are many inputs where
+you get 0. So if I give you f of x, this value is 0, there are many possible
+choices of x. So by certainty, you will not be able to do the reverse
+computation. But what we want in quantum is whatever operations you are able to
+do, you can do the same, you can achieve the same state by doing all these
+operations and reverse. And that is necessary because only then you can define
+that operation as a unitary operation. And we know that quantum only allows
+unitary operations. So this is not a valid operation. I can't capture my
+function like this.  Classically I can do like give me all the X, I will create
+a string of f of X. Classical operation doesn't need to be reversible, but
+quantum operation needs to be reversible unless you have done a measurement. If
+you've done the measurement, you lost information. But if you're not done a
+measurement, all the operation should be reversible. Why the above part is
+reversible? Because if you like, you started with X and D, so you have two
+registers in the first register values X, second register values B, you apply
+this operation of F, which is the operation. What it will do is it will keep the
+first register as it is in the second register, you'll XOR F of X. If I want to
+achieve the same state again, I apply the same operation. What will happen is x.
+So what this operation is doing? It takes the value from the first register,
+apply the function on that and exhort that first f of x value to the second
+register. So in this case, it will take x, compute f of x, exhort this value in
+the second register. So what we have is, so this is what we get. And these two
+exhorts will be like x, f of x, x or f of x is always zero. So this is same as,
+so this is the reversible operation and it's it's on inwards like just by
+applying this operation one more time, you can achieve the previous tree. So
+that's why we need to define our function oracle in this way. This is a standard
+way of defining the function oracle because in this way you make your operation
+reversible.  So whenever we say that we're given a function oracle, it is always
+given in this form.  So this is what is given to us. We are given an oracle
+which takes in the first register, it takes inputs. In the second resistor, 
+it's a target resistor. So you have some insular value. You have some arbitrary
+value over there.  And when you apply this of f, your second resistor's value
+will be XOR with f of x. Is this good? Any questions here? Because this is a
+very, important point.  We need to know why this is the only way we assume a
+function oracle in quantum. Because this is not the correct way. If you'll
+assume in this way, you are not creating a quantum operation. you need like all
+the Oracle calls and all the operations which you are doing in the quantum, they
+should be unitary operation.  No, this is correct. So this is how we define a
+standard Oracle in quantum.  And you might have noticed like this Oracle is
+good, but what we use in most of the algorithm is something like this, which is
+a face Oracle. So what it does it like it requires only single registers. So you
+have a single register X and when you apply this operations ZF, it introduces a
+phase to the state X. So whatever your state X is, it will introduce a phase. So
+if f of X is zero, it will not do anything. If f of X is equals to one, it will
+introduce a phase of minus one. This is what it does.  So this is the phase
+oracle. And I hope like this thing might be covered in the previous lecture that
+if I give you a bit oracle, if I give you a function oracle of this form, you
+can always construct the oracle, which works like this.  Please take a moment
+and think about it.  Do you recall how to construct a phase oracle from a bit
+oracle? So this is the standard way.  This is how I can create a quantum
+circuit. Give me a classical description of f. I can create a quantum circuit
+which works like this.  Now the second question comes to us is, giving you a
+quantum circuit for this, can you create a quantum circuit for phase oracle?  So
+we'll do that in the next few slides, I will tell you. how to use the bit oracle
+to construct a face oracle.  So let's see, like before we go ahead, like, so if
+I have a face oracle,  I'm going to mention using rotation gates. Not really.
+Like I'll come to that slide in one moment.  Like give me one, give me two
+minutes. Like I'll finish a slide in between and then I'll come to how to
+convert bit oracle to face oracle. Then we'll discuss again. But yeah, not
+using, we don't need rotation gates.  So let's say if, let's consider this
+setting.  So we have these four items. So this can be represented by two qubits.
+And the state which you can have is 0, 0, 0, 1, 1, 0, 1, 1. So these are the
+four items that you have. And let's say 1, 1 is the input on which your f gives
+you 1. So if you look at, like if you're able to create uniform superposition of
+all the states, what is the amplitude in the star? amplitude is half because
+like you're creating a uniform superposition, you give all the, all the states
+as amplitude half. And if you take amplitude square and sum it up, get one. So
+initially the amplitude is half for all the states. If you create a uniform
+superposition of these four states. Now let's say you make a one query to the
+function and that query is just my face article. Okay. So what, what's the role
+of the face article? Face Oracle takes the state and it introduce amplitude
+which is minus one to the FX. So for zero zero, FX is zero, so there is no phase
+which will be introduced for zero one, of FX is zero, so no phase. One zero of
+FX is zero, so no phase. For one one, FX is equal to one, so introduce a phase
+of minus one in this one. This is what you get. So now like you change your
+state, your initially your state was initially your state was half cat zero
+zero, half  ket01,  half ket10, half ket11. This was our initial state. You
+applied oracle ZF. What you got is half 00,  half 10,  half 11. So you applied
+one oracle. Do you get any information from this? Like just after applying one
+oracle, can I figure out the marked element? I know that by applying this
+oracle, I initially started with the uniform separation over all states. I
+applied Oracle, I know that wherever my element is, gives me value 1. So from
+now onwards,  like whenever I'll say element is marked, it means that for that
+element, f of x is equal to 1. So when I say marked or when I say f of x equals
+1, it does the same meaning. So now, even after applying this, if I try to do a
+measurement, I don't get any advantage. So there is nothing which I'm able to
+get right now, but very soon we'll see that combining this with one more
+operation, you suddenly get a, suddenly improve the amplitude for the marked
+state. That is something which we are able to do.  So only the marked amplitude,
+so in this case only the marked amplitude changes sign, every probability stays
+one over four. So measuring now tells nothing to us. So it's, even right now, if
+you measure, it's similar to just making a random guess in the start.  So, so
+yeah, we are like the same thing which I've discussed right now that you start
+with initial state.  Okay, so now onwards we'll call this cat v. So cat v is the
+initial state which is the uniform superposition over all the input, all the
+inputs. So input is from 0 to n minus 1 and you are taking a uniform
+superposition over all the basis states. So that's why amplitude is 1 over
+square root n. And when you apply this phase oracle, what it does it's every x
+it will introduce a function. amplitude of minus 1 to the fx. This is what this
+phase oracle will do.  And even now if you measure, you get any element with
+probability 1 over n, just by introducing this phase on the marked state doesn't
+give us anything. And even in this case, like if you try to see what is the
+distance between this state and this one. If there is a single marked element,
+you will also not be able to distinguish between these two states. They are
+very, very close by. If you construct any form superposition, and then apply zf
+or if you just have a uniform subposition directly they are very very close by
+state okay so how do we compute the distance between the two states how similar
+are they we take their uh this uh inner product or dot inner product between the
+two states so that v is one state zf is the second state you take the inner
+product and this is the quantity which you'll get so how this inner product
+works is so all these are basis states So their amplitude will be directly
+multiplied and then you will add it up.  only in the one, only in the place
+where the element is marked, their amplitude differs in both the states. So that
+will contribute to 2t over n and for the rest of the numbers.  Yes.  So you
+asked that only marked state will flip the sign when we apply zf. Yes.  Because
+what zf does is it's applied the amplitude minus 1 to the fx. So if fx is zero,
+then minus one to the zero is one. So you're not flipping the sign. You are not
+flipping the amplitude. Only when fx is one, introduce the amplitude. You
+introduce the phase of minus one.  Because of the value of the function, only
+for the marked element, you will flip the sign. So we need something more, like
+this. Just applying the single phase oracle will not work.  So before we move
+ahead,  let's see how to construct phase oracle from the bit oracle. Okay, so
+remember what is our face Oracle? What is our bit Oracle? So bit Oracle, if you
+give us X and B, it gives us X, BX or FX. This was the bit Oracle. This is the
+standard way of writing an access to an Oracle in quantum. Now, from the south
+to construct a face Oracle. So here the idea is you assume that this cat B,
+which is the initial value in the second register, this is this head mod ket
+minus. So I hope all of you know what is ket minus. Yes. So ket minus is uniform
+superposition over zero and one.  So this is, this is correct. This is ket
+minus. So it's the uniform superposition with zero and one, but we know that the
+amplitude of zero and one is flipped.  So zero has a positive amplitude and one
+has a negative amplitude. So can someone tell me like this state and a state
+which is one by square root two ket one minus ket zero. What is the difference
+between these two? So you have this state and you have this one. We know that
+the first one is cat minus. What can you tell about the second one? This is
+minus one.  So thing here to notice is like, I think we have discussed about
+something called as global phase. So if you have any state,  we have applied x
+here. Both are same. Yes. So what you're saying, like I said, both are same. Why
+they are same? Because they have this. Like if you take out global face out of
+them, they are the same state. So if you give any global face to the state, this
+is exit state. If I give this as a global face is minus one, one state will
+change to the other one. So if you are able to write two states that only
+differs by the global face, then both the states are the same.  So global face
+is a face which comes outside all the superposition.  Like here it's a
+superposition of zero and one.  So whatever the global face is, that will come
+outside everything. So that is the global phase. And if you are able to write
+two states that differ just by the global phase, they are the same states.  So
+this is good. So this is cat minus. So if you start with B as the cat minus, 
+what you will get?  So you have off f, x, cat minus. So when you apply this one,
+you get cat x, cat,  you get cat x, cat B, sorry. So let me just.  write this
+one complete. Okay. So this is one square root two, get zero minus get. Okay. So
+if you apply on this one with one or square root two, get get X zero XOR FX
+minus one square root two X one XOR FX. Is that correct?  Yes. Okay. So this is
+what I get. So when I apply this bit oracle or this this OFF, this is what I
+get. So from this one, if you look at the second register, so my claim is either
+this is, this is cat x, cat 0 and, or this is cat x, cat 1. This part, the first
+part. And if this is cat x, cat 0, then this is cat x, cat 1. Is that true? Like
+if you take fx equals to 0, so,  so if you, like there are two possibilities. fx
+can be 0, 1.  If, if fx is equals to 0, What you get is square root 2 ket x ket
+0 minus ket x ket 1. This is what we get. And if fx is equals to 1, you get 1
+over square root 2. This is what we get. Now, if you try to rewrite this one,
+this part again, this is 1 over, this is,  this, the state is ket x 1 over
+square root 2 ket 0 minus ket 1. This, this first part, this is what you get.
+and which is exactly the same as ket x and this ket negative. And if you see
+this one, this you can write as ket x. What should be this value? So if I take
+out this minus one outside, so what I will get? I'll get ket zero minus ket one.
+So here I'll get minus one, ket x, ket minus. So in both the cases,  my value
+just differs by minus one. So if fx is one, you get f. phase of minus one. If fx
+is zero, there is no phase. And this is what we are able to show. So we are able
+to show that if you apply O of f, when your second register is at minus, what
+you do is you introduce minus one to the fx and your these two registers value
+remains the same. Only thing what you do is you introduce your minus one to the
+fx. But still this is not complete. Like when we assume the phase oracle, we
+don't have one more resistor. So either we need to remove this resistor. So what
+do mean by that?  You apply a phase flip.  So which we need to apply to convert
+0 to 1? Can someone tell me?  We need to apply the x gate. If I recall
+correctly, so you convert this x to 1. Then you apply the Hadamard gate. You get
+x. Then you apply of f on this. You get minus 1 to the fx. Get x. This is what
+you get. And then you again apply Hadamard. So when I say x on second resistor, 
+h on second register, OF is defined on the two registers,  so I don't need to
+mention here. I'll again say H on second register, what I'll get is minus one to
+the FX, X and one.  So this is what we have right now. Again, you apply the X on
+second register, you get minus one to the FX. So for the second register, you
+start with zero, you bring it down to the zero, now you can measure and ignore
+it. So if you are using any NCL registers, You need to start with zeros from
+there and in the end your computation should be able to bring it down to zero.
+Then only you can ignore those are the store when you define the complete
+operation.  So, okay. Like, uh, there is a question in three years slide. What
+about second part? It is not computed here with second part, like, uh, specify. 
+So what we did over here is we apply this off F operation onto a resistor. This
+is how it's defined. Uh,  yes. So last line I just described.  So this is the
+complete state. This complete state gives you this value when fx is 0. It gives
+you this value when fx is 1. And then I've simplified if fx is 0, this can be
+written as ket x ket minus. If fx is 1, this can be written as minus 1 ket x ket
+minus. And just combining these two gives us that the state is minus 1 to the fx
+ket x ket minus. I hope this is right. OK,  so there is a very simple way of
+converting a bit oracle to the free circle.  And here we are using an install
+register. We can't just define a free oracle directly from the bit oracle. We
+need an install register. But the good part is whatever, like here you start
+with cat 0 as value in the install register, you can bring it down to the same
+by using some extra x and hk. So of course, it is slightly more expensive than
+your bit oracle which is OS, it requires two more X and H gate. But these are
+like very small gates and we can treat them as free for us. So this is good. We
+have covered the face backpack like this.  I thought like these things you might
+have seen in the previous lectures, like if you get time, please go back to
+those lectures because all the previous algorithms like Simon's,
+Bernstein-Ozirani, they like most of them are based on the face oracle. You
+required if you know how you can construct phase oracles on bit oracle.  And the
+algorithm directly uses phase oracle to solve the problem.  So this is good.  We
+already proved this lemma that this is the state which you create.  And again,
+the second register, can again bring it down to where you started.  So you
+ignore from now onwards, you assume that you have a phase oracle. So from now
+onwards, what you assume is you're given a phase oracle, which is something like
+this, that if I create If I apply zf on x, what I will get is minus 1 to the fx.
+This is what I'll have. I'll call this as a phase oracle. This one and the bit
+oracle are computationally equivalent.  So this is good. I've also added an
+explanation here.  So if you're not able to follow my handwriting, this is what
+it is.  To prove the lemma, ket minus is the supervision of 0 and 1 with the
+amplitude of 0 and 1. differs in the sign. You apply the bit oracle. This is the
+state which will get 1 over square root 2 xfx x1 xrfx. And if fx is equal to 0,
+the two terms see the same. If fx equal to 1, they swap and giving a minus sign
+as a global phase. So this is what you get.  And we also mentioned, because we
+had defined these operations for a basis state, you can also assume these states
+for any reforms of a position. So this is what we'll assume from now on.  So
+this is good.  So one bit Oracle query with n-line minus one, act as a face
+Oracle set up. Any questions till this point? Because face Oracle is really
+important.  Like you were expected to know this before this class, but if you
+have any questions, please ask me right now. I'll be happy to repeat.  Okay.
+Let's move. Now, let's see that there are two measure operation, that the two
+measure tools for go-overs. And they are very similar in nature. They do the
+same thing,  for a different kind of rotation.  So Grover operation consists of
+two kinds of reflection.  So you're given a state and which can be anywhere in
+the complex plane and every operation will do a reflection around a fixed
+vector. So fixed vector defines a line and you will do a reflection around this.
+ So by reflection means is so any vector can be written as a component. like
+let's say I'm saying it's reflection is around some vector u. So you can write
+any arbitrary vector as some combination of u plus a vector which is orthogonal
+to u. So what I mean by reflection is when you do the reflection, its component
+in u will be the same, but its component of the direction in orthogonal to v
+orthogonal to u that sign will change. So we'll see that right now. So let's say
+this ket u is the vector around which I want to do the rotation. First I will
+tell you what I mean by reflection. So sorry, I should have said reflection not
+rotation. So what I mean by reflection and then I will tell you how the quantum
+operation will do this. Let's say ket u is the quantum state. It's a quantum
+state. I can also draw this in a complex plane and I give you any arbitrary
+state ket psi, any arbitrary vector. So ket psi is also an arbitrary vector. So
+I can write this as some A times ket u plus ket w with the property that ket u
+is ket u is this one. So A is the normalization factor over here, which tells us
+that if you project this on u, this is the A times u which we get.  And w is a
+component of this, which is orthogonal to u. So this can be written as, let's
+say this is w and this is A u.  So combining these two, will get set. So all of
+you know, this is basic geometry. In the complex plane, this is how you can do
+it. Now, when I say reflection around you, what it will do is it will keep this
+part as it is. So whatever the component of this vector in the direction of you,
+it will not change that component. But whatever is the component of the vector
+orthogonal to you, it will flip that vector sign. In terms of vector, which we
+think about, it changes their coefficient from positive to negative or negative
+to positive. So it flips the sign. In case of quantum,  we say that its
+amplitude sine will flip.  So when you are psi,  this w will go to minus w. So
+after reflection, your new vector will be Au and this minus w. This will be the
+reflection Ru psi. This is the new vector which you will get over here.  So this
+is what I mean by reflection that you give me any state psi, which is a quantum
+state. And I draw that in the complex plane. and I want its reflection with
+respect to ket u,  the way to see it is write your psi as a linear combination
+of ket u and a vector which is orthogonal to ket u and you just flip the sign of
+the vector which is orthogonal to ket u. That's it.  So again, like this, this
+thing, we'll see that here in the writing that you're given a state ket psi, you
+write that as a two component, one with respect to ket u and orthogonal to ket
+u. So this is how we can do it.  And here the property is that this ket u and
+ket w is orthogonal. And a is the normalization factor, which you can get just
+by taking the inner product of ket u and ket psi. So it's also very easy to
+compute. If I give you a complete description of psi, you can compute what is
+your a. So you compute your a by taking inner product of u and psi. So you
+compute a ket u, and you subtract a ket u from the psi, get w. This is as simple
+as it is. You can given any description of you can compute this. Now you reflect
+each part. So now I'll say this reflection, which I mean by that you go from psi
+equals to A ket U plus W to A ket U minus W. How to achieve this? By applying
+the operation which is mentioned above. So what is the operation which is
+mentioned above that I am writing my reflection matrix as,  so I'm writing my
+reflection matrix as two times the product of ket u times bra u minus the
+identity matrix. This is the operation which I be using.  Okay. So let's apply
+this operation.  because this is a matrix, we'll do a matrix of the
+multiplication and we'll see what we get. So from this one, like let's say you
+multiply r u with ket u. Can you tell me what will be the output? So this is two
+times ket u bra u. minus identity,  you multiply this thing with ket u because
+this is the matrix vector multiplication, can take ket u inside. So I get two
+times ket u times ket u minus ket u. This is what I will get. What is this? So
+ket u is a valid quantum state. So it's a unit vector. So this is a inner
+product of unit vector, which captures the length of the inner product. So this
+is one. So you get two times ket u minus ket u.  So you apply this operation on
+ket u. you get the same thing. So it's identity on ket U. Now what happens on
+rest of the component?  So when ket U, its operation is fine. Now apply its
+effect on something which is orthogonal to ket U, which is in this case W. So
+you fill apply R U on W, where the property is W is orthogonal to U. So the
+meaning of this is that the inner product of U and W is zero. So you apply this
+two times ket U minus identity. times ket w. Now tell me what will be the
+resulting vector? This thing is zero so this complete thing goes away and what
+you get is minus w. So this operation works in a way that if you take anything
+in the direction of u it keeps it as it is. If you take something which is
+orthogonal to u it changes its sign.  And the way to see this in the picture is
+you look at the vector and you are doing a reflection around the ket u because
+if you write this in  So if you write ket psi as a combination of u and
+something orthogonal to u, you are just changing the sign of which is orthogonal
+to u. So in 3D, if u is along x-axis, orthogonal can be y or z. Yes, that's
+completely fine. So whatever that orthogonal vector is, write that as a complete
+orthogonal vector. Like let me take an example.  So do you want to take a 3D
+example?  So whatever this y and z-axis, I'm assuming that they all are this
+combined part of the vector which you writing in y and z, I'm considering that
+as a single vector and that is orthogonal. But if I give you the vector psi,
+then defining its orthogonal component to you, that is easy. Everything which is
+in the y and z, that combined thing is orthogonal component of u, orthogonal
+component of psi, probably. Is that clear, Sandeep? So even for this one, if you
+have like, let's say ket y plus ket z, this complete thing is orthogonal to u. 
+orthogonal is also in superposition state. Yes. So whatever your psi was, you
+break down your psi into two vectors.  One part is one which is in the direction
+of u and the remaining part is orthogonal to u. That's it. So here u is a valid
+quantum state.  So here it's possible that a times u is not a valid quantum and
+that w is not a valid quantum state. They're not valid quantum state there. We
+need to do some normalization to make them a valid quantum state because we want
+that Because we know that to make it a valid quantum state,  its norm should be
+1. Right now its norm is not 1.  norm of psi is 1, but the norm of these two
+states is not 1. But you break down your any quantum state into two parts. One
+part, can be written as a times ket u, where a you can compute like this.  And
+when you know a times u, you subtract a times u from psi. And the remaining part
+is your w. And we know that that is orthogonal to U because if right now let's
+say you compute A with this one and you write psi minus A times U take its inner
+product with W. No, take its inner product with U. So let's take this complete
+things inner product with U. What you will get over here. So you get ket U ket
+psi minus A times ket U. Is that correct?  Yes.  yeah. So this is, this complete
+thing is So we know that this is a vector which is orthogonal to w, orthogonal
+to u.  So it's easy to compute and we don't even need to worry about whatever
+that orthogonal component, how to write that in terms of the different x's. We
+just need to figure out what is the projection of psi on u and the rest of the
+part of psi,  which cannot be written as a times u, that is orthogonal to u. 
+This is good. Now here, if I give you any Q, if I define this as my U, and if I
+give you the matrix 2 times ket Q times prime U minus identity, you should
+directly think about this as a reflection operation. Here we'll consider two
+types of U,  and that will just define our Grover's operation. Is that good? So
+let's move. So we've already seen that on U,  it will not change anything. On
+anything which is orthogonal to U, it will flip the side.  So this kind of gives
+you a reflection around ket U.  So now one operation which you already seen
+before this is the phase oracle zfx to minus one to the fx. This is the phase
+oracle which we already seen. Very soon we'll see that why this is also a
+reflection. This is also a reflection operation. But we need to see under which
+vector this is a reflection. Like around which vector we are doing a reflection
+by applying this one. But before this, let's see one more like So growers
+consist of two operations. One is phase oracle and one is diffusion operator.
+Both of them are reflections.  Phase oracle, I'll come back later. And right
+now, let's see what this diffusion operator. Because the diffusion operator, by
+definition, it's a reflection. It's easy to see that if I write something like
+this, because I'm writing two times some cat vector times bra vectors minus
+identity, I know that whatever this cat v is, I'm doing it. If I apply this
+operation D, I'll be doing a reflection around cat V. What is cat V for us? When
+we, when you say it's a diffusion operator for us, cat V is uniform
+superposition over, uniform superposition over all X. Okay. So this is, this is
+the reflection operator, which we'll talk about like around a uniform
+superposition state, it will do a reflection.  So before like we see how this
+thing works and how this gives us,  an algorithm, what we will focus right now
+is how to construct this. So one operation was face Oracle. We know that that
+is, that is given to us. We are given a bit Oracle from a bit Oracle. I can
+construct a circuit for the face Oracle.  And this requires one call to the bit
+Oracle. So that comes to us. We know that we have a circuit to do that. Now the
+second operation, which, which Grover requires is a diffusion operator before we
+try to combine them, see how this solves the problem. Let me give you a circuit
+for this. Let me tell you how to design a circuit for this diffusion operator. 
+So this two times cat v and bra v minus identity.  And again, the cat v is 1 by
+square root n and summation x where x is all like 0 to n minus 1. Now this is
+the one. This we can also create. Let's say capital N is to the small of n, this
+is same as applying Hadamard on zero state. So you have n qubit states, and you
+apply Hadamard on this, you get a superposition of all two to the n possible
+states. All of us know about this.  Any doubt someone who's seeing this for the
+first time, know how to, if you want to create any enforcement version over two
+to the n states, you create n qubits and set them to zero. And you apply an
+Hadamard gate on every qubit, like every qubit you are applying one Hadamard
+gate and the resulting state is superposition over all 2 to the n states. I hope
+this is clear.  So now let me write D again. So what is D now? Like this, this
+operation D is two times Hadamard, it's get zero.  Now this we are writing bra
+v. So this is zero to the n and what is the inverse of Hadamard? Again, it's
+head amount operation minus identity.  All n qubits are unimpeded and not
+sequential. There are n qubits. So why they need to be in sequential? This
+operation means that we are applying this head amount on every qubit. And this
+is a parallel operation which is applied.  So we have a circuit like this. You
+have a ket 0, ket 0, n ket 0s. You apply head amount. Now if you look at this
+combined state at this point, this is uniform superposition.   all two to the
+nth  So that these Hadamard don't need to be in sequential way. They're applied
+parallely to all zero states. So this is cat zero.  So now I can rewrite my D as
+something like this. I will again try to rewrite it in slightly different way
+that I'll take Hadamard out. So can I do like this? Like these two are the same
+things. Try to take Hadamard inside and you will notice that for this part, I
+will be multiplied from head of art on both the sides and becomes identity
+again. So these two are the same thing.  Now let's break down this as a circuit.
+So this is one operation. This is one operation. This is first thing I'll do is
+apply given an input. I'll apply head of art, then apply this operation. Then
+we'll again apply head of art. But head of art, we have a circuit. This head of
+art is clear. So if like only thing I need to give it to you is the circuit for
+this part. If I can create a circuit of this, then we are done. Is that correct?
+Because you compose that with that sub-kate.  You compose with, like you start
+with the head-amount operation and you end with the head-amount operation. And
+what you get is this operation D in that. This is the non-trivial part. Take a
+moment and think about what this operation is doing. So your operation is 2
+times ket 0 ket 0 to the n minus identity. Just see what this operation is. So
+to any n-qubit state, what What will be the impact of this operation? Take a
+moment. I'll wait for a minute. Like you guys, for you guys to think about it.
+So in this space,  there are two to the n many basis states,  all like n qubits
+state where all the qubits are zero, then one qubit is one, all are zero. So
+there are two to the n many basis states. It just says that if you give me ket
+zero, like all qubits are zeros, I will not do anything. Like I'll keep it as it
+is. And if you give me anything which is where all the keywords are not at zero,
+I'll flip it sign. So if you give me 00001, I'll flip it sign. If you give me
+all zeros, I will not. If you give me all ones, I'll also flip it sign. So if
+you try to compare this with the initial picture, which you've seen about
+reflection.  So the vector around which I'm reflecting is it is all cat zeros.
+So so I have a state U, which is 0000.  You give me anything. I'll write that as
+a superposition with all zeros and rest of the state.  For the rest of the
+states, I'll flip the sign, but for all cat zeros, I will not flip the sign.
+This is what I'm doing. And to do this operation, I just need to think about how
+this works. My circuit should work only for, like if my circuit works for the
+basis states and done. I don't need to worry about how this will work in this
+operation because that comes by default.  If I'm able to verify my circuit for
+all the basis states, it's works correctly. Then I'm done. What are my basis
+states? My basis states are all zeros,  all 001, 0000, 11,  like all these two
+to ten combinations.  If X not equals to zero n times equals zero.  Yes, you're
+right. So Ranjan has correctly written the thing. So this is what we need to do.
+ So given any n qubits, I just need to check whether one of the n qubit is set
+to one. If that is the case, I'll flip its sign or flip its amplitude. Otherwise
+I'll keep it as it is. So this is the simple operation I need to do. And I need
+to design a circuit for this.  So can you recall something like this? Let's say
+if we just talk about two qubit seat, okay, we have only two qubit seats. Do you
+see any way of connecting this control?  Sandeep has mentioned you apply the
+control operation.  Let's do it. Let me try somewhere.  Should I write, let me
+add a slide.  So what you want to do is two times.  is like, we were just
+considering the, the state of two qubits.  So two qubits like,  and so you take
+zero zero, it will take you to zero zero zero one. It should take you to one,
+sorry, zero one zero one with face flip one zero.  will give you a face flip one
+one. It will give you a face flip.  This is what you want to know.  So you are
+saying you will do a face flip.  Let's say this is cat Y, cat X cat Y. So what,
+what will be the control operation?  Sunday, do you want to explain?  C not C
+not, C not as a second one is not a face flip right.  Second one.  So all these
+are face flip. So initially you had whatever your face was for zero one, you
+flip it to Minus of that. Yeah, zero one goes to minus of zero one.  It's a
+phase split.  Z, C times Z.  C times Z.  What is C times Z? you're... So let me
+just... Okay. So what do you want to do is you want to apply the phase split.
+And how to do that?  So do we know... So what is the operation for phase flip?
+Do you know any operation which introduces the phase? Z-Gate. So how does Z-Gate
+works? it introduces a phase whenever the state is what. So if you apply Z over
+here,  so yeah, so how this thing will work?  So you apply one z get to what
+like z get is a one qubit operation. Should I apply z to both of them? Will this
+work? Because now in this case when x is let's put a fixed value for x if both
+of them are cat 1 what you converted over here is you introduce minus 1 to cat 1
+you have introduced minus 1 to cat z z only to y. Okay. That's to the second
+one. You're saying I should only apply to the y. Okay. So Okay, this way you
+will be able to introduce a phase of minus 1. Now let's think about this case
+when this is 0.  In this case, you will not introduce a phase. Your idea was
+right that you introduce a phase to one of the states. That is good. That will
+work for two inputs. If you are considering your circuit to be something like
+this,  in the first one you are not doing any operation.  You have two qubit
+state. You start from here. On one you apply Z gate. On second you will not
+apply anything. This will be the correct circuit. It will work for two inputs. 
+this and the second qubit is one. So it will work for this one. It will work for
+this that in both the cases, we'll introduce the face.  But for one zero, it
+will not introduce a face flip. What to do? Like how to make sure that it
+introduces a face flip?  C naught. C naught to what? Like from which to which?
+Should I apply C naught to both of them?  Like apply. And remember C naught is
+changing the state. It's not introduced as a flip. C naught flips the value. 
+Cat 0 will go to Cat 1. Okay, let me show you the circuit because we are going
+to the end of this session. Okay, so how this circuit works. So this is what we
+have seen that already how to break it down this into this part.  And ZOR is
+this is my ZOR. Now construct the circuit of ZOR from the standard gates.  Okay,
+now consider all qubits sheet. First thing is we will apply this
+multi-controlled Z gate. So it will see all the, all the qubits.  And if all of
+them are one,  then it will flip the site. Okay. So I'll, I'll take the
+questions again, like give me a minute. I'll just complete the subscription and
+then I'll take the questions.  So it flips the sign off only off when the state
+is all once.  And that way you will do it control said,  now apply X on every
+qubit before and after. So what it will do is you start with all cat zeros and.
+it will, it will only so it's so because we are starting with X in the start. So
+it's sub zero to one. And after X, if you'll apply multi-control Z, it means
+that originally if you're in a state was all zeros,  then not only it will flip
+the side. Okay. And then again, apply X in the end. And this complete thing will
+give you the Z OR operation. Let's see. Okay. So this is the circuit. We have
+the circuit for 2 qubits. So in this one,  if you see what we are doing in the
+first phase is whatever we start with, x will flip. So let's see its operation
+on all zeros. So if you start with all zeros here, what you get is all ones over
+here because x kind of flips everything. Now you are applying a control z. So
+control z will only apply, so z will only be applied if first two are 1. If both
+of them are 1, then only when x, this third qubit is 1, it will introduce a
+phase. That's how control z works. So z applies a phase to the ket 1.  And
+control z sees that it will only work if the control bits are 1. So in this
+case, when all three are 1, it will introduce a phase of minus 1. So it will
+introduce a minus 1 phase.  And then... You again apply like what we have here
+is now minus one faces there. All the qubits are one, one, and so on. And then
+you apply swap. So you get at zero, zero, zero, zero with face minus one. This
+is what you get.  When it's all zeros, if, if this value is something else,
+let's say if this value is one of the bits is one,  then let's say this bit is
+one. You go over here. This bit is zero because this is a control control Z gate
+and one of the bit is zero.  This operation is identity. this operation will not
+have any impact. So whatever the state over here, the same state comes over here
+and then you apply the x state. So x is inverse of itself. So whatever you
+started with, you get the same value when this is not all zeros. So what this
+operation is doing is for all zeros, it transfers to minus one at zero. If it is
+zero, zero, one, it will take you to zero, zero, one, zero, zero, zero, zero,
+zero,  This is what the circuit is. And this is not exactly what you wanted to
+do. But the good part is it's exactly opposite of what we wanted to do.  This
+operation and our Z or the first by global phase.  So global phase will be
+introduced in this case. And that can be ignored.  So, so, so all of you agree
+with me like this about this part that for all zero, like if all are zeros. What
+you get is if phase flip of minus 1, and if the input is anything except all
+zeros, it will not do anything. And if you recall, what you wanted is that XOR
+was 2 times cat 0, cat 0 minus identity.  So it should have introduced the phase
+to all the states except cat 0, and it should have kept cat 0 as it is. But what
+we are doing is we are introducing a phase to cat 0, but not introducing a phase
+to everything. So this circuit is for minus of z-or. So this minus is as a
+global phase.  Any questions?  Let's take questions for now. Anyone, you can
+write your questions here.  And about the circuit, if any of your questions are
+not answered, please ask me again. Because I think I've given the complete
+description now. So I'll be able to answer your questions. So, Lafey, do agree
+with me that this circuit will work? The circuit is doing opposite of what we
+wanted to do, but this opposite thing is so good that it comes out to be global
+phase.  Yes.  So promote the evocation or like you're saying you're able to
+follow because we are looking for properties here.  Yes. So global phase is like
+whatever, like you start with any superposition state, your superposition state
+will be some combination of zero, zero, zero, zero, one, one, one, or whatever
+it is. So it will do the opposite thing. But whatever that opposite thing is, it
+is consistent on all the basis state.  So everything comes out as a global
+phase. And global phase doesn't create a problem in the final measurement. So
+global phase is something which we can't capture in the final measurement.  So
+algorithmically, both the things are the same for us.  OK, so any more
+questions?  OK, so I think this is the right time, like maybe after this.  Okay,
+so let me just complete this part. So how we construct ZOR? So to construct a
+ZOR, what we need is we need n number of X gate in the start, then we required
+one control multi control Z, then we require X gate in the end. So this is the n
+number of, sorry, n number of X gates,  then one multi controlled Z gate. And
+again, this is n number of X gates. So required to an X gate and one
+multi-control Z gate.  So, and all of this can be created by our elementary two
+qubits gate. So around order of N gates and no oracle queries are required. And
+you are able to construct this. You're saying most quantum hardware does not
+have a native multi-control Z gate. Yes, you are right, but you can construct
+this with a one control Z gate. So if you're given a single control Z gate, And
+if you're given a multiple copies of that, you can create a multi-control Z gate
+from that.  So then please, please try to do it.  I think the most exciting part
+about these, these things, these circuits are very, simple and they're very easy
+to write mathematically.  this language engine has asked right now.  So I'll,
+I'll, uh, I'll request all of you to please try this because in itself, it's a
+very good exercise that if I give you one. So if I give you a gate which works
+on two qubits in a way that if the first qubit is one, then it will apply the Z
+gate on the second qubit. If I give multiple copies of this gate, can you
+construct multi-control Z gate? So multi-control Z gate in this case is it
+applies on N qubits. If the first N minus one qubits are one, then only it will
+apply Z gate on the last qubit. Can you construct this?  It's a very, very
+simple exercise and I request all of you to try.  Maybe in next week's Sunday
+lecture, we can do more simple exercises around the Grover's algorithm.  So this
+is good. So we are able to construct the circuit.  So just to summarize,  what
+we have done till now is we know the phase oracle and how to construct this from
+bit oracle, which is the ideal definition of the function in quantum. So we know
+how to construct phase oracle from this. Then we seen how to create this
+diffusion operator, diffusion, which is the reflection around the uniform
+separation of all the VC states. We are able to write that this is 2 times ket
+v, this one minus identity. And this can be written as, this can be written as
+Hadamard times, or times Hadamard. So only thing left was how to construct this
+zor and we know this can be constructed by order of n gates.  No face,  no
+function call is required in this step.  This one requires one function call. 
+Okay. And we'll in the next part of this talk, we'll try to combine both of them
+and see how combining both of them takes us towards the solution.  Like
+initially we start with the uniform superposition of this. Initially, we'll
+start with 1 over square root n summation vertex. In this one, if I do a
+measurement, whether the state is marked or not,  there is the same probability.
+Everyone has 1 over n probability. But after doing a very interesting
+combination of phase oracle and diffusion operator, you will see that for all
+the marked state,  their amplitude will increase. So after applying more rounds
+of phase oracle and diffusion, if you do a measurement,  then your probability
+of getting a marked state is higher than what it was earlier.  This is what
+we'll see in the second part of the talk.  So I'll meet you probably in half an
+hour.  So Sudarshan, when should we meet again?  Hello.  Let's see. OK, so I'll
+take a break. think the person is not in the next session.  Yeah, so it's saying
+12.30 is the next class, but let's take a 30 minutes break from right now. and
+let's meet at 1240. So I'll just write it here.  We'll meet at 1240.  Okay. See
+you then.  Yeah. And by the way, if you have any questions, please leave it over
+here. You can write in the chat.  I'll see it. Now I get the time before the
+next session. So we can start the next session with first answering your
+questions and then I'll do the rest of the explanation. Thank you. Thank you for
+another lovely session, sir. Thank you so much.
