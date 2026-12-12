@@ -38,11 +38,11 @@ So this transformation:
 
 <p><strong>Interactive:</strong> Press **Play stretch** or drag the slider and watch width, height, and area update from $1\times1=1$ to $3\times2=6$.</p>
 
-<iframe
- src="../animations/animation-04-stretch-unit-square.html"
+<iframe data-qm-embed
+ src="../animations/animation-04-stretch-unit-square.html?embed=1"
  title="Animation 04 — Stretch a unit square into a 3×2 rectangle"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -88,11 +88,11 @@ This transformation is a **shear**. A shear slants a shape sideways. Think of pu
 
 <p><strong>Interactive:</strong> Press **Animate Shear** or drag the slider and watch the base and perpendicular height stay at 1.</p>
 
-<iframe
- src="../animations/animation-03-shear-transformation.html"
+<iframe data-qm-embed
+ src="../animations/animation-03-shear-transformation.html?embed=1"
  title="Animation 03 — Shear the unit square while area stays 1"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -133,11 +133,11 @@ A region does not have to be a perfect grid square. We can cover it with many sm
 
 <p><strong>Interactive:</strong> Step through the stages or press **Play automatically** and watch the boundary squares shrink as the grid refines.</p>
 
-<iframe
- src="../animations/animation-05-shape-approximation.html"
+<iframe data-qm-embed
+ src="../animations/animation-05-shape-approximation.html?embed=1"
  title="Animation 05 — Approximate a region with finer and finer grids"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -166,11 +166,11 @@ several examples of what different determinant values mean.
 
 <p><strong>Interactive:</strong> compare the three cases on the same unit square—stretch, shrink, and collapse.</p>
 
-<iframe
- src="../animations/animation-06-determinant-meaning.html"
+<iframe data-qm-embed
+ src="../animations/animation-06-determinant-meaning.html?embed=1"
  title="What the determinant tells us — interactive animation"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -197,11 +197,11 @@ The missing idea is **orientation**.
 
 <p><strong>Interactive:</strong> Watch the turn from $\hat{\mathbf i}$ to $\hat{\mathbf j}$ as the square stretches and flips. The determinant passes through zero, then ends at $-3$: sign for orientation, $|\det|=3$ for area scale.</p>
 
-<iframe
- src="../animations/animation-07-negative-orientation.html"
+<iframe data-qm-embed
+ src="../animations/animation-07-negative-orientation.html?embed=1"
  title="Negative determinants and orientation"
  width="100%"
- height="900"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#101923;"
  loading="lazy">
 </iframe>
@@ -260,11 +260,11 @@ $$
 
 <p><strong>Interactive:</strong> Apply $A$ to the unit square and watch area scale to $3$ while orientation flips. The animation passes through a collapsed (zero-area) state—matching the idea in the next section.</p>
 
-<iframe
- src="../animations/animation-08-negative-determinant-example.html"
+<iframe data-qm-embed
+ src="../animations/animation-08-negative-determinant-example.html?embed=1"
  title="Negative determinant example — area and orientation"
  width="100%"
- height="920"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -300,11 +300,11 @@ The same principle applies, but the quantity being scaled changes:
 
 <p><strong>Interactive:</strong> Rotate the unit cube, scrub the transformation, and try the four examples (slanted box, flatten to a plane, squeeze to a line, shrink to a point). Watch how <code>|det(A)|</code> matches the transformed volume.</p>
 
-<iframe
- src="../animations/animation-09-3d-volume.html"
+<iframe data-qm-embed
+ src="../animations/animation-09-3d-volume.html?embed=1"
  title="3D determinant — cube to parallelepiped volume"
  width="100%"
- height="1000"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#101922;"
  loading="lazy">
 </iframe>

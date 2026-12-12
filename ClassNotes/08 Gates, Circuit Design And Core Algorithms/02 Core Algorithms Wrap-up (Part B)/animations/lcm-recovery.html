@@ -32,4 +32,5 @@ $('next').onclick=next;$('prev').onclick=()=>{stop();stage--;show()};$('reset').
 let history=[];function resetExtra(){history=[]}function build(){let g=Number($('g').value),c=candidate(g,512,21),acc=history.reduce((v,z)=>lcm(v,z.q),1);return [['Decode the selected measurement',math(`${g}/512 ≈ ${(g/512).toFixed(8)}\nRecovered reduced fraction: ${c?c.p+'/'+c.q:'none'}`)+msg('Press Add measurement to retain its denominator. Keep A and M fixed.')],['Combine recorded denominators',table(['γ','Reduced fraction','q','LCM so far'],history.map((z,i)=>[z.g,`${z.p}/${z.q}`,z.q,history.slice(0,i+1).reduce((v,h)=>lcm(v,h.q),1)]))+math(`Accumulated candidate = ${acc}`)],['Check the candidate',math(factorResult(21,2,acc))+msg('Try 171, then 256, with Add measurement after each. The LCM of 3 and 2 is 6.')]]}
 $('add').onclick=()=>{let g=Number($('g').value),c=candidate(g,512,21);if(c&&c.p>0)history.push({...c,g});refresh();stage=1;show()};
 
- document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script></body></html>
+ document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

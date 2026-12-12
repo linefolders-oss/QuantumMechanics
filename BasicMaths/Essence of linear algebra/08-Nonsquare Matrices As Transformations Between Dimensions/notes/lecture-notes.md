@@ -192,11 +192,11 @@ You can test this by replacing $x$ with $1$ and $y$ with $2$.
 
 <p><strong>Interactive:</strong> Interactive animation 01 — 2D input to 3D output</p>
 
-<iframe
- src="../animations/animation-01-2d-to-3d.html"
+<iframe data-qm-embed
+ src="../animations/animation-01-2d-to-3d.html?embed=1"
  title="Interactive animation 01 — 2D input to 3D output"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -366,11 +366,11 @@ Then $P(2,3,4)=(2,3)$ and $P(2,3,9)=(2,3)$. Both produce **exactly the same outp
 
 <p><strong>Interactive:</strong> Interactive animation 02 — 3D input to 2D output</p>
 
-<iframe
- src="../animations/animation-02-3d-to-2d.html"
+<iframe data-qm-embed
+ src="../animations/animation-02-3d-to-2d.html?embed=1"
  title="Interactive animation 02 — 3D input to 2D output"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -461,11 +461,11 @@ Why does this happen? Because the same input step always changes the output by t
 
 <p><strong>Interactive:</strong> Interactive animation 03 — 2D input to a number line</p>
 
-<iframe
- src="../animations/animation-03-2d-to-number-line.html"
+<iframe data-qm-embed
+ src="../animations/animation-03-2d-to-number-line.html?embed=1"
  title="Interactive animation 03 — 2D input to a number line"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -545,11 +545,11 @@ Both methods agree. This is composition from Chapter 04, now using non-square ma
 
 <p><strong>Interactive:</strong> Interactive animation 04 — composing 2D → 3D → 2D</p>
 
-<iframe
- src="../animations/animation-04-composing-different-dimensions.html"
+<iframe data-qm-embed
+ src="../animations/animation-04-composing-different-dimensions.html?embed=1"
  title="Interactive animation 04 — composing 2D → 3D → 2D"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>

@@ -36,4 +36,5 @@ function init(){document.querySelectorAll('#params input,#params select').forEac
 
 function render(){maxStep=3;let theta=val('angle')*Math.PI/180,t=step===0?0:theta*step/3,a=rx(basis(1,0),0,t),b=bloch(a,0);$('angleread').textContent=val('angle')+'°';let x=170,y=135,d='<circle cx="170" cy="135" r="100" fill="#f0f7f8" stroke="#b6cbd3"/>'+line(55,y,285,y,'#aab9c8')+line(x,245,x,25,'#aab9c8')+txt(x,18,'+Z')+txt(298,y+4,'+Y')+line(x,y,x,y-95,'#cc6a26',3,true)+line(x,y,x+95*b[1],y-95*b[2],'#187e86',4,true)+line(x+95*b[1],y-95*b[2],x,y-95*b[2],'#94a3b8',1);out.innerHTML=stages(['Initially up','1/3 turn','2/3 turn','Full kick'])+`<div class="grid"><div>${svg(d,340,270)}<p>Orange: initial · Teal: current. Rotation in yz plane.</p></div><div>${calc('Current θ = '+fmt(t*180/Math.PI,2)+'°\nθ/2 = '+fmt(t*90/Math.PI,2)+'°\ncos(θ/2) = '+fmt(Math.cos(t/2))+'\n−i sin(θ/2) = −'+fmt(Math.sin(t/2))+'i')}${amps(a,['0','1'])}${metric('⟨Z⟩ = cos θ',fmt(b[2]))}</div></div>`;}
 
-init();</script></body></html>
+init();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

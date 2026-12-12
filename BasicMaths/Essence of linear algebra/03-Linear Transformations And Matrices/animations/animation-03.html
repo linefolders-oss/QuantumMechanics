@@ -22,4 +22,5 @@ function paint(){const A=mat();clear();drawgrid((x,y)=>[x,y],.20);drawgrid((x,y)
 function stop(){if(timer){clearInterval(timer);timer=null}};
 $('#mode').onchange=()=>{stop();t=0;paint()};for(let k of ids){$('#'+k).oninput=()=>{$('#mode').value='custom';stop();paint()}};
 $('#play').onclick=()=>{stop();if(t>=1)t=0;timer=setInterval(()=>{t=Math.min(1,t+.025);paint();if(t>=1)stop()},65)};$('#pause').onclick=stop;$('#step').onclick=()=>{stop();t=(Math.round(t*5)+1)%6/5;paint()};$('#reset').onclick=()=>{stop();t=0;paint()};$('#progress').oninput=e=>{stop();t=Number(e.target.value)/100;paint()};paint();
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

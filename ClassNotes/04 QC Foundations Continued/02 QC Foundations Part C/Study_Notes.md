@@ -636,7 +636,7 @@ The repeat readout is $0$ with certainty. The same logic applies if the first ou
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe src="assets/born_rule_quiz.html" title="Born rule quiz" width="100%" height="380" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/born_rule_quiz.html?embed=1" title="Born rule quiz" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -1154,13 +1154,13 @@ Some joint states **cannot** factor into one ket per wire — entanglement.
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe src="assets/tensor_product_steps.html" title="Tensor product step by step" width="100%" height="420" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/tensor_product_steps.html?embed=1" title="Tensor product step by step" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe src="assets/four_basis_kets.html" title="Four basis kets" width="100%" height="380" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/four_basis_kets.html?embed=1" title="Four basis kets" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 

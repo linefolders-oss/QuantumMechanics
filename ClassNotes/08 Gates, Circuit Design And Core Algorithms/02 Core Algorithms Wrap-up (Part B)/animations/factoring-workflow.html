@@ -31,4 +31,5 @@ $('next').onclick=next;$('prev').onclick=()=>{stop();stage--;show()};$('reset').
 
 function build(){let m=getNum('m',4,99),a=getNum('a',2,m-1),d=gcd(a,m),s=order(a,m),out=[['Choose M and A',math(`M = ${m}; A = ${a}`)+msg('For this small teaching model the order is computed by walking the cycle, not by quantum hardware.')],['Check GCD',math(`gcd(${a}, ${m}) = ${d}`)+msg(d>1?'A shares a factor with M. No quantum step is needed.':'A is coprime to M. We can define a reversible modular multiplication.')]];if(m%2===0){out.push(['Even modulus',math(`${m} = 2 × ${m/2}`)]);return out}if(d>1){out.push(['Factor found',math(`${m} = ${d} × ${m/d}`)]);return out}let v=1,seq=[1];for(let j=0;j<s;j++){v=v*a%m;seq.push(v)}out.push(['Find the order',tiles(seq,seq.length-1)+math(`First return to 1: s = ${s}`)],['Use the halfway residue',math(s%2?'Order is odd. Retry.':`r = ${a}^${s/2} mod ${m} = ${modpow(a,s/2,m)}`)],['Verify the factor',math(factorResult(m,a,s))]);return out}
 
- document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script></body></html>
+ document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

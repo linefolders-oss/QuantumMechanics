@@ -36,4 +36,5 @@ function init(){document.querySelectorAll('#params input,#params select').forEac
 
 function render(){let pos=$('position').value,g=pos==='middle'?['H','Z','H']:pos==='end'?['H','H','Z']:['H','H'];maxStep=g.length+1;let a=basis(1,0);for(let i=0;i<Math.min(step,g.length);i++)a=gate(a,0,mats[g[i]]);let d=line(55,70,545,70,'#63798a');g.forEach((s,i)=>d+=box(125+i*115,48,52,44,s,step===i+1));d+=box(475,48,60,44,'Measure',step===maxStep)+txt(28,75,'|0⟩');out.innerHTML=stages(['Prepare',...g,'Measure'])+svg(d,600,130)+`<div class="grid"><div>${amps(a,['0','1'])}</div><div>${bars(prob(a),['0','1'])}</div></div>${calc(step===0?'Start in |0⟩.':step===maxStep?'Final result: '+(prob(a)[0]>.5?'0':'1'):'After '+g[step-1]+': amplitudes shown above. Z changes signs, H mixes amplitudes.')}<p>${pos==='middle'?'H Z H = X: the relative phase is converted to a bit flip.':'The final measurement returns 0. A final Z cannot change Z-basis probabilities.'}</p>`;}
 
-init();</script></body></html>
+init();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

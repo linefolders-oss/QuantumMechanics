@@ -14,4 +14,5 @@ function update(){let current=1+(target-1)*stage/4,tip=[current,2*current];segme
 function preset(value){stop();target=Number(value);stage=0;$('factor').value=target;update()}
 $('factor').addEventListener('input',e=>preset(e.target.value));document.querySelectorAll('button[data-factor]').forEach(b=>b.addEventListener('click',()=>preset(b.dataset.factor)));
 $('play').addEventListener('click',()=>{stop();stage=0;update();timer=setInterval(()=>{if(stage<4){stage++;update()}else stop()},650)});$('pause').addEventListener('click',stop);$('step').addEventListener('click',()=>{stop();stage=Math.min(stage+1,4);update()});$('reset').addEventListener('click',()=>{stop();stage=0;update()});update();
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

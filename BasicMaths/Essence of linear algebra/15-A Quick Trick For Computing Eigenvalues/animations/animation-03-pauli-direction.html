@@ -13,4 +13,5 @@ else if(mode===2){const a=get('a'),b=get('b'),c=get('c'),d=get('d'),m=(a+d)/2,p=
 else{const a=get('a'),b=get('b'),c=get('c'),n=Math.hypot(a,b,c),x=n?a/n:0,y=n?b/n:0,z=n?c/n:0;const px=390+150*x,py=160-115*y;line(390,160,px,py,'#2e7a99',4);dot(px,py);text('Normalized direction (a,b,c) = ('+fmt(x)+', '+fmt(y)+', '+fmt(z)+')',65,45);text('H = aX + bY + cZ',70,260);text('det(H) = −(a² + b² + c²) = −1',70,288);result.innerHTML=['1. Normalize the direction: divide (a,b,c) by its length.','2. Trace of H is zero: mean m = 0.','3. Determinant is −1: eigenvalues = 0 ± √1 = +1 and −1.'][phase%3]}
 }
 document.getElementById('step').onclick=()=>{phase=(phase+1)%3;render()};document.getElementById('pause').onclick=()=>{clearInterval(timer);timer=null};document.getElementById('play').onclick=()=>{if(timer)return;timer=setInterval(()=>{phase=(phase+1)%3;render()},1500)};document.getElementById('reset').onclick=()=>{clearInterval(timer);timer=null;phase=0;document.querySelectorAll('input').forEach((el,i)=>{el.value=defs[i][1];el.nextSibling.textContent=el.value});render()};render();
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

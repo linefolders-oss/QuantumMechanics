@@ -36,4 +36,5 @@ function init(){document.querySelectorAll('#params input,#params select').forEac
 
 function render(){maxStep=3;let theta=val('angle')*Math.PI/180,a=val('input')===4?Array.from({length:4},()=>[.5,0]):basis(2,val('input')),v=[a];a=cnot(a,1,0);v.push(a);a=rz(a,0,theta);v.push(a);a=cnot(a,1,0);v.push(a);$('angleread').textContent=val('angle')+'°';let d=line(60,60,550,60,'#8da4b8')+line(60,135,550,135,'#8da4b8')+txt(25,64,'q0')+txt(25,139,'q1');[155,455].forEach((x,i)=>{d+=line(x,60,x,135,step===1+2*i?'#187e86':'#94a3b8',3)+`<circle cx="${x}" cy="60" r="5" fill="#187e86"/>`+txt(x,142,'⊕',26)});d+=box(265,115,80,40,'RZ(θ)',step===2);out.innerHTML=stages(['Input','CNOT: parity','RZ: phase','CNOT: restore'])+svg(d,600,185)+`<div class="grid"><div>${amps(v[step])}</div><div>${calc('Agree phase e^(−iθ/2) = '+cfmt(cp(-theta/2))+'\nDisagree phase e^(+iθ/2) = '+cfmt(cp(theta/2)))}<p>${['Input amplitudes.','The target now stores XOR.','Target 0 gets the agree phase; target 1 gets the disagree phase.','Original labels restored; relative phases remain.'][step]}</p></div></div>${table(['Input','Parity after CNOT','Phase'],labels.map((s,i)=>[s,(i>>1)^(i&1),cfmt(cp(-theta/2*((i>>1)===(i&1)?1:-1)))]))}`;}
 
-init();</script></body></html>
+init();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

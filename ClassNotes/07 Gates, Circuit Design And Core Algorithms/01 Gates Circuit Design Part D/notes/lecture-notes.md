@@ -102,7 +102,7 @@ This analogy is nearly the entire lecture: **people become logical qubits, seats
 
 **Try the animation:** [Dinner table: step-by-step placement and routing](../animations/dinner-table-routing.html). Compare the two seating plans. Watch which seat pairs exchange and why the conversations then become legal.
 
-<iframe src="../animations/dinner-table-routing.html" title="Dinner table routing animation" width="100%" height="560" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/dinner-table-routing.html?embed=1" title="Dinner table routing animation" width="100%" height="120" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
 
 > **Transcript clarification:** During the spoken demonstration, the professor considers other partial seating and swapping strategies, including a one-SWAP local move. The completed example on the slides states that the starting `A B C D` seating needs **two** SWAPs for the whole ordered conversation sequence; the complete two-SWAP solution is shown above.
 
@@ -261,7 +261,7 @@ for this specific CNOT decomposition. The numerical coefficient **4** comes from
 
 **Try the animation:** [H–CZ–H: how CZ becomes a CNOT](../animations/cnot-cz-decomposition.html). Select any computational-basis input, then follow the intermediate superpositions and phase change.
 
-<iframe src="../animations/cnot-cz-decomposition.html" title="CNOT and CZ decomposition animation" width="100%" height="560" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/cnot-cz-decomposition.html?embed=1" title="CNOT and CZ decomposition animation" width="100%" height="120" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
 
 ### 6.4 What the professor's adder numbers tell us
 
@@ -314,7 +314,7 @@ The lecture illustrates **IBM heavy-hex** connectivity, where qubits usually hav
 
 **Try the animation:** [Explore coupling maps and shortest distances](../animations/coupling-maps-explorer.html). Select a topology, click two physical qubits, and watch which pairwise connections exist and how graph distance changes.
 
-<iframe src="../animations/coupling-maps-explorer.html" title="Interactive coupling map graph explorer" width="100%" height="560" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/coupling-maps-explorer.html?embed=1" title="Interactive coupling map graph explorer" width="100%" height="120" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
 
 **Reference diagram:** ![Three sample coupling topologies: line, ring and grid](../images/coupling-map-reference.svg)
 
@@ -437,7 +437,7 @@ On line placement `q0 q1 q2 q3` every pair is already adjacent, so this chain ne
 
 **Try the animation:** [GHZ-4 star: initial layout and SWAP routing](../animations/ghz4-swap-routing.html). Switch between the trivial two-SWAP layout, the better one-SWAP layout and the separate GHZ-state chain illustration.
 
-<iframe src="../animations/ghz4-swap-routing.html" title="GHZ-4 routing animation" width="100%" height="560" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/ghz4-swap-routing.html?embed=1" title="GHZ-4 routing animation" width="100%" height="120" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
 
 **Reference figure:** ![GHZ star interactions and physical linear connectivity](../images/ghz-star-and-line.svg)
 
@@ -477,7 +477,7 @@ No state needs to move at all. This is a strong hint for the compiler: **qubits 
 
 **Try the animation:** [Layout choices and the zero-SWAP puzzle](../animations/initial-layout-quiz.html). Select A, B or C, then inspect each required pair and its distance.
 
-<iframe src="../animations/initial-layout-quiz.html" title="Initial qubit layout quiz" width="100%" height="560" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/initial-layout-quiz.html?embed=1" title="Initial qubit layout quiz" width="100%" height="120" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
 
 ---
 
@@ -622,7 +622,7 @@ A factor like `1/2` prevents the future estimate from dominating the ready gate.
 
 **Try the animation:** [Greedy versus SABRE: each SWAP and its score](../animations/greedy-vs-sabre.html). Use **Next Step** to watch the identical first problem become a six-SWAP and a three-SWAP solution. The live distances use the *current physical positions* after every SWAP.
 
-<iframe src="../animations/greedy-vs-sabre.html" title="Greedy versus SABRE routing demonstration" width="100%" height="560" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/greedy-vs-sabre.html?embed=1" title="Greedy versus SABRE routing demonstration" width="100%" height="120" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
 
 ### Check your understanding
 
@@ -651,7 +651,7 @@ Why might it help? A forward pass tends to place qubits where the **last gates**
 
 **Try the animation:** [SABRE forward/backward layout search](../animations/sabre-forward-backward.html). Observe how the compiler's *candidate mapping*, not the actual measured quantum state, evolves across passes.
 
-<iframe src="../animations/sabre-forward-backward.html" title="SABRE forward backward compiler pass demonstration" width="100%" height="560" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/sabre-forward-backward.html?embed=1" title="SABRE forward backward compiler pass demonstration" width="100%" height="120" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
 
 ### 14.1 Lecture results
 
@@ -715,7 +715,7 @@ Each additional entangling gate and extra circuit time introduces further chance
 
 **Try the animation:** [Routing tax and optimisation explorer](../animations/routing-tax-optimizer.html). Change SWAP count and optimisation level; watch the gate-cost arithmetic and slide-based measurements side by side.
 
-<iframe src="../animations/routing-tax-optimizer.html" title="Routing tax calculator and optimisation levels" width="100%" height="560" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/routing-tax-optimizer.html?embed=1" title="Routing tax calculator and optimisation levels" width="100%" height="120" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
 
 ### 15.2 Connectivity trade-offs across technologies
 
@@ -752,7 +752,7 @@ The professor stresses that **order matters**. Some simplifications are useful *
 
 **Interactive visual guide:** [The complete compilation pipeline](../animations/transpiler-pipeline.html). Click each stage to see what decision it makes and how it connects to the lecture's earlier examples.
 
-<iframe src="../animations/transpiler-pipeline.html" title="Compiler stages interactive animation" width="100%" height="560" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/transpiler-pipeline.html?embed=1" title="Compiler stages interactive animation" width="100%" height="120" style="border:1px solid #dce5f3; border-radius:12px;" loading="lazy"></iframe>
 
 ---
 

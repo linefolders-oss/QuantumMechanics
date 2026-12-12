@@ -31,4 +31,5 @@ $('next').onclick=next;$('prev').onclick=()=>{stop();stage--;show()};$('reset').
 
 function build(){let {m,a,s}=modCase(),k=getNum('k',0,s-1),c=cycles(a,m)[0],labels=c.map(x=>'|'+x+'⟩'),w=Array.from({length:s},(_,j)=>[Math.cos(-2*Math.PI*k*j/s),Math.sin(-2*Math.PI*k*j/s)]),shift=[w.at(-1),...w.slice(0,-1)],theta=2*Math.PI*k/s,rot=w.map(([x,y])=>[x*Math.cos(theta)-y*Math.sin(theta),x*Math.sin(theta)+y*Math.cos(theta)]);return [['Build the cycle',tiles([...c,c[0]])+math(`s = ${s}; k = ${k}; eigenphase = ${k}/${s}`)],['Assign root-of-unity amplitudes',phaseArrows(w,labels)+math('Each arrow is an unnormalized coefficient ω^(−kj). Divide by √'+s+'.')],['Apply U: move amplitudes one seat',phaseArrows(shift,labels)+msg('The last amplitude wraps to the first basis state.')],['Compare a uniform phase rotation',phaseArrows(rot,labels)+math(`Multiply every original coefficient by exp(2πi × ${k}/${s}) = ${zstr(Math.cos(theta),Math.sin(theta))}.`)+msg('The two arrangements coincide: this is an eigenvector.')]]}
 
- document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script></body></html>
+ document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

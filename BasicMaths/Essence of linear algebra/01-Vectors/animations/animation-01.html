@@ -41,4 +41,5 @@ function update(){const x=getX(),y=getY(),xx=X+x*U,yy=Y-y*U;
 function stop(){if(timer!==null){clearInterval(timer);timer=null}}
 function go(){if(stage>=3)stage=0;update();stop();timer=setInterval(()=>{if(stage<3){stage++;update()}else stop()},1050)}
 $('play').addEventListener('click',go);$('pause').addEventListener('click',stop);$('step').addEventListener('click',()=>{stop();stage=Math.min(stage+1,3);update()});$('reset').addEventListener('click',()=>{stop();stage=0;update()});for(const id of ['xRange','yRange'])$(id).addEventListener('input',()=>{stop();stage=0;update()});update();
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

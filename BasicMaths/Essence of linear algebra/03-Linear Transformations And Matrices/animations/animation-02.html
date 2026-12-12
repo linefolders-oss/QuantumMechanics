@@ -26,4 +26,5 @@ if(phase>=4){arrow([0,0],[5,2],'#e59a25','T(v)=(5,2)',[-1.6,.36],5)}
 }
 function stop(){if(timer){clearInterval(timer);timer=null}};
 $('#play').onclick=()=>{stop();if(phase===4)phase=0;paint();timer=setInterval(()=>{phase=Math.min(4,phase+1);paint();if(phase===4)stop()},1400)};$('#pause').onclick=stop;$('#step').onclick=()=>{stop();phase=(phase+1)%5;paint()};$('#reset').onclick=()=>{stop();phase=0;paint()};$('#phase').oninput=e=>{stop();phase=Number(e.target.value);paint()};paint();
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

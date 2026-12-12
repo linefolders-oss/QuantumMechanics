@@ -93,11 +93,11 @@ Keeping a faint copy of the **original grid** behind the new grid makes it easie
 
 <p><strong>Interactive:</strong> Start with the **Shear** option and watch the grid move; then compare with the non-linear examples later in this lesson.</p>
 
-<iframe
- src="../animations/animation-01.html"
+<iframe data-qm-embed
+ src="../animations/animation-01.html?embed=1"
  title="Animation 01 — What makes a transformation linear?"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -307,11 +307,11 @@ $$
 
 <p><strong>Interactive:</strong> Press **Step** several times: input $\to$ basis images $\to$ scaled columns $\to$ sum.</p>
 
-<iframe
- src="../animations/animation-02.html"
+<iframe data-qm-embed
+ src="../animations/animation-02.html?embed=1"
  title="Animation 02 — See how the two matrix columns build T(v)"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -540,11 +540,11 @@ This is why the horizontal lines remain horizontal while the vertical lines tilt
 
 <p><strong>Interactive:</strong> Select **Rotation** and **Shear** to compare their grid motions.</p>
 
-<iframe
- src="../animations/animation-03.html"
+<iframe data-qm-embed
+ src="../animations/animation-03.html?embed=1"
  title="Animation 03 — Rotation, shear, and custom matrices"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -634,11 +634,11 @@ This exactly connects back to Chapter 02:
 
 <p><strong>Interactive:</strong> Use **Step** to follow a grid collapsing into $y=x$. Compare it with the custom matrix from the previous section.</p>
 
-<iframe
- src="../animations/animation-04.html"
+<iframe data-qm-embed
+ src="../animations/animation-04.html?embed=1"
  title="Animation 04 — Collapse the plane onto a line"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>

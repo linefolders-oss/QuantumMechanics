@@ -435,7 +435,7 @@ Similarly, $\text{vector from $B$'s endpoint to $A$'s endpoint}=A-B$. Subtractio
   src="assets/vector_directions_animation.html?embed=1"
   title="Animated vector directions: same, perpendicular, and opposite"
   width="100%"
-  height="712"
+  height="120"
   style="border:1px solid #dbe3ef;border-radius:12px;max-width:850px;display:block"
   loading="eager"
   sandbox="allow-scripts allow-same-origin">
@@ -2143,16 +2143,13 @@ offline; the source file is [quantum_maths_quiz.html](assets/quantum_maths_quiz.
   src="assets/quantum_maths_quiz.html?embed=1"
   title="From Mathematics to Quantum Computing — Quiz"
   width="100%"
-  height="4365"
+  height="120"
   style="border:1px solid #dce2ed;border-radius:12px;max-width:850px;display:block"
   loading="eager"
   sandbox="allow-scripts allow-same-origin">
 </iframe>
 
 *If the frame is empty in Markdown preview, [open the quiz in your browser](assets/quantum_maths_quiz.html).*
-
-<script src="assets/products-embed-host.js"></script>
-
 
 ---
 

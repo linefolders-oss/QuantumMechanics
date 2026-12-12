@@ -51,4 +51,5 @@ $('basis').onchange=()=>{stop();const d=$('basis').value==='diagonal';$('a').val
 for(const s of ['a','b'])$(s).oninput=()=>{stop();stage=3;render()};
 $('step').onclick=()=>{stop();step()};$('play').onclick=()=>{stop();timer=setInterval(step,1250);step()};$('pause').onclick=stop;
 $('reset').onclick=()=>{stop();$('basis').value='standard';$('a').value=3;$('b').value=-2;stage=0;render()};render();
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

@@ -122,7 +122,7 @@ with eigenvalues $e^{2\pi i s/r}$. To see why, replace $j$ by $l-1$ modulo r aft
 
 [Open cycle and eigenphase explorer](../animations/cycle-eigenphases.html). Watch coordinates shift and the eigenvalue multiply the whole eigenvector. Try cycle lengths 3 and 4.
 
-<iframe src="../animations/cycle-eigenphases.html" width="100%" height="680" style="border:0" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/cycle-eigenphases.html?embed=1" width="100%" height="120" style="border:0" loading="lazy"></iframe>
 
 **Check Your Understanding:** Why cannot a unitary have eigenvalue 2? What are the possible phases for a four-cycle? Answers: it would double a nonzero vector's length; 0,1/4,1/2,3/4.
 
@@ -154,7 +154,7 @@ Example: $U=S$, $|u\rangle=|1\rangle$. $S|1\rangle=i|1\rangle$. The control beco
 
 [Open phase kickback animation](../animations/phase-kickback.html). Change phase and see the difference between global and relative phase before the final H.
 
-<iframe src="../animations/phase-kickback.html" width="100%" height="680" style="border:0" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/phase-kickback.html?embed=1" width="100%" height="120" style="border:0" loading="lazy"></iframe>
 
 **Check Your Understanding:** If U has eigenvalue $-1$, which control state results from kickback? Why can't U alone reveal this sign? Answers: $|-\rangle$; the sign multiplies the entire state and disappears in squared magnitudes.
 
@@ -189,7 +189,7 @@ If the phase has exactly three binary digits, the largest power $U^4$ gives a pu
 
 [Open binary fraction and controlled powers animation](../animations/binary-powers.html). Select a numerator and bit length, then double the phase repeatedly. Watch the binary point and rotating arrow.
 
-<iframe src="../animations/binary-powers.html" width="100%" height="680" style="border:0" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/binary-powers.html?embed=1" width="100%" height="120" style="border:0" loading="lazy"></iframe>
 
 **Check Your Understanding:** Convert $0.011_2$ to a fraction. What is the fractional part after multiplying by four? Why not use $U^3$ instead of $U^4$ to discard two bits? Answers: $3/8$; $1/2$; only the power of two shifts the binary point by exactly two positions.
 
@@ -226,7 +226,7 @@ At $\varphi=1/3$, $\cos(\pi/3)=1/2$, so $P(0)=(1/2)^2=1/4$. Repeat on newly prep
 
 [Open Hadamard test experiment](../animations/hadamard-test.html). Compare 1/4 and 3/4, toggle the sine test, and measure repeatedly. Observe the random counts approach the theoretical probability.
 
-<iframe src="../animations/hadamard-test.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/hadamard-test.html?embed=1" width="100%" height="120" style="border:0" loading="lazy"></iframe>
 
 **Check Your Understanding:** What is P(0) for $\varphi=1/6$? Why repeat? How can we distinguish 1/4 from 3/4? Answers: 3/4; one sample is random; the sine test gives P(0)=1 and 0 respectively.
 
@@ -259,7 +259,7 @@ For the general inverse QFT, reverse the forward gate sequence and adjoint each 
 
 [Open bit-by-bit inverse QFT decoder](../animations/bit-decoder.html). Try 0.11 and 0.101. Follow the phase of each control and see the negative rotation remove previously decoded digits.
 
-<iframe src="../animations/bit-decoder.html" width="100%" height="720" style="border:0" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/bit-decoder.html?embed=1" width="100%" height="120" style="border:0" loading="lazy"></iframe>
 
 **Check Your Understanding:** For $\varphi=1/4=0.01_2$, what is the last digit? Which phase is removed from the first control? Answers: 1; multiply i by −i to get 1, yielding first digit 0.
 
@@ -316,7 +316,7 @@ Another example from the spoken explanation: $\varphi=5/16$ with t=4 produces $|
 
 [Open full QPE simulator](../animations/qpe-circuit.html). Choose a phase, adjust t, execute H, controlled powers, inverse QFT gates and sample the output. Notice the uniform probabilities before inverse QFT and the peak after it.
 
-<iframe src="../animations/qpe-circuit.html" width="100%" height="780" style="border:0" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/qpe-circuit.html?embed=1" width="100%" height="120" style="border:0" loading="lazy"></iframe>
 
 **Check Your Understanding:** For t=3 and $\varphi=3/8$, what is k and its bit string? If t=4, how many controlled powers are used? Why is inverse QFT essential? Answers: 3 and 011; four (U through $U^8$); it reads the frequency encoded in relative phases rather than sampling a uniform distribution.
 
@@ -349,7 +349,7 @@ The best estimate 0.25 differs from 0.3 by 0.05, less than half a grid step $1/(
 
 [Open precision and Fourier interference explorer](../animations/precision-interference.html). Choose t and phase, select one possible k, and watch the complex arrows add head-to-tail. Their resultant length determines P(k). Try exact 5/8 and inexact 1/3.
 
-<iframe src="../animations/precision-interference.html" width="100%" height="780" style="border:0" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/precision-interference.html?embed=1" width="100%" height="120" style="border:0" loading="lazy"></iframe>
 
 ### 3.12 Optional mathematical proof: why the nearest outcome has at least 40.5% probability
 
@@ -494,7 +494,7 @@ For a general pair of qubits, write $|\alpha\rangle=a|0\rangle+b|1\rangle$ and $
 
 [Open SWAP test interactive laboratory](../animations/swap-test.html). Adjust both qubit states including relative phase, inspect the inner product and symmetric/antisymmetric components, and run repeated measurements.
 
-<iframe src="../animations/swap-test.html" width="100%" height="780" style="border:0" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/swap-test.html?embed=1" width="100%" height="120" style="border:0" loading="lazy"></iframe>
 
 **Check Your Understanding:** If P(0)=0.9, what is overlap squared? If two states differ by global minus sign, what is P(0)? Does a 0 outcome guarantee equality? Answers: 0.8; 1; no.
 

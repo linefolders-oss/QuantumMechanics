@@ -102,7 +102,7 @@ The four amplitudes have different phases but equal probabilities $1/4$. The QFT
 
 **What to observe:** Change the input x and see how every output amplitude changes direction while its magnitude stays constant.
 
-<iframe src="../animations/qft-phases.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="QFT phase wheel"></iframe>
+<iframe data-qm-embed src="../animations/qft-phases.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="QFT phase wheel"></iframe>
 
 **Check Your Understanding:** (1) Why is the normalization for 3 qubits $1/\sqrt8$? (2) What phases appear for $F_4|0\rangle$? Answers: eight amplitudes have probability $1/8$ each; all four phase factors are 1.
 
@@ -152,7 +152,7 @@ This follows from $|1-e^{i\theta}|=2|\sin(\theta/2)|$, obtained by squaring the 
 
 **What to observe:** Select an exact phase and then a non-exact phase. Increase counting qubits; watch the grid become finer and the peak move. Use Sample to simulate measurement.
 
-<iframe src="../animations/phase-estimation.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Phase estimation probability explorer"></iframe>
+<iframe data-qm-embed src="../animations/phase-estimation.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Phase estimation probability explorer"></iframe>
 
 **Important:** Implementing the controlled powers efficiently is part of the problem. Merely assuming that $U^{2^j}$ is easy would not establish an efficient algorithm.
 
@@ -180,7 +180,7 @@ Measurement yields $01$ with probability $3/4$, or $10$ with probability $1/4$. 
 
 **What to observe:** Change the eigenvector weights and see the two phase peaks change. Both example phases are exactly representable.
 
-<iframe src="../animations/eigenphase-mixture.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Phase estimation without an eigenvector"></iframe>
+<iframe data-qm-embed src="../animations/eigenphase-mixture.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Phase estimation without an eigenvector"></iframe>
 
 **Check Your Understanding:** (1) If $\alpha_1=1,\alpha_2=0$, which phase can be sampled? (2) With weights 0.2 and 0.8, which phase is more likely? Answers: the first phase; the second phase.
 
@@ -214,7 +214,7 @@ The question now is where to get a permutation whose cycle length helps factor a
 
 **What to observe:** Step through the four-element cycle, and change its length. Observe how the possible phases divide a complete turn.
 
-<iframe src="../animations/permutation-cycle.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Permutation and eigenphase cycle"></iframe>
+<iframe data-qm-embed src="../animations/permutation-cycle.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Permutation and eigenphase cycle"></iframe>
 
 **Check Your Understanding:** (1) Why is a map that sends both 1 and 2 to 5 not a permutation? (2) What are the possible phases for a cycle of length 3? Answers: it loses the identity of the input; $0,1/3,2/3$.
 
@@ -240,7 +240,7 @@ The set of residues coprime to $M$ is called $\mathbb Z_M^*$. The star means tha
 
 **What to observe:** Change the modulus and multiplier. Watch the products and see which choices have an inverse. Try 3 and 2 modulo 10.
 
-<iframe src="../animations/modular-inverses.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Modular arithmetic and inverse explorer"></iframe>
+<iframe data-qm-embed src="../animations/modular-inverses.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Modular arithmetic and inverse explorer"></iframe>
 
 **Euler's totient function.** How many residues are coprime to $M$? We write $\phi(M)=|\mathbb Z_M^*|$. When $M=pq$ for distinct primes $p,q$, count numbers from 1 through $pq$ (the last, $pq$, will be excluded). There are $q$ multiples of $p$, $p$ multiples of $q$, and one multiple of both ($pq$). Subtract the two sets and add back their shared element once:
 
@@ -300,7 +300,7 @@ The original message is recovered. The four squarings and three combining multip
 
 **What to observe:** Step through key generation, encryption, repeated squaring and recovery. Change the small primes, exponent or message.
 
-<iframe src="../animations/rsa-toy.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="RSA key, encryption and decryption walkthrough"></iframe>
+<iframe data-qm-embed src="../animations/rsa-toy.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="RSA key, encryption and decryption walkthrough"></iframe>
 
 **Common mistake:** $d$ is not $1/e$ as a real fraction, and $3d\equiv1$ must be checked modulo 40 here, not 55.
 
@@ -369,7 +369,7 @@ The earlier QFT used addition mod $T$ (an additive group). Shor also needs multi
 
 **What to observe:** Move around the clock one step at a time. Change the starting value, number of steps, or modulus, including negative shifts.
 
-<iframe src="../animations/modular-clock.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="15-position modular clock"></iframe>
+<iframe data-qm-embed src="../animations/modular-clock.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="15-position modular clock"></iframe>
 
 **Check Your Understanding:** (1) What is $19\bmod15$? (2) What is $-2\bmod15$? Answers: 4; 13.
 
@@ -405,7 +405,7 @@ Check: $36\cdot15=540$, $7\cdot77=539$, $540-539=1$. We have expressed 1 as an i
 
 **What to observe:** Step through the changing pairs, quotients, and remainders; then see how the coefficient updates produce a Bézout identity.
 
-<iframe src="../animations/euclidean-algorithm.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Euclid and extended Euclid"></iframe>
+<iframe data-qm-embed src="../animations/euclidean-algorithm.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Euclid and extended Euclid"></iframe>
 
 **Check Your Understanding:** (1) Find $\gcd(48,15)$. (2) Check that $2\cdot5-3\cdot3=1$. Why does this show 5 and 3 are coprime? Answers: 3; any common divisor must divide the linear combination 1, hence it can only be 1.
 
@@ -479,7 +479,7 @@ on valid residues when $A$ is coprime to $M$. The first register stays unchanged
 
 **What to observe:** Set base 2, exponent 13, modulus 21. Follow the binary bits, repeated squares, and chosen products; compare with the naive operation count.
 
-<iframe src="../animations/repeated-squaring.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Fast modular exponentiation"></iframe>
+<iframe data-qm-embed src="../animations/repeated-squaring.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Fast modular exponentiation"></iframe>
 
 **Check Your Understanding:** (1) Which powers are needed for exponent 11? (2) Compute $3^5\bmod7$ by repeated squaring. Answers: 8, 2, 1; $3^2\equiv2$, $3^4\equiv4$, $3^5\equiv12\equiv5$.
 
@@ -533,7 +533,7 @@ The order depends on both the base $A$ and modulus $M$. For $A=3,M=10$, the powe
 
 **What to observe:** Choose M=15, A=7 and see the cycle return to 1 at step 4. Try A=4 or M=21, A=2. Non-coprime choices explain why the method requires an inverse.
 
-<iframe src="../animations/order-cycles.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Multiplication cycles and orders"></iframe>
+<iframe data-qm-embed src="../animations/order-cycles.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Multiplication cycles and orders"></iframe>
 
 **Check Your Understanding:** (1) Find the order of 11 mod 15. (2) If an element has order 6, can its 15th power be 1? Answers: 2; no, because 15 is not a multiple of 6.
 
@@ -569,7 +569,7 @@ The lecturer states that a random base has a reasonable chance of satisfying the
 
 **What to observe:** Try the successful 15,7 example, then A=14, A=6, and 21,4. See the exact point each branch succeeds or requires a retry. The demo finds small orders classically only to illustrate the reduction.
 
-<iframe src="../animations/factor-from-order.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Factor an integer using its order"></iframe>
+<iframe data-qm-embed src="../animations/factor-from-order.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Factor an integer using its order"></iframe>
 
 **Check Your Understanding:** (1) What are the two failure conditions after computing an order? (2) For $M=15,A=4$ and $s=2$, find the factors. Answers: odd order or half-power equal to -1; $r=4$, gcds 3 and 5.
 
@@ -640,7 +640,7 @@ The lecture compares this to Simon's hidden-pattern problem. In Simon's problem 
 
 **What to observe:** Watch colored function values appear in a row. Try to guess the smallest repeating block; reveal it and compare points separated by one period.
 
-<iframe src="../animations/period-finding.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Hidden period pattern explorer"></iframe>
+<iframe data-qm-embed src="../animations/period-finding.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Hidden period pattern explorer"></iframe>
 
 **Check Your Understanding:** (1) If $f(x)=2^x\bmod21$, what is $f(8)$? (2) Why is period 12 not the fundamental period? Answers: 4; 6 is the smallest positive repeat.
 
@@ -742,7 +742,7 @@ Check $8\bmod3=2$ and $8\bmod5=3$. The CRT is also why RSA decrypts even for mes
 
 **What to observe:** Choose the two target remainders and see the unique matching position. Try mixed sign patterns to recover 4 and 11 modulo 15.
 
-<iframe src="../animations/chinese-remainder.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Chinese remainder theorem and square roots"></iframe>
+<iframe data-qm-embed src="../animations/chinese-remainder.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="Chinese remainder theorem and square roots"></iframe>
 
 **Check Your Understanding:** (1) Which residue gives +1 modulo 3 and -1 modulo 5? (2) How many square roots of 1 are there modulo the product of three distinct odd primes? Answers: 4; 8.
 
@@ -800,7 +800,7 @@ Each eigenphase has weight $1/s$. QPE on $|1\rangle$ can therefore sample an est
 
 **What to observe:** Choose cycle length s and counting width t. The simulator computes the phase mixture for |1⟩; notice exact peaks for s=4 and approximate peaks for s=6. This is a conceptual preview, not a full scalable factoring implementation.
 
-<iframe src="../animations/order-phase-bridge.html" width="100%" height="840" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="From a cycle length to phase-estimation peaks"></iframe>
+<iframe data-qm-embed src="../animations/order-phase-bridge.html?embed=1" width="100%" height="120" style="border: 1px solid #d5e2ea; border-radius: 10px;" loading="lazy" title="From a cycle length to phase-estimation peaks"></iframe>
 
 **The big picture:** the quantum machine does not need to try every possible factor. Classical mathematics converts factoring to order finding; modular multiplication gives a reversible operation; the cycle length determines its eigenphases; phase estimation exposes those phases; classical GCD then extracts a factor. The complete scalable order recovery is the remaining step beyond this recording.
 

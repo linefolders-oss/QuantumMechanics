@@ -59,7 +59,7 @@ For instance $\omega^{35}=\omega^{4\cdot8+3}=\omega^3$. It is important that thi
 
 [Open roots-of-unity animation](../animations/roots-of-unity.html). Change $N$ and the step number; observe how the arrow rotates and wraps back to 1.
 
-<iframe src="../animations/roots-of-unity.html" width="100%" height="680" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/roots-of-unity.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 ### 2.3 The key sum: why waves cancel
 
@@ -103,7 +103,7 @@ A concrete future factoring connection from the handwritten slides: $7^x\bmod15$
 
 [Explore hidden periodic groups](../animations/periodic-groups.html). Adjust the hidden period and see the same colors repeat; use the reveal button to compare your guess.
 
-<iframe src="../animations/periodic-groups.html" width="100%" height="680" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/periodic-groups.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** Why does a period of 4 not mean the function has four qubits? Which indices match 2 for period 4 and $N=16$? Answers: the period is spacing, unrelated to register size; 2, 6, 10, 14.
 
@@ -159,7 +159,7 @@ Each outcome has probability $1/4$. For inverse, take the inner product of row $
 
 **Interactive:** [Fourier matrix and column multiplication](../animations/fourier-matrix.html). Select $N$ and input $x$; advance through rows to see exponent reduction, the selected column and the actual probability.
 
-<iframe src="../animations/fourier-matrix.html" width="100%" height="760" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/fourier-matrix.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 #### Not the same as applying Hadamard to every qubit
 
@@ -238,7 +238,7 @@ For even $\gamma$ this is 0; for odd $\gamma$ it is $(1-(-1))/4=1/2$. The result
 
 [Explore spikes, waves and interference](../animations/spikes-and-waves.html). Select a basis state, two spikes with either sign, or a pure wave. Step through the output indices and inspect every nonzero contribution to each amplitude. Watch the arrows add before their squared magnitude becomes a probability.
 
-<iframe src="../animations/spikes-and-waves.html" width="100%" height="790" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/spikes-and-waves.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** Why do $F_8|0\rangle$ and $F_8|3\rangle$ look the same in a probability plot? What outputs survive for the minus input? Answers: phases differ, magnitudes do not; 1,3,5,7.
 
@@ -294,7 +294,7 @@ Since $|\omega^{\gamma k}|^2=1$, the output probabilities are unchanged. For the
 
 [Explore period-to-frequency spacing](../animations/period-to-frequency.html). Change $N$, period $r$, and offset; advance through output indices and compare input/output peaks and complex amplitudes.
 
-<iframe src="../animations/period-to-frequency.html" width="100%" height="790" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/period-to-frequency.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** If $N=16,r=2$, what output labels survive? Does shifting by 3 change these labels? Answers: 0 and 8; no, only phases change.
 
@@ -320,7 +320,7 @@ Example: control 1 and target $|+\rangle$ gives $CR_2(|1\rangle|+\rangle)=(|10\r
 
 [Open controlled phase gate animation](../animations/controlled-phase.html). Toggle the control bit, target basis/superposition, and $k$; watch only the affected amplitude rotate.
 
-<iframe src="../animations/controlled-phase.html" width="100%" height="680" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/controlled-phase.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** What angle does $R_3$ rotate by? Which amplitude of a general two-qubit state changes under $CR_3$? Answers: 45°; only $|11\rangle$.
 
@@ -375,7 +375,7 @@ To obtain the exponential, substitute $\omega=e^{2\pi i/2^n}$ into $\omega^{2^{n
 
 [Explore QFT tensor factorization](../animations/tensor-factorization.html). Select $x$ and an output index; see which term each qubit contributes and how their product equals the full matrix entry.
 
-<iframe src="../animations/tensor-factorization.html" width="100%" height="740" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/tensor-factorization.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** For $x=3$ and $\gamma=010_2=2$, what phase is selected? How many terms appear in 4 two-term factors? Answers: $\omega^6=-i$ for $N=8$; $2^4=16$.
 
@@ -455,7 +455,7 @@ The recursive pattern is $F_{16}$ = four initial gates + $F_8$ on the other thre
 
 [Run the QFT circuit gate by gate](../animations/qft-circuit.html). Choose 2, 3 or 4 qubits and a basis input. Watch the active gate, current wire state, phase contributions and probabilities. The simulator uses a full small state vector, so it can also demonstrate the inverse and verify the final bit order.
 
-<iframe src="../animations/qft-circuit.html" width="100%" height="850" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/qft-circuit.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** What controls the $R_3$ gate on $x_2$? Why process $x_2$ before $x_0$? How many gates for $F_{16}$? Answers: $x_0$; the lower wires must still carry their original input bits for the basis-state derivation; 10.
 
@@ -542,7 +542,7 @@ We moved the scalar into the amplitude of the control branch. The target remains
 
 [Open generalized phase kickback](../animations/phase-kickback.html). Adjust $\phi$ or choose a power of $U$; watch the control's phase and target's unchanged state.
 
-<iframe src="../animations/phase-kickback.html" width="100%" height="690" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/phase-kickback.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** Why can $U$ not have eigenvalue 2? Why use a control? Answers: a unitary preserves norm; the two control branches create a measurable relative phase.
 
@@ -630,7 +630,7 @@ For $\phi=1/8$, compute $P(0)=(1+\cos(\pi/4))/2=(1+1/\sqrt2)/2\approx0.8536$. In
 
 [Run the one-bit phase estimation experiment](../animations/one-bit-phase-estimation.html). Adjust the phase, step through $H\to CU\to H$, then sample repeated shots. Compare the theoretical and observed probabilities.
 
-<iframe src="../animations/one-bit-phase-estimation.html" width="100%" height="790" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/one-bit-phase-estimation.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** What happens if $\phi=1/2$? Why do 1/4 and 3/4 give the same counts? Answers: output 1 deterministically; cosine-squared is symmetric about 1/2.
 
@@ -656,7 +656,7 @@ This is again the geometric sum. If $\phi=y/M$, every term is 1 and $a_y=1$. Oth
 
 [Preview multi-qubit QPE](../animations/qpe-preview.html). Compare an exact binary phase with a non-exact one. Observe the flat input probabilities and the concentrated inverse-QFT output. This is a conceptual ideal simulator; it does not implement Shor's modular arithmetic or real hardware noise.
 
-<iframe src="../animations/qpe-preview.html" width="100%" height="790" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/qpe-preview.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Why teach these algorithms?** The professor relates period finding to factoring and the impact on cryptography. Shor's algorithm targets factoring (and related discrete-log problems) on a sufficiently capable fault-tolerant quantum computer. Post-quantum cryptography designs cryptosystems to resist quantum attacks; it does not mean every encryption system is broken. Quantum search (e.g., Grover's algorithm) is a distinct algorithmic use of interference; it is not generally a direct application of QFT. QPE itself also estimates eigenphases in suitable simulation problems. These clarifications distinguish the lecture's broad motivation from precise algorithmic claims.
 

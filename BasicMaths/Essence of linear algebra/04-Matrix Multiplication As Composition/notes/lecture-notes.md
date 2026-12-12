@@ -140,11 +140,11 @@ These matrices and arrow movements are the ones shown in the supplied video.
 
 <p><strong>Interactive:</strong> Open interactive animation 01 — Rotation followed by shear</p>
 
-<iframe
- src="../animations/animation-01.html"
+<iframe data-qm-embed
+ src="../animations/animation-01.html?embed=1"
  title="Open interactive animation 01 — Rotation followed by shear"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -328,11 +328,11 @@ $$
 
 <p><strong>Interactive:</strong> Open interactive animation 02 — Follow both basis arrows through M₁ and M₂</p>
 
-<iframe
- src="../animations/animation-02.html"
+<iframe data-qm-embed
+ src="../animations/animation-02.html?embed=1"
  title="Open interactive animation 02 — Follow both basis arrows through M₁ and M₂"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -529,11 +529,11 @@ Because the final basis arrows are different, the overall transformations are di
 
 <p><strong>Interactive:</strong> Open interactive animation 03 — Swap the order and compare the results</p>
 
-<iframe
- src="../animations/animation-03.html"
+<iframe data-qm-embed
+ src="../animations/animation-03.html?embed=1"
  title="Open interactive animation 03 — Swap the order and compare the results"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -620,11 +620,11 @@ Both expressions say exactly the same thing: **C → B → A**. Nothing moved or
 
 <p><strong>Interactive:</strong> Open interactive animation 04 — Three transformations and associativity</p>
 
-<iframe
- src="../animations/animation-04.html"
+<iframe data-qm-embed
+ src="../animations/animation-04.html?embed=1"
  title="Open interactive animation 04 — Three transformations and associativity"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>

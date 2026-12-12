@@ -1,12 +1,15 @@
 /**
- * Embedded lesson pages (?embed=1): measure [data-qm-embed-root] height only.
+ * Workspace embed child: layout height of [data-qm-embed-root] → parent postMessage.
+ * Standalone: inactive unless ?embed=1 or running inside an iframe.
  */
 (function () {
   "use strict";
 
-  var SLACK = 20;
+  var MESSAGE_TYPE = "qm-embed-height";
   var params = new URLSearchParams(location.search);
-  if (params.get("embed") !== "1" && window.self === window.top) {
+  var inFrame = window.self !== window.top;
+
+  if (params.get("embed") !== "1" && !inFrame) {
     return;
   }
 
@@ -17,6 +20,7 @@
     currentScript && currentScript.src
       ? currentScript.src.replace(/\/[^/]+$/, "/")
       : "";
+
   if (embedBase) {
     var link = document.createElement("link");
     link.rel = "stylesheet";
@@ -37,60 +41,67 @@
     );
   }
 
-  function measure() {
+  /** Layout height including body padding; independent of iframe assigned height. */
+  function measureHeight() {
     var body = document.body;
     var root = findRoot();
-    var bs = getComputedStyle(body);
-    var padB = parseFloat(bs.paddingBottom) || 0;
-    var padT = parseFloat(bs.paddingTop) || 0;
-
-    if (root === body) {
-      var end = padT;
-      for (var i = 0; i < body.children.length; i++) {
-        var el = body.children[i];
-        if (el.tagName === "SCRIPT" || el.tagName === "LINK") continue;
-        if (getComputedStyle(el).display === "none") continue;
-        var bottom =
-          el.offsetTop + el.offsetHeight + (parseFloat(getComputedStyle(el).marginBottom) || 0);
-        if (bottom > end) end = bottom;
-      }
-      return Math.ceil(end + padB + SLACK);
+    if (!body || !root) {
+      return 0;
     }
 
-    var rs = getComputedStyle(root);
-    var mb = parseFloat(rs.marginBottom) || 0;
-    return Math.ceil(root.offsetTop + root.offsetHeight + mb + padB + SLACK);
+    if (root === body) {
+      return Math.ceil(body.getBoundingClientRect().height);
+    }
+
+    var bodyStyle = getComputedStyle(body);
+    var rootStyle = getComputedStyle(root);
+    var paddingBottom = parseFloat(bodyStyle.paddingBottom) || 0;
+    var marginBottom = parseFloat(rootStyle.marginBottom) || 0;
+
+    var fromRoot =
+      root.offsetTop + root.offsetHeight + marginBottom + paddingBottom;
+    var height = Math.ceil(fromRoot);
+    var bodyBox = Math.ceil(body.getBoundingClientRect().height);
+    if (bodyBox > height && bodyBox - height <= 8) {
+      height = bodyBox;
+    }
+    return height;
   }
 
-  var last = 0;
-  var raf = 0;
+  var lastSent = -1;
+  var rafId = 0;
 
   function publish() {
-    if (raf) return;
-    raf = requestAnimationFrame(function () {
-      raf = 0;
-      var h = measure();
-      if (h < 1 || Math.abs(h - last) < 2) return;
-      last = h;
-
-      try {
-        var frame = window.frameElement;
-        if (frame) {
-          frame.style.height = h + "px";
-          frame.setAttribute("height", String(h));
-        }
-      } catch (e) {}
+    if (rafId) {
+      return;
+    }
+    rafId = requestAnimationFrame(function () {
+      rafId = 0;
+      var height = measureHeight();
+      if (height < 1 || height === lastSent) {
+        return;
+      }
+      lastSent = height;
 
       try {
         parent.postMessage(
-          { type: "qm-embed-height", id: embedId, height: h },
+          { type: MESSAGE_TYPE, id: embedId, height: height },
           "*"
         );
-      } catch (e) {}
+      } catch (ignore) {}
     });
   }
 
   window.qmEmbedNotify = publish;
+
+  function wireImages(root) {
+    var images = root.querySelectorAll("img");
+    for (var i = 0; i < images.length; i++) {
+      if (!images[i].complete) {
+        images[i].addEventListener("load", publish, { once: true });
+      }
+    }
+  }
 
   function wire() {
     var root = findRoot();
@@ -99,8 +110,14 @@
     }
     window.addEventListener("resize", publish);
     window.addEventListener("load", publish);
+    wireImages(root);
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(publish).catch(function () {});
+    }
+
     publish();
-    setTimeout(publish, 300);
+    setTimeout(publish, 200);
   }
 
   if (document.readyState === "loading") {

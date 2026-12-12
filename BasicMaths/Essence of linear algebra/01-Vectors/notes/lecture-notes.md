@@ -252,11 +252,11 @@ The last two rows are extra examples to reinforce the rule. A coordinate can be 
 
 <p><strong>Interactive:</strong> Open Animation 01 — Coordinates as walking instructions</p>
 
-<iframe
- src="../animations/animation-01.html"
+<iframe data-qm-embed
+ src="../animations/animation-01.html?embed=1"
  title="Animation 01 — Coordinates as walking instructions"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -479,11 +479,11 @@ The result means 2 right, 2 down.
 
 <p><strong>Interactive:</strong> Open Animation 02 — Tip-to-tail vector addition</p>
 
-<iframe
- src="../animations/animation-02.html"
+<iframe data-qm-embed
+ src="../animations/animation-02.html?embed=1"
  title="Animation 02 — Tip-to-tail vector addition"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -639,11 +639,11 @@ This rule means: **multiply every component by the same number**.
 
 <p><strong>Interactive:</strong> Open Animation 03 — Scalar multiplication</p>
 
-<iframe
- src="../animations/animation-03.html"
+<iframe data-qm-embed
+ src="../animations/animation-03.html?embed=1"
  title="Animation 03 — Scalar multiplication"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>

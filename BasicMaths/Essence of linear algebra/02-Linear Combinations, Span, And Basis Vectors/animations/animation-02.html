@@ -25,4 +25,5 @@ function stop(){clearInterval(timer);timer=null}
 $('a').oninput=redraw;$('b').oninput=redraw;$('mode').onchange=()=>{stop();$('a').value=1;$('b').value=1;redraw()};
 function step(){let v=+$('b').value+.25;if(v>3)v=-3;$('b').value=v;redraw()}
 $('play').onclick=()=>{stop();$('b').value=-3;redraw();timer=setInterval(step,350)};$('pause').onclick=stop;$('step').onclick=()=>{stop();step()};$('reset').onclick=()=>{stop();$('mode').value='plane';$('a').value=1;$('b').value=1;redraw()};redraw();
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

@@ -1,29 +1,36 @@
-# Markdown HTML embed sizing
+# Workspace HTML embed sizing (unified)
 
-Workspace-owned lesson pages use `?embed=1` in iframe `src` values plus shared scripts in this folder.
+All Markdown iframe embeds of local HTML use this folder only.
 
-## Files
+## Architecture
 
-- `qm-embed-child.js` — included by embedded HTML; measures `[data-qm-embed-root]`, `main`, or visible `body` children (not `documentElement.scrollHeight` alone, so height can shrink when the iframe was previously taller).
-- `qm-embed-host.js` — included once per Markdown file that contains embeds; applies `postMessage` height updates to `iframe[data-qm-embed]`.
-- `qm-embed.css` — compact layout when embedded (hides `body > header` title blocks and `[data-qm-embed-chrome]`).
-- `patch-workspace-embeds.py` — updates Markdown iframes and injects the child script into referenced HTML.
+| Piece | File | Role |
+|-------|------|------|
+| Child | `qm-embed-child.js` | In each embedded `.html`: `is-embed`, load `qm-embed.css`, measure `[data-qm-embed-root]`, `postMessage` height |
+| Host | `qm-embed-host.js` | Once in `.crossnote/head.html`: resize matching iframes |
+| Styles | `qm-embed.css` | Hide `data-qm-embed-chrome`, embed padding |
 
-## Preview limitations
+Markdown: `<iframe data-qm-embed src="path/to/page.html?embed=1" height="120">` — `120` is bootstrap until the child measures.
 
-Automatic sizing needs at least one of:
+Markup:
 
-1. Parent page runs `qm-embed-host.js` (many `file://` Markdown previews block scripts).
-2. Same-origin `window.frameElement` from inside the iframe (works in some viewers, not all).
+- Wrap visible embed UI in `data-qm-embed-root`.
+- Mark duplicate titles with `data-qm-embed-chrome`.
 
-If neither runs, the iframe stays at `height="120"` until you open the HTML directly or use a preview that allows the host script. A fixed `height` does **not** track zoom, layout changes, or dynamic content.
+Dynamic layout (quiz, tabs): `if (window.qmEmbedNotify) window.qmEmbedNotify();`
 
 ## Maintenance
-
-After adding new iframe embeds, run:
 
 ```bash
 python embed/patch-workspace-embeds.py
 ```
 
-Optional: mark duplicate titles with `data-qm-embed-chrome` and wrap measurable content in `data-qm-embed-root`.
+Re-applies bootstrap heights, strips per-file host scripts, normalizes child script tags on all iframe targets.
+
+## MPE
+
+Requires `markdown-preview-enhanced.enableScriptExecution` and `.crossnote/head.html` loading `embed/qm-embed-host.js`.
+
+## Test fixture
+
+`embed/mpe-fixture.html` + `node embed/test-embed-sizing.cjs` (simulates parent/child; not a substitute for MPE).

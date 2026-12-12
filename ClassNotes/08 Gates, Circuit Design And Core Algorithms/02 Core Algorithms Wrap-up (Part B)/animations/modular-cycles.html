@@ -31,4 +31,5 @@ $('next').onclick=next;$('prev').onclick=()=>{stop();stage--;show()};$('reset').
 
 function build(){let {m,a,s}=modCase(),cs=cycles(a,m,$('domain').value==='all'),out=[['The permutation',math(`U |y⟩ = |${a}y mod ${m}⟩; gcd(${a}, ${m}) = 1`)+table(['Input y','Output Ay mod M'],cs.flat().sort((x,y)=>x-y).map(y=>[y,a*y%m]))]];for(let j=0;j<=s;j++){out.push([`Apply the shift ${j} time(s)`,cs.map(c=>tiles([...c,c[0]],j===c.length?c.length:j%c.length)).join('')+msg('Highlighted nodes show the motion from the first node of each cycle.')+math(`Unit order s = ${s}; cycle lengths: ${cs.map(c=>c.length).join(', ')}`)])}return out}
 
- document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script></body></html>
+ document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

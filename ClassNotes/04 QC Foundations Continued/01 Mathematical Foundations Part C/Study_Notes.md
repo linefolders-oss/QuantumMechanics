@@ -642,7 +642,7 @@ For $n=2$, $2^n=2n=4$ — the counts match. From **$n=3$ onward**, $2^n$ pulls a
 **Interactive demo — Dimensions Multiply.** Use the slider or **Animate growth** to see how $2n$ and $2^n$ diverge. [Open in a full browser tab](assets/10_dimensions_multiply.html) if the embed is cramped.
 
 <div class="demo-frame">
-<iframe src="assets/10_dimensions_multiply.html" title="Dimensions Multiply interactive demo" width="100%" height="960" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/10_dimensions_multiply.html?embed=1" title="Dimensions Multiply interactive demo" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 | $n$ qubits | Numbers if each qubit is listed on its own ($2n$) | Amplitudes for a general joint state ($2^n$) |
@@ -663,7 +663,7 @@ Some states (like $\lvert+\rangle^{\otimes n}$ in §9) have short formulas even 
 **Interactive quiz.** Each qubit has $\lvert 0\rangle$ and $\lvert 1\rangle$; pick an answer for each question, then **Check answers**. [Open in a full browser tab](assets/10_four_qubit_quiz.html) if the embed is cramped.
 
 <div class="demo-frame">
-<iframe src="assets/10_four_qubit_quiz.html" title="4-Qubit Knowledge Check" width="100%" height="1180" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/10_four_qubit_quiz.html?embed=1" title="4-Qubit Knowledge Check" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 ## 11. Product states and entanglement
@@ -2010,7 +2010,7 @@ $$
 **Interactive quiz.** [Open in a full browser tab](assets/14_pauli_x_quiz.html) if the embed is cramped.
 
 <div class="demo-frame">
-<iframe src="assets/14_pauli_x_quiz.html" title="Pauli-X Gate Quiz — Two Qubits" width="100%" height="920" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/14_pauli_x_quiz.html?embed=1" title="Pauli-X Gate Quiz — Two Qubits" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 **The most important thing to remember**
@@ -2550,7 +2550,7 @@ Sum → same $\operatorname{CNOT}$ matrix as §4.
 **Interactive quiz.** [Open in a full browser tab](assets/17_cnot_quiz.html) if the embed is cramped.
 
 <div class="demo-frame">
-<iframe src="assets/17_cnot_quiz.html" title="CNOT — Test Your Understanding" width="100%" height="920" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/17_cnot_quiz.html?embed=1" title="CNOT — Test Your Understanding" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 ### Final takeaway
@@ -3084,7 +3084,7 @@ Choose the result of measuring the first qubit:
 **Interactive.** [Open in a full browser tab](assets/19_partial_measurement_try.html) if the embed is cramped.
 
 <div class="demo-frame">
-<iframe src="assets/19_partial_measurement_try.html" title="Partial measurement — try it" width="100%" height="480" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/19_partial_measurement_try.html?embed=1" title="Partial measurement — try it" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 #### 6. Key takeaway
@@ -3364,7 +3364,7 @@ $$
 **[Open visualization in a full tab](assets/19_projectors_viz.html)** if the embed is cramped.
 
 <div class="demo-frame">
-<iframe src="assets/19_projectors_viz.html" title="Visualize P₀⊗I and P₁⊗I" width="100%" height="320" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/19_projectors_viz.html?embed=1" title="Visualize P₀⊗I and P₁⊗I" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 #### 6. One important distinction
@@ -3524,7 +3524,7 @@ Probability of this outcome: 50%
 [Open in a full browser tab](assets/19_entanglement_partial.html) if the embed is cramped.
 
 <div class="demo-frame">
-<iframe src="assets/19_entanglement_partial.html" title="Bell state partial measurement outcomes" width="100%" height="520" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/19_entanglement_partial.html?embed=1" title="Bell state partial measurement outcomes" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 #### 3. Compare the two possible outcomes
@@ -3905,7 +3905,7 @@ So the two qubits still give matching results!
 [Open Z vs X comparison](assets/20_bell_z_x_basis.html) in a full tab if the embed is cramped.
 
 <div class="demo-frame">
-<iframe src="assets/20_bell_z_x_basis.html" title="Bell correlations in Z and X basis" width="100%" height="380" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/20_bell_z_x_basis.html?embed=1" title="Bell correlations in Z and X basis" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 ![Comparison of Bell measurement outcomes. Z basis gives 00 or 11 with equal probability. X basis gives plus-plus or minus-minus with equal probability.](assets/10_bell_correlations.png)
@@ -4041,7 +4041,7 @@ Two real eigendirections for reflection in the $x$-axis: $\lambda_1=1$, $\lambda
 **Interactive:** drag the input point — blue is $\mathbf v$, orange is $A\mathbf v$. [Open in a full tab](assets/22_eigen_geom.html) if the embed is cramped.
 
 <div class="demo-frame">
-<iframe src="assets/22_eigen_geom.html" title="Eigenvectors — reflection demo" width="100%" height="520" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/22_eigen_geom.html?embed=1" title="Eigenvectors — reflection demo" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 The important thing to notice is that an eigenvector must remain on the **same line through the origin**.
@@ -4366,7 +4366,7 @@ $$
 The Hadamard basis is the eigenvector basis of the $X$ gate.
 
 <div class="demo-frame">
-<iframe src="assets/22_pauli_eigen.html" title="Pauli Z and X eigenvectors" width="100%" height="340" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/22_pauli_eigen.html?embed=1" title="Pauli Z and X eigenvectors" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 ### 6. How are eigenvectors connected to quantum measurement?
@@ -4417,7 +4417,7 @@ One subtle point: The eigenvalue is the measurement result for the observable, n
 **Interactive quiz.** [Open in a full browser tab](assets/22_eigen_quiz.html) if the embed is cramped.
 
 <div class="demo-frame">
-<iframe src="assets/22_eigen_quiz.html" title="Eigenvalues and eigenvectors quiz" width="100%" height="920" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/22_eigen_quiz.html?embed=1" title="Eigenvalues and eigenvectors quiz" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 
 The one thing to remember from this lecture:

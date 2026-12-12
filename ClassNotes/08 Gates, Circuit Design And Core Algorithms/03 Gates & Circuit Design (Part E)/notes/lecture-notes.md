@@ -113,7 +113,7 @@ A density matrix $\rho$ is a way to describe pure states and statistical mixture
 
 [Open interactive Pauli error and probability explorer](../animations/pauli-errors.html). Change the input angle, error type and error rate. Observe the original and transformed Bloch vectors and measurement probabilities.
 
-<iframe src="../animations/pauli-errors.html" width="100%" height="780" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/pauli-errors.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 ### 3.1.2 Why a Z fault can be invisible — and then become visible
 
@@ -135,7 +135,7 @@ Why? Hadamard converts phase differences into amplitude differences through inte
 
 [Open H–Z–H phase-error animation](../animations/hidden-phase-error.html). Switch the fault position and advance gate by gate.
 
-<iframe src="../animations/hidden-phase-error.html" width="100%" height="650" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/hidden-phase-error.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 ### 3.1.3 Where do faults occur? Counting independent locations
 
@@ -164,7 +164,7 @@ For instance, at 1024 total shots, suppose `00` appears 480 times, `01` 32, `10`
 
 [Open noisy Bell circuit simulator](../animations/noisy-bell.html). See where errors are injected, a sample trajectory, and how the counts accumulate. Try 0%, 2% and 5%.
 
-<iframe src="../animations/noisy-bell.html" width="100%" height="790" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/noisy-bell.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** (1) At $p=0.05$, what is $P(Y)$? (2) Why is $P(\text{no fault})$ different from output fidelity? (3) How many fault locations are in H followed by two CNOTs? Answers: $0.05/3\approx1.667\%$; faults can cancel or not affect counts; five.
 
@@ -194,7 +194,7 @@ Use the union of the outcome labels, putting zero for missing outcomes; never al
 
 [Open Hellinger geometry explorer](../animations/hellinger-fidelity.html). Adjust two binary distributions to see the unit arrows and their angle, and switch to the Bell example to calculate each term.
 
-<iframe src="../animations/hellinger-fidelity.html" width="100%" height="750" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/hellinger-fidelity.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** (1) Why use square-root probabilities? (2) If $p=(1,0)$ and $q=(0.8,0.2)$, what is $F_H$? (3) Can identical counts hide a phase error? Answers: unit length; $(\sqrt{0.8})^2=0.8$; yes.
 
@@ -231,7 +231,7 @@ because the exponents have the same parity. Thus $CZ_t=Z_cZ_tC$. Z on the contro
 
 [Open CNOT error propagation](../animations/cnot-propagation.html). Select X, Y or Z on the control or target and observe the two equivalent circuits on a basis input.
 
-<iframe src="../animations/cnot-propagation.html" width="100%" height="660" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/cnot-propagation.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 ### 3.3.1 How to interpret the capstone's error-rate sweep
 
@@ -274,7 +274,7 @@ For $N$ classical bits (even N), prepare $N/2$ shared Bell pairs, then send $N/2
 
 [Open superdense coding circuit](../animations/superdense-coding.html). Choose a message, track Bell preparation, encoding, transmission and decoding; inspect the state at each stage.
 
-<iframe src="../animations/superdense-coding.html" width="100%" height="750" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/superdense-coding.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** (1) What operation encodes 10? (2) Why can't Bob decode before receiving A? (3) For 12 bits, how many qubits must Alice send today? Answers: Z on A; Bob's reduced state is identical for all four messages; 6, with 6 pre-shared pairs.
 
@@ -358,7 +358,7 @@ For $c\in[-1,1]$, the derivative in c is $3/4-3c^2/2$, zero at $\pm1/\sqrt2$. Co
 
 [Open CHSH game and angle explorer](../animations/chsh-game.html). Try classical strategies and vary the quantum angle. Inspect the four outcome probabilities, play random rounds and compare the win-rate curve.
 
-<iframe src="../animations/chsh-game.html" width="100%" height="860" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/chsh-game.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** (1) Why can't a classical deterministic strategy win all four cases? (2) At $\theta=0$, what is W? (3) What does $R_Y(-2\phi)$ do before measurement? Answers: XOR contradiction; 0.75; rotates the chosen basis to the computational basis.
 
@@ -374,7 +374,7 @@ Imagine four compass needles aligned in the same direction. If all four point up
 
 [Open compass-chain magnetisation](../animations/compass-chain.html). Click individual needles to flip them or vary the orientation and see the average vertical component. This is explicitly a classical analogy.
 
-<iframe src="../animations/compass-chain.html" width="100%" height="660" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/compass-chain.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 Why simulate? Magnets, superconductors, molecules and materials contain many interacting quantum constituents. A classical computer storing a general pure state of n two-level systems needs $2^n$ complex amplitudes (not n amplitudes). For 3 spins there are eight basis configurations; for 4 there are sixteen. Each extra spin doubles the count.
 
@@ -443,7 +443,7 @@ At $\theta=\pi$, $R_X(\pi)=-iX$, physically the same action as X up to global ph
 
 [Open sideways field / RX rotation](../animations/rx-field.html). Change the rotation angle, watch the arrow rotate in the yz plane, and check the half-angle probability calculation.
 
-<iframe src="../animations/rx-field.html" width="100%" height="700" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/rx-field.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 ### 3.7.3 The Hamiltonian: energy written as an operator
 
@@ -507,7 +507,7 @@ The middle bond cannot run in round 1 because q1 and q2 are both occupied. All t
 
 [Open spin-chain layer scheduling](../animations/spin-bond-layers.html). Change chain size and topology. Step through the matching of disjoint bonds, then the field kick, and see the logical gate count.
 
-<iframe src="../animations/spin-bond-layers.html" width="100%" height="720" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/spin-bond-layers.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Hardware connection:** Each bond requires a two-qubit operation. Physical chips have a limited coupling graph, not arbitrary all-to-all gates. A compiler maps logical wires to physical qubits; if the required pair is not adjacent, it may use SWAP routing, then translate gates into the native basis. SABRE is a routing/layout heuristic discussed previously. Extra routing costs gates, depth and noise. The PDF announces compilation onto an IBM chip, but the supplied material does not provide a hardware topology, transpiler output or real-device results for a specific run. The simulator in this package uses ideal logical gates only. No hardware advantage is claimed.
 
@@ -538,7 +538,7 @@ The identity can also be obtained from CNOT conjugation: $C(I\otimes Z)C=Z\otime
 
 [Open RZZ decomposition](../animations/rzz-decomposition.html). Select any computational basis state or $|++\rangle$, vary theta, and observe parity computation, phase application and uncomputation. The four-component amplitude vector is updated at each gate.
 
-<iframe src="../animations/rzz-decomposition.html" width="100%" height="760" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/rzz-decomposition.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** (1) Which states get $e^{+i\theta/2}$? (2) What is restored by the second CNOT? (3) Does RZZ change Z probabilities immediately? Answers: 01/10; target's original bit value; no, it only changes phases in this basis.
 
@@ -619,7 +619,7 @@ For a state vector $|\psi\rangle=\sum_b a_b|b\rangle$, the exact value is $m=\su
 
 [Open magnetisation from counts](../animations/magnetisation-counts.html). Sample the exact eight-spin circuit, compare estimates with exact m, and examine how one bit string contributes.
 
-<iframe src="../animations/magnetisation-counts.html" width="100%" height="820" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/magnetisation-counts.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** (1) What is the per-shot m for `001011`? (2) How many dense amplitudes for 8 spins? (3) If shots increase from 1000 to 4000, what happens to standard error under independence? Answers: 0 (three zeros, three ones); 256; halves.
 
@@ -655,7 +655,7 @@ For a Bell state, the only nonzero amplitudes are 00 and 11. Neither pair sharin
 
 [Open full kicked Ising simulator](../animations/kicked-ising.html). The simulator evolves a complex state vector with actual RZZ and RX operations. Try the three lecture angles, inspect all local Bloch components and lengths, compare the full curves, set the bond angle to zero, and test a ring. The interface limits the system to small n for browser performance. This is a classical simulation of an ideal quantum circuit.
 
-<iframe src="../animations/kicked-ising.html" width="100%" height="940" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/kicked-ising.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Experiment ideas:** (1) Set $\theta_h=0$; verify m remains 1. (2) Set $\theta_J=0$; observe oscillation $\cos(t\theta_h)$ and local lengths 1. (3) Restore the bond coupling; compare lengths and m. (4) Try 4 versus 8 spins or change to a ring. (5) Add Pauli errors as in the mini-capstone (the optional noisy trajectory control models independent faults after each logical RZZ output and RX, not after native decomposed gates). Observe that one random trajectory is not a noise-averaged experiment; repeat many times to estimate an ensemble.
 

@@ -1,19 +1,15 @@
-/* Scoped styles when HTML is shown inside a Markdown iframe (?embed=1). */
+/* Shared embed mode (?embed=1 / iframe). No overflow hacks or viewport heights. */
 
 html.is-embed {
-  overflow-x: hidden;
-  overflow-y: visible;
-  height: auto !important;
-  min-height: 0 !important;
+  margin: 0;
 }
 
 html.is-embed body {
-  overflow-x: hidden;
-  overflow-y: visible;
-  height: auto !important;
-  min-height: 0 !important;
   margin: 0;
-  padding: 12px 14px 18px;
+  padding: 12px 14px 14px;
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
 }
 
 html.is-embed [data-qm-embed-chrome],
@@ -22,15 +18,12 @@ html.is-embed .page-sub {
   display: none !important;
 }
 
-/* Lecture-note animations: title block only (controls live in main). */
 html.is-embed body > header:not([data-qm-embed-keep]) {
   display: none;
 }
 
 html.is-embed main {
   max-width: none;
-  margin-left: auto;
-  margin-right: auto;
   padding-top: 0;
   padding-bottom: 0;
 }

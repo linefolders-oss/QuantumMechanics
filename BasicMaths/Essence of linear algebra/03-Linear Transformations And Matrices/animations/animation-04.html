@@ -21,4 +21,5 @@ const lerp=(a,b,t)=>a+(b-a)*t; const mix=(p,q,t)=>[lerp(p[0],q[0],t),lerp(p[1],q
 const C=[1,2,1,2];let t=0,timer=null;
 function paint(){clear();drawgrid((x,y)=>[x,y],.16);const f=(x,y)=>[x+2*y,x+2*y];drawgrid((x,y)=>mix([x,y],f(x,y),t),.91);let u=mix([1,0],[1,1],t),v=mix([0,1],[2,2],t);arrow([0,0],u,'#199a83','T(î)',[.12,.23]);arrow([0,0],v,'#c95789','T(ĵ)',[.15,.3]);if(t>0.8){poly([[-5,-5],[5,5]],'#864eb0',2.4,.9,'8 6');txt(3.4,3.8,'y = x','#864eb0')};$('#percent').textContent=Math.round(t*100)+'%';$('#progress').value=Math.round(t*100);$('#status').textContent=t<1?'The grid is moving: watch the two basic directions approach the same diagonal.':'Fully collapsed: all output points are on the line y = x. The map is still linear.'}
 function stop(){if(timer){clearInterval(timer);timer=null}};$('#play').onclick=()=>{stop();if(t>=1)t=0;timer=setInterval(()=>{t=Math.min(1,t+.024);paint();if(t>=1)stop()},70)};$('#pause').onclick=stop;$('#step').onclick=()=>{stop();t=(Math.round(t*5)+1)%6/5;paint()};$('#reset').onclick=()=>{stop();t=0;paint()};$('#progress').oninput=e=>{stop();t=Number(e.target.value)/100;paint()};paint();
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

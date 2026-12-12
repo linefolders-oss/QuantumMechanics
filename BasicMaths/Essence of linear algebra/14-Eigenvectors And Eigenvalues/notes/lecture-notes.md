@@ -65,11 +65,11 @@ The matrix therefore sends the horizontal unit vector to $(3,0)$, and the vertic
 
 **Interactive:** Press **Show transformation** or drag the slider and watch the grid follow $A$. Orange is $\hat{\mathbf i}\mapsto(3,0)$; green is $\hat{\mathbf j}\mapsto(1,2)$; purple shows a general vector $(1,1)\mapsto(4,2)$.
 
-<iframe
- src="../animations/animation-04-2d-matrix-transformation.html"
+<iframe data-qm-embed
+ src="../animations/animation-04-2d-matrix-transformation.html?embed=1"
  title="2D matrix transformation for A = [[3, 1], [0, 2]]"
  width="100%"
- height="900"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb;"
  loading="lazy">
 </iframe>
@@ -123,11 +123,11 @@ Here, $A$ is the particular matrix, $\mathbf v$ is its eigenvector, and $\lambda
 
 **Interactive:** Pick **General vector**, **Eigenvector · λ = 3**, or **Eigenvector · λ = 2**, then press **Animate transformation**. Check whether **Av** stays on the green span line.
 
-<iframe
- src="../animations/animation-05-eigenvector-span.html"
+<iframe data-qm-embed
+ src="../animations/animation-05-eigenvector-span.html?embed=1"
  title="Eigenvectors stay on their span"
  width="100%"
- height="900"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb;"
  loading="lazy">
 </iframe>
@@ -161,11 +161,11 @@ $$
 
 **Interactive:** Animate **î** stretching by $\lambda=3$, or switch to **Show several vectors** to see every x-axis arrow scale the same way.
 
-<iframe
- src="../animations/animation-06-eigen-x-axis.html"
+<iframe data-qm-embed
+ src="../animations/animation-06-eigen-x-axis.html?embed=1"
  title="x-axis eigenvector lambda equals 3"
  width="100%"
- height="900"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb;"
  loading="lazy">
 </iframe>
@@ -203,11 +203,11 @@ So:
 
 **Interactive:** Press **Play stretch** and watch $(-1,1)\mapsto(-2,2)$. Use the slider to try other multiples on the line $y=-x$ (eigenvalue $2$).
 
-<iframe
- src="../animations/animation-07-eigen-minus-one-one.html"
+<iframe data-qm-embed
+ src="../animations/animation-07-eigen-minus-one-one.html?embed=1"
  title="Eigenvector negative one one with lambda 2"
  width="100%"
- height="900"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#101923;"
  loading="lazy">
 </iframe>
@@ -235,10 +235,10 @@ For this example, the two eigenvector directions are:
 
 **Interactive:** Start with **General vector (1, 2)** and press **Play transformation**—watch the clockwise turn and “Direction changes.” Compare with the x-axis and diagonal eigenvector examples.
 
-<iframe
- src="../animations/animation-08-non-eigenvector-12.html"
+<iframe data-qm-embed
+ src="../animations/animation-08-non-eigenvector-12.html?embed=1"
  width="100%"
- height="950"
+ height="120"
  title="Vector one two is not an eigenvector"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#101923;"
  loading="lazy">
@@ -587,11 +587,11 @@ $$
 
 **Interactive:** Step through the same calculation (subtract $\lambda$, determinant, expand, solve), then sweep $\lambda$ or jump to $\lambda=1$ and $\lambda=4$ to watch the unit square under $A-\lambda I$ flatten when $\det(A-\lambda I)=0$.
 
-<iframe
- src="../animations/animation-09-determinant-eigenvalues.html"
+<iframe data-qm-embed
+ src="../animations/animation-09-determinant-eigenvalues.html?embed=1"
  title="Finding eigenvalues with determinant for 2 2 1 3 matrix"
  width="100%"
- height="920"
+ height="120"
  style="max-width:1100px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb;"
  loading="lazy">
 </iframe>
@@ -789,11 +789,11 @@ Every non-zero real vector is turned by 90 degrees. It cannot remain on its orig
 
 **Interactive:** Rotate different vectors by 90°, watch the span (dashed line) versus the rotated tip, and read how $\det(R-\lambda I)=\lambda^2+1$ leads to $\lambda=\pm i$ with no real eigenvalues.
 
-<iframe
- src="../animations/animation-10-90-degree-rotation.html"
+<iframe data-qm-embed
+ src="../animations/animation-10-90-degree-rotation.html?embed=1"
  title="90 degree rotation has no real eigenvectors"
  width="100%"
- height="1180"
+ height="120"
  style="max-width:1100px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb;"
  loading="lazy">
 </iframe>
@@ -848,11 +848,11 @@ $$
 
 **Interactive:** Play the shear on the grid, try î, ĵ, and custom $(x,y)$, and see when the arrow stays fixed. The panel walks through $\det(S-\lambda I)=(1-\lambda)^2$, the only eigenvalue $\lambda=1$, and why only the x-axis gives eigenvectors.
 
-<iframe
-  src="../animations/animation-11-shear-eigenvectors.html"
+<iframe data-qm-embed
+  src="../animations/animation-11-shear-eigenvectors.html?embed=1"
   title="Shear transformation eigenvectors lambda equals 1"
   width="100%"
-  height="980"
+  height="120"
   style="max-width:1100px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb;"
   loading="lazy">
 </iframe>

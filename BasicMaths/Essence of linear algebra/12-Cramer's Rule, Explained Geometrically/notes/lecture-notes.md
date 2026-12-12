@@ -148,11 +148,11 @@ $$
 
 <p><strong>Interactive:</strong> Change `x` and `y` yourself and watch the signed areas update.</p>
 
-<iframe
- src="../animations/animation-01-coordinates-as-area.html"
+<iframe data-qm-embed
+ src="../animations/animation-01-coordinates-as-area.html?embed=1"
  title="Animation 1 — Coordinates as signed areas"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -311,11 +311,11 @@ $$\boxed{\mathbf v=\begin{bmatrix}3\\2\end{bmatrix}}.$$
 
 <p><strong>Interactive:</strong> Step through `A`, `Aₓ`, and `Aᵧ` and watch the parallelograms change.</p>
 
-<iframe
- src="../animations/animation-02-cramers-rule.html"
+<iframe data-qm-embed
+ src="../animations/animation-02-cramers-rule.html?embed=1"
  title="Animation 2 — Cramer's rule, with the lecture matrix"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -347,11 +347,11 @@ for an `n×n` square system, where `Aᵢ` is formed by replacing its `i`-th colu
 
 <p><strong>Interactive:</strong> Try another matrix and see what happens as the determinant approaches zero.</p>
 
-<iframe
- src="../animations/animation-03-explore-systems.html"
+<iframe data-qm-embed
+ src="../animations/animation-03-explore-systems.html?embed=1"
  title="Animation 3 — Explore the input, output, and determinant ratio"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>

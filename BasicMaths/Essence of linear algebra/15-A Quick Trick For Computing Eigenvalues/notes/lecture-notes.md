@@ -121,11 +121,11 @@ Check: $10+4=14$, giving mean $7$; $10\cdot4=40$.
 
 <p><strong>Interactive:</strong> See the two values move symmetrically around their mean</p>
 
-<iframe
- src="../animations/animation-01-mean-product.html"
+<iframe data-qm-embed
+ src="../animations/animation-01-mean-product.html?embed=1"
  title="See the two values move symmetrically around their mean"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -174,11 +174,11 @@ Check: sum $10$, product $9$.
 
 <p><strong>Interactive:</strong> Practice the shortcut on the lecture matrices</p>
 
-<iframe
- src="../animations/animation-02-matrix-eigenvalues.html"
+<iframe data-qm-embed
+ src="../animations/animation-02-matrix-eigenvalues.html?embed=1"
  title="Practice the shortcut on the lecture matrices"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>
@@ -253,11 +253,11 @@ for **every normalized direction**. Without normalization, the eigenvalues are $
 ![Normalized direction](../images/concept-07.png)
 <p><strong>Interactive:</strong> Explore normalized Pauli combinations</p>
 
-<iframe
- src="../animations/animation-03-pauli-direction.html"
+<iframe data-qm-embed
+ src="../animations/animation-03-pauli-direction.html?embed=1"
  title="Explore normalized Pauli combinations"
  width="100%"
- height="820"
+ height="120"
  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
  loading="lazy">
 </iframe>

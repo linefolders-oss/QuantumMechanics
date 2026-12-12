@@ -32,4 +32,5 @@ function stop(){clearInterval(interval);interval=null}
 function step(){let v=+$('c').value+.25;if(v>1.5)v=-1.5;$('c').value=v;render()}
 for(const k of ['a','b','c'])$(k).oninput=render;
 $('mode').onchange=()=>{stop();$('c').value=0;render()};$('play').onclick=()=>{stop();$('c').value=-1.5;render();interval=setInterval(step,380)};$('pause').onclick=stop;$('step').onclick=()=>{stop();step()};$('reset').onclick=()=>{stop();$('mode').value='inside';$('a').value=.5;$('b').value=.5;$('c').value=0;render()};render();
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

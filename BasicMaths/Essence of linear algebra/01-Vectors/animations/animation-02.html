@@ -17,4 +17,5 @@ function update(){let [u,v]=sets[$('preset').value],r=plus(u,v),zero=[0,0];line(
  const msgs=[`Stage 0 / 4: Both arrows begin at the origin. u and v are separate movements.`,`Stage 1 / 4: Follow the blue arrow u first, finishing at (${u[0]}, ${u[1]}).`,`Stage 2 / 4: Translate the green arrow v so its tail begins where u ends. Its direction and length stay the same.`,`Stage 3 / 4: Draw the orange arrow from the original start to the final endpoint (${r[0]}, ${r[1]}). This is u + v.`,`Stage 4 / 4: Add the x-coordinates: ${u[0]} + (${v[0]}) = ${r[0]}. Add the y-coordinates: ${u[1]} + (${v[1]}) = ${r[1]}. Hence ${fmt(u)} + ${fmt(v)} = ${fmt(r)}.`];$('status').textContent=msgs[stage];}
 function stop(){if(timer!==null){clearInterval(timer);timer=null}}
 $('play').addEventListener('click',()=>{stop();if(stage===4)stage=0;update();timer=setInterval(()=>{if(stage<4){stage++;update()}else stop()},1300)});$('pause').addEventListener('click',stop);$('step').addEventListener('click',()=>{stop();stage=Math.min(stage+1,4);update()});$('reset').addEventListener('click',()=>{stop();stage=0;update()});$('preset').addEventListener('change',()=>{stop();stage=0;update()});update();
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

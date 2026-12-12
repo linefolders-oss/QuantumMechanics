@@ -91,7 +91,7 @@ For uniform units, the expected number of independent choices is at most 2. Excl
 
 [Open the factoring workflow animation](../animations/factoring-workflow.html). Try A=7, A=14 and A=6 for M=15. Observe which steps are classical, when the quantum step is necessary, and why a retry is not a mathematical error.
 
-<iframe src="../animations/factoring-workflow.html" width="100%" height="680" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/factoring-workflow.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Common mistake:** the period is not itself necessarily a factor; $4$ is not a divisor of 15. It tells us which exponent to use in the GCD.
 
@@ -121,7 +121,7 @@ The first row selects $d$; second selects $a$; third $b$; fourth $c$. A ket's am
 
 [Open modular cycle and matrix explorer](../animations/modular-cycles.html). Change M and A, see the cycles, advance a shift and watch the basis-state mapping. Compare 15/7 and 21/2.
 
-<iframe src="../animations/modular-cycles.html" width="100%" height="680" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/modular-cycles.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** Why is multiplication by 7 reversible? What is the size of the first cycle? Why must $\lambda^4=1$? (Answers: inverse 13; 4; four shifts equal identity.)
 
@@ -164,7 +164,7 @@ For $a=b$ the sum is $s$, giving 1; otherwise the geometric sum is zero. Hence t
 
 [Open eigenvector shift and roots-of-unity animation](../animations/cycle-eigenvectors.html). Select k=0,1,2,3 and compare the original phasor arrows to the shifted ones. All arrows rotate by the same angle $2\pi k/4$.
 
-<iframe src="../animations/cycle-eigenvectors.html" width="100%" height="700" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/cycle-eigenvectors.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Common mistakes:** Do not use a plus exponent with the same eigenvalue convention. A positive-exponent Fourier vector yields the conjugate eigenvalue for this direction of shift. Do not confuse the eigenvalue $i$ with its phase $1/4$.
 
@@ -197,7 +197,7 @@ For $s=4$ and $t=3$, $N=8$. The four phases $0,1/4,1/2,3/4$ give integers $0,2,4
 
 [Open eigenvector cancellation animation](../animations/eigenvector-cancellation.html). Add rows one at a time, then see the final normalization. The non-1 columns cancel even though their individual amplitudes were nonzero.
 
-<iframe src="../animations/eigenvector-cancellation.html" width="100%" height="680" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/eigenvector-cancellation.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** Why is $|1\rangle$ easy to prepare? What is the probability associated with a given k? Is $|1\rangle$ an eigenvector of $U_7$? (Answers: bit string 0001 for 4 qubits; $1/s$; no, it maps to $|7\rangle$.)
 
@@ -232,7 +232,7 @@ The controlled gates cost about $O(n^2)$ elementary gates each in the slide's ar
 
 [Open the gate-by-gate controlled modular exponentiation animation](../animations/controlled-powers-circuit.html). Choose x and watch the activated multipliers; the circuit shows a single basis branch, with a separate stage describing the full superposition. Compare x=5 on 21/2.
 
-<iframe src="../animations/controlled-powers-circuit.html" width="100%" height="720" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/controlled-powers-circuit.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** Why not apply $U_A$ repeatedly? What does control bit 0 do? Which register is measured? (Answers: precompute constants; leaves target unchanged; controls.)
 
@@ -263,7 +263,7 @@ The slide graph (PDF p. 36) shows six sharp peaks and smaller probabilities near
 
 [Open the probability spectrum simulator](../animations/phase-measurement.html). Choose order 4 or 6 and control bits; compare the sharp exact peaks with approximate peaks and sample measurements. The graph computes ideal QPE probabilities, not hardware noise.
 
-<iframe src="../animations/phase-measurement.html" width="100%" height="720" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/phase-measurement.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** What is measured if k=3, s=6 and N=512? Is 1/6 exactly representable using nine binary fraction bits? Why are there six peaks? (Answers: 256; no, 6 does not divide 512; six eigenphases.)
 
@@ -287,7 +287,7 @@ The professor uses illustrative decimals and denominator bounds (95, 105) to mot
 
 [Open fraction precision explorer](../animations/fraction-precision.html). Change the control-bit count and observe the interval, the nearby fractions and whether the uniqueness guarantee applies. Small bounded-denominator enumeration is for visualization only; it is not the efficient large-input recovery algorithm.
 
-<iframe src="../animations/fraction-precision.html" width="100%" height="680" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/fraction-precision.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** Why is the numerator of the difference at least 1 in absolute value? How many control qubits suffice for M=9? What does uniqueness not guarantee? (Answers: distinct fractions give a nonzero integer; $N=128\ge81$, so 7; recovering the unreduced s.)
 
@@ -341,7 +341,7 @@ Denominators 253 and 512 are beyond M, so ignore them. $5/6$ is the last fractio
 
 [Open the continued fraction calculator and animation](../animations/continued-fractions.html). Start at 427/512; advance the Euclidean divisions and each convergent. Also enter 93/11 or 95/17 and compare with the handwritten examples on PDF p. 47.
 
-<iframe src="../animations/continued-fractions.html" width="100%" height="720" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/continued-fractions.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** What is a convergent? Why reject a denominator of 253? Compute the next quotient after $512=1\cdot427+85$. (Answers: fraction from a truncation; M=21 is the bound; 5.)
 
@@ -382,7 +382,7 @@ The two indicated peaks alone give direct success about $0.114+0.114=0.228$ (23%
 
 [Open reduced denominator and LCM recovery](../animations/lcm-recovery.html). Select the measured peak 171 and then 256; watch 3 and 2 combine into 6. Reset and try 427.
 
-<iframe src="../animations/lcm-recovery.html" width="100%" height="680" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/lcm-recovery.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** If k=4 and s=6, what denominator is recovered? Can a measurement of 0 reveal s? What must remain unchanged across LCM runs? (Answers: 3; no; A and M.)
 
@@ -409,7 +409,7 @@ For q=4, $r=7^2\bmod15=4$. Check $4^2=16\equiv1$, and $r\ne\pm1$. Then $\gcd(4-1
 
 [Open the end-to-end Shor lab](../animations/shor-complete-run.html). Switch between 15/7 and 21/2; sample an ideal control outcome or choose a specific gamma, compute its convergents, and see the GCD or retry decision. The simulator uses the known small order only to generate ideal measurement statistics; the displayed post-processing uses gamma alone.
 
-<iframe src="../animations/shor-complete-run.html" width="100%" height="740" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/shor-complete-run.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** Why do 64 and 192 both yield q=4? Why is 128 not enough? Which of the four outputs reveal s directly? (Answers: reduced denominators 4; phase 1/2; 64 and 192.)
 
@@ -441,7 +441,7 @@ Thus there is a hidden direction in $\mathbb Z_{p-1}\times\mathbb Z_{p-1}$. A tw
 
 [Open discrete logarithm hidden-direction explorer](../animations/discrete-log.html). Follow the grid along the direction (a,1) and watch the function value remain unchanged.
 
-<iframe src="../animations/discrete-log.html" width="100%" height="700" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/discrete-log.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Complete algorithm in one paragraph:** handle easy composite cases, choose A, use GCD, prepare controls and target 1, run modular phase estimation, recover a reduced rational with continued fractions, repeat and combine denominators when needed, validate the exponent, compute the halfway residue and GCD, retry on failure. Quantum phase estimation is the special subroutine; all surrounding number theory is classical.
 
@@ -471,7 +471,7 @@ Notice the minus sign in the eigenvalue; unlike Shor's u-vectors, the Fourier ba
 
 [Open Fourier shift exercise](../animations/fourier-shift.html). Change dimension and Fourier mode; inspect the coefficients and the shifted amplitudes. Observe the conjugate phase sign.
 
-<iframe src="../animations/fourier-shift.html" width="100%" height="700" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/fourier-shift.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** What is the last column of P? What is the eigenvalue of $f_1$ for L=4? (Answers: $|0\rangle$; $-i$.)
 
@@ -489,7 +489,7 @@ Controlled powers: $U^2=\operatorname{diag}(1,e^{i\pi/2})=S$, $U^4=\operatorname
 
 [Open T-gate phase estimation exercise](../animations/rotation-qpe.html). Switch target among 0, 1 and +, and change control precision. Inspect the output probabilities.
 
-<iframe src="../animations/rotation-qpe.html" width="100%" height="700" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/rotation-qpe.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** Which power equals Z? Why does plus yield two outcomes? (Answers: fourth power; it has equal components in the two eigenvectors.)
 
@@ -511,7 +511,7 @@ Check $i^{3y}$: $1,i^3=-i,i^6=-1,i^9=i$. This confirms the result. **Correction:
 
 [Open the two-qubit QFT exercise](../animations/two-qubit-qft.html). Try x=2 and x=3, step through H, controlled phase and H, then inspect the tensor product and the direct Fourier formula.
 
-<iframe src="../animations/two-qubit-qft.html" width="100%" height="700" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/two-qubit-qft.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** For x=3 why is the controlled rotation active? Why does the upper H yield a minus state? (Answers: x0=1; H|1⟩=|−⟩.)
 
@@ -543,7 +543,7 @@ If the states are identical up to global phase, overlap magnitude squared is 1 a
 
 [Open the SWAP phase/overlap lab](../animations/swap-overlap.html). Choose states with varying angles and phases; watch the antisymmetric amplitude and compare probabilities with the overlap formula.
 
-<iframe src="../animations/swap-overlap.html" width="100%" height="700" style="border:none" loading="lazy"></iframe>
+<iframe data-qm-embed src="../animations/swap-overlap.html?embed=1" width="100%" height="120" style="border:none" loading="lazy"></iframe>
 
 **Check Your Understanding:** What is P(1/2) for |0⟩⊗|1⟩? What if both states are |+⟩? (Answers: 1/2; zero.)
 

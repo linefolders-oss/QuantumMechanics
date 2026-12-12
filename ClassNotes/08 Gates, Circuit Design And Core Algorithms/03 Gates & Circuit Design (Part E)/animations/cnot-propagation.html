@@ -36,4 +36,5 @@ function init(){document.querySelectorAll('#params input,#params select').forEac
 
 function render(){maxStep=2;let e=$('fault').value,k=val('site'),a=basis(2,val('input')),A=gate(a,k,mats[e]),B=cnot(a,1,0),rule=k===1?{X:['X','X'],Y:['Y','X'],Z:['Z','I']}[e]:{X:['I','X'],Y:['Z','Y'],Z:['Z','Z']}[e];if(step===2){A=cnot(A,1,0);B=gate(gate(B,1,mats[rule[0]]),0,mats[rule[1]])}if(step===0){A=a;B=a}let state=v=>{let i=prob(v).findIndex(x=>x>.99);return cfmt(v[i])+' |'+labels[i]+'⟩'};out.innerHTML=stages(['Prepare','First operation','Compare final states'])+`<div class="grid"><div><h2>Fault → CNOT</h2>${calc('Input |'+labels[val('input')]+'⟩ → '+e+' on '+(k?'control':'target')+' → CNOT\n'+state(A))}${amps(A)}</div><div><h2>CNOT → equivalent fault</h2>${calc('Input |'+labels[val('input')]+'⟩ → CNOT → '+rule[0]+' control, '+rule[1]+' target\n'+state(B))}${amps(B)}</div></div><p>${step===2?'The amplitudes agree. The fault can spread to the other wire.':'Advance to compare the two final states.'}</p>`;}
 
-init();</script></body></html>
+init();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

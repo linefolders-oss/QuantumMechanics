@@ -1,26 +1,17 @@
 /**
- * Markdown / HTML parent: resize iframes from child postMessage (qm-embed-height).
- * Requires a working script context in the preview page (not all file:// MD viewers).
+ * MPE / Markdown preview parent: resize iframes from qm-embed-child postMessage.
+ * Load once per preview page (.crossnote/head.html).
  */
 (function () {
   "use strict";
 
-  var MIN_DELTA = 2;
-  var TYPE = "qm-embed-height";
-
-  function setFrameHeight(frame, targetHeight) {
-    var current =
-      parseInt(frame.getAttribute("height"), 10) ||
-      parseInt(frame.style.height, 10) ||
-      frame.clientHeight;
-
-    if (Math.abs(targetHeight - current) < MIN_DELTA) {
-      return;
-    }
-
-    frame.style.height = targetHeight + "px";
-    frame.setAttribute("height", String(targetHeight));
+  if (window.__qmEmbedHostInstalled) {
+    return;
   }
+  window.__qmEmbedHostInstalled = true;
+
+  var MESSAGE_TYPE = "qm-embed-height";
+  var MIN_DELTA = 1;
 
   function isQmEmbedFrame(frame) {
     if (frame.getAttribute("data-qm-embed") !== null) {
@@ -30,19 +21,39 @@
     return /[?&]embed=1(?:&|$)/.test(src);
   }
 
-  window.addEventListener("message", function (event) {
-    var data = event.data;
-    if (!data || data.type !== TYPE || typeof data.height !== "number") {
+  function applyHeight(frame, targetHeight) {
+    var next = Math.max(1, Math.ceil(targetHeight));
+    var current =
+      parseInt(frame.getAttribute("height"), 10) ||
+      parseInt(frame.style.height, 10) ||
+      frame.getBoundingClientRect().height;
+
+    if (Math.abs(next - current) < MIN_DELTA) {
       return;
     }
 
-    var embedId = data.id;
+    frame.style.height = next + "px";
+    frame.setAttribute("height", String(next));
+  }
+
+  window.addEventListener("message", function (event) {
+    var data = event.data;
+    if (!data || data.type !== MESSAGE_TYPE || typeof data.height !== "number") {
+      return;
+    }
+    if (!event.source) {
+      return;
+    }
+
+    var embedId = data.id || "";
     var frames = document.querySelectorAll("iframe");
-    var targetHeight = Math.ceil(data.height);
 
     for (var i = 0; i < frames.length; i++) {
       var frame = frames[i];
       if (frame.contentWindow !== event.source) {
+        continue;
+      }
+      if (!isQmEmbedFrame(frame)) {
         continue;
       }
       if (embedId) {
@@ -51,10 +62,50 @@
           continue;
         }
       }
-      if (!isQmEmbedFrame(frame)) {
-        continue;
-      }
-      setFrameHeight(frame, targetHeight);
+      applyHeight(frame, data.height);
+      return;
     }
+  });
+
+  function requestResize(frame) {
+    try {
+      var win = frame.contentWindow;
+      if (win && typeof win.qmEmbedNotify === "function") {
+        win.qmEmbedNotify();
+      }
+    } catch (ignore) {}
+  }
+
+  function wireFrame(frame) {
+    if (frame.getAttribute("data-qm-wired") === "1") {
+      return;
+    }
+    frame.setAttribute("data-qm-wired", "1");
+    frame.addEventListener("load", function () {
+      requestResize(frame);
+    });
+    if (frame.contentDocument && frame.contentDocument.readyState === "complete") {
+      requestResize(frame);
+    }
+  }
+
+  function wireAll() {
+    var frames = document.querySelectorAll(
+      'iframe[data-qm-embed], iframe[src*="embed=1"]'
+    );
+    for (var i = 0; i < frames.length; i++) {
+      wireFrame(frames[i]);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", wireAll);
+  } else {
+    wireAll();
+  }
+
+  new MutationObserver(wireAll).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
   });
 })();

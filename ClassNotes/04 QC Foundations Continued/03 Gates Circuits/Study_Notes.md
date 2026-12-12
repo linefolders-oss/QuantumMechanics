@@ -197,7 +197,7 @@ For example, Hadamard ($H$), $T$, and CNOT form a **universal gate set**. $H$ an
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe src="assets/t_gate_explainer.html" title="T gate explained" width="100%" height="420" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;background:#f0f4fc;"></iframe>
+<iframe data-qm-embed src="assets/t_gate_explainer.html?embed=1" title="T gate explained" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;background:#f0f4fc;"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -402,7 +402,7 @@ Let's understand the table in one sentence each:
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe src="assets/three_models_knowledge_check.html" title="Three models knowledge check" width="100%" height="720" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/three_models_knowledge_check.html?embed=1" title="Three models knowledge check" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -590,7 +590,7 @@ On real hardware (for example superconducting machines), these gates are impleme
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe src="assets/04_one_qubit_animation.html" title="One qubit: in-memory state updates" width="100%" height="520" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/04_one_qubit_animation.html?embed=1" title="One qubit: in-memory state updates" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -1036,7 +1036,7 @@ For an input state $\alpha\lvert0\rangle+\beta\lvert1\rangle$:
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe src="assets/06_bloch_sphere_xyz.html" title="Bloch sphere: Pauli gates on x, y, z axes" width="100%" height="720" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/06_bloch_sphere_xyz.html?embed=1" title="Bloch sphere: Pauli gates on x, y, z axes" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -1172,7 +1172,7 @@ A single qubit is pictured as a **Bloch vector** with axes **$x$**, **$y$**, **$
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe src="assets/07_hadamard_bloch_sphere_3d.html" title="Hadamard rotation on the Bloch sphere — six states in 3D" width="100%" height="780" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/07_hadamard_bloch_sphere_3d.html?embed=1" title="Hadamard rotation on the Bloch sphere — six states in 3D" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -1274,7 +1274,7 @@ $$
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe src="assets/07_hadamard_gate_quiz.html" title="Hadamard gate quiz" width="100%" height="820" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/07_hadamard_gate_quiz.html?embed=1" title="Hadamard gate quiz" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -1471,7 +1471,7 @@ Explore **$T$**, **$S$**, and **$Z$** as rotations about **$+z$** starting from 
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe src="assets/08_phase_ladder_bloch_sphere_3d.html" title="Phase ladder T, S, Z on the Bloch sphere in 3D" width="100%" height="780" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe data-qm-embed src="assets/08_phase_ladder_bloch_sphere_3d.html?embed=1" title="Phase ladder T, S, Z on the Bloch sphere in 3D" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 

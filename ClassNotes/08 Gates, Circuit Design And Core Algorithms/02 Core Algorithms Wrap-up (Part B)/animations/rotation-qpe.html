@@ -31,4 +31,5 @@ $('next').onclick=next;$('prev').onclick=()=>{stop();stage--;show()};$('reset').
 
 function build(){let t=getNum('t',1,8),N=2**t,v=$('target').value,w=v==='one'?1:v==='zero'?0:.5,p=Array.from({length:N},(_,g)=>(1-w)*prob(g,N,0)+w*prob(g,N,1/8));return [['Eigenvalues of U',math('U = diag(1, exp(iπ/4))\n|0⟩ → phase 0\n|1⟩ → phase 1/8')],['Controlled powers',table(['Power','Phase on |1⟩','Eigenvalue'],Array.from({length:t},(_,j)=>[2**j,`${2**j}/8`,zstr(Math.cos(2*Math.PI*2**j/8),Math.sin(2*Math.PI*2**j/8))]))],['Phase-estimation measurement',chart(p)+meter('Weight of eigenphase 0',1-w)+meter('Weight of eigenphase 1/8',w)+math(`N=${N}; ideal position for phase 1/8 = ${N/8}`)+msg(t>=3?'The phase fits exactly.':'The 1/8 phase is not exactly representable at this precision.')]]}
 
- document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script></body></html>
+ document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

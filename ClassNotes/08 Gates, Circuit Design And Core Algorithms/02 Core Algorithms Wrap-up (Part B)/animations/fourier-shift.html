@@ -31,4 +31,5 @@ $('next').onclick=next;$('prev').onclick=()=>{stop();stage--;show()};$('reset').
 
 function build(){let L=getNum('L',2,8),k=getNum('k',0,L-1),c=Array.from({length:L},(_,j)=>[Math.cos(2*Math.PI*k*j/L),Math.sin(2*Math.PI*k*j/L)]),label=c.map((_,j)=>'|'+j+'⟩'),sh=[c.at(-1),...c.slice(0,-1)];return [['Construct P from its columns',table(['row / col',...Array.from({length:L},(_,i)=>i)],Array.from({length:L},(_,r)=>[r,...Array.from({length:L},(_,j)=>r===(j+1)%L?1:0)]))+math(`P^${L} = I`)],['Positive Fourier coefficients',phaseArrows(c,label)+math(`fγ = Σₓ ω^(γx)|x⟩ / √${L}; γ=${k}`)],['Shift the amplitudes',phaseArrows(sh,label)+math(`Eigenvalue = exp(−2πi × ${k}/${L}) = ${zstr(Math.cos(-2*Math.PI*k/L),Math.sin(-2*Math.PI*k/L))}`)+msg('The sign is negative because the Fourier vector uses positive powers.')]]}
 
- document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script></body></html>
+ document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

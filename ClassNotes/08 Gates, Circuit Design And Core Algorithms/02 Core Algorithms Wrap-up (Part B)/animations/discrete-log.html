@@ -31,4 +31,5 @@ $('next').onclick=next;$('prev').onclick=()=>{stop();stage--;show()};$('reset').
 
 function build(){let a=getNum('a',0,5),x=getNum('x',0,5),y=getNum('y',0,5),h=modpow(3,a,7),out=[];for(let j=0;j<6;j++){let X=(x+j*a)%6,Y=(y+j)%6,v=modpow(3,((X-a*Y)%6+6)%6,7);out.push([`Shift ${j} along (${a},1)`,table(['y\\x',0,1,2,3,4,5],Array.from({length:6},(_,r)=>[r,...Array.from({length:6},(_,c)=>{let n=modpow(3,((c-a*r)%6+6)%6,7);return r===Y&&c===X?`<b class="good">[${n}]</b>`:n})]),Y)+math(`h=3^${a} mod 7 = ${h}\nf(${X},${Y})=3^(${X}−${a}×${Y}) mod 7 = ${v}`)+msg('All highlighted cells have the same value. A two-dimensional QFT can reveal the hidden direction; this lab illustrates the algebra, not the full discrete-log circuit.')])}return out}
 
- document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script></body></html>
+ document.querySelectorAll('.inputs input,.inputs select').forEach(el=>el.addEventListener('change',refresh));refresh();</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>

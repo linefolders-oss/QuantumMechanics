@@ -55,4 +55,5 @@ q('#step').onclick=()=>{playing=false;q('#play').textContent='▶ Play';toStage(
 q('#reset').onclick=()=>{playing=false;previous=0;current=0;started=-Infinity;advAt=performance.now();updateLabels();q('#play').textContent='▶ Play'};
 for(const [idx,key]of ['vx','vy'].entries()){q('#'+key).oninput=e=>{vec[idx]=Number(e.target.value);q('#'+key+'value').textContent=String(vec[idx])}}
 updateLabels();requestAnimationFrame(loop);
-</script></body></html>
+</script><script src="../../../../embed/qm-embed-child.js" defer></script>
+</body></html>
