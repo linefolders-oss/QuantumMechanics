@@ -1,6 +1,24 @@
-# Workspace HTML embed sizing (unified)
+# Workspace HTML embeds
 
-All Markdown iframe embeds of local HTML use this folder only.
+## Current approach: fixed-height iframes
+
+Markdown embeds are plain `<iframe src="…?embed=1" height="N">` tags, so they work in viewers that block scripts (e.g. the Markdown Viewer browser extension): the embedded page runs its own JS inside the frame. `N` is measured once (headless Edge, 820px wide) and written into the Markdown, so no resize script is needed.
+
+If an animation page changes size, edit the iframe `height` by hand.
+
+### Fallback link (`qm-embed-fallback.js`)
+
+Markdown contains **no** fallback paragraphs. `qm-embed-fallback.js` (loaded from `.crossnote/head.html`) is the single place that creates the one `Open <title> in full tab if the embed does not load.` link, built from each iframe's `src` and `title`:
+
+- loading / loaded: no element exists (no empty space);
+- error, empty document, or no `load` within `window.QM_EMBED_TIMEOUT_MS` (default 15000, per-frame `data-qm-timeout`; only counted once the frame is near the viewport): exactly one link;
+- a later successful load/`src` change removes it; dynamically added iframes are wired automatically.
+
+Viewers that block scripts (Markdown Viewer extension) show the iframes only, without a fallback link.
+
+## Legacy iframe sizing (optional, MPE only)
+
+The pieces below auto-resize iframes when `.crossnote/head.html` loads the host script (Markdown Preview Enhanced). They are not required for the fixed heights above.
 
 ## Architecture
 

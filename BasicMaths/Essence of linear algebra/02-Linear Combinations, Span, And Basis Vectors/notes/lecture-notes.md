@@ -128,16 +128,7 @@ This means the coordinate pair $(x,y)$ is shorthand for “$x$ copies of $\hat i
 
 <p><strong>Interactive:</strong> Adjust both coordinates and watch the two scaled vectors form the resulting arrow.</p>
 
-<iframe data-qm-embed
- src="../animations/animation-01.html?embed=1"
- title="Try the interactive basis-and-coordinates animation"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-01.html">Open Try the interactive basis-and-coordinates animation in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-01.html?embed=1" title="Try the interactive basis-and-coordinates animation" width="100%" height="1234" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ---
 
@@ -396,16 +387,7 @@ In ordinary language: **The span of some vectors is every place you can reach by
 
 <p><strong>Interactive:</strong> Select “Different directions,” “Same line,” or “Both zero.” Change $a$ and $b$ and compare where the resulting arrow tip is allowed to go.</p>
 
-<iframe data-qm-embed
- src="../animations/animation-02.html?embed=1"
- title="Explore the three span cases interactively"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-02.html">Open Explore the three span cases interactively in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-02.html?embed=1" title="Explore the three span cases interactively" width="100%" height="1283" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ---
 
@@ -577,16 +559,7 @@ This is the difference between:
 
 <p><strong>Interactive:</strong> Switch between a third vector <strong>inside</strong> the plane and one <strong>outside</strong> it, then change the coefficient $c$. Notice that only the outside case permits movement away from the plane.</p>
 
-<iframe data-qm-embed
- src="../animations/animation-03.html?embed=1"
- title="Explore the 3D span animation"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-03.html">Open Explore the 3D span animation in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-03.html?embed=1" title="Explore the 3D span animation" width="100%" height="1412" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ---
 

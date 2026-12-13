@@ -629,9 +629,9 @@ The quiz is **embedded below** in this document. Scroll down, answer the questio
 > **Cursor / VS Code preview:** If the frame looks empty, use **Markdown: Open Preview to the Side** (`Ctrl+K V`). Some previews block embedded pages; open `Summation_Basics.html` in a browser for the full notes + quiz in one page.
 
 <div class="summation-quiz-embed">
-<iframe data-qm-embed
+<iframe
   title="Summation and quantum states quiz"
-  style="width:100%;min-height:1400px;border:1px solid #dce3ed;border-radius:12px;background:#f5f7fb;"
+  style="width:100%;min-height:6400px;border:1px solid #dce3ed;border-radius:12px;background:#f5f7fb;"
   loading="lazy"
   srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -950,7 +950,7 @@ function resetQuiz() {
 renderQuiz();
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;" height="120">
+&lt;/html&gt;">
 </iframe>
 </div>
 

@@ -83,16 +83,7 @@ $$
 
 **Interactive:** Drag $\mathbf w$, change the angle between the vectors, or use presets (same direction, perpendicular, opposite). Watch the projection onto the line through $\mathbf v$ and see how the signed projection length times $\|\mathbf v\|$ matches $\mathbf v\cdot\mathbf w$.
 
-<iframe data-qm-embed
-  src="../animations/animation-03-dot-product-projection.html?embed=1"
-  title="Dot product as signed projection onto v"
-  width="100%"
-  height="120"
-  style="max-width:1150px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb;"
-  loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-03-dot-product-projection.html">Open Animation 03 — dot product projection in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-03-dot-product-projection.html?embed=1" title="Dot product as signed projection onto v" width="100%" height="1287" loading="lazy" style="max-width:1150px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb"></iframe>
 
 The word *signed* matters. If the projection points in the opposite direction to $\mathbf v$, its length is treated as negative.
 

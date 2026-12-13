@@ -140,16 +140,7 @@ These matrices and arrow movements are the ones shown in the supplied video.
 
 <p><strong>Interactive:</strong> Open interactive animation 01 — Rotation followed by shear</p>
 
-<iframe data-qm-embed
- src="../animations/animation-01.html?embed=1"
- title="Open interactive animation 01 — Rotation followed by shear"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-01.html">Open interactive animation 01 — Rotation followed by shear** in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-01.html?embed=1" title="Open interactive animation 01 — Rotation followed by shear" width="100%" height="1355" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ### 2.2 Follow i-hat through both operations
 
@@ -328,16 +319,7 @@ $$
 
 <p><strong>Interactive:</strong> Open interactive animation 02 — Follow both basis arrows through M₁ and M₂</p>
 
-<iframe data-qm-embed
- src="../animations/animation-02.html?embed=1"
- title="Open interactive animation 02 — Follow both basis arrows through M₁ and M₂"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-02.html">Open interactive animation 02 — Follow both basis arrows through M₁ and M₂ in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-02.html?embed=1" title="Open interactive animation 02 — Follow both basis arrows through M₁ and M₂" width="100%" height="1355" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ### 4.1 First column: where does i-hat finally land?
 
@@ -529,16 +511,7 @@ Because the final basis arrows are different, the overall transformations are di
 
 <p><strong>Interactive:</strong> Open interactive animation 03 — Swap the order and compare the results</p>
 
-<iframe data-qm-embed
- src="../animations/animation-03.html?embed=1"
- title="Open interactive animation 03 — Swap the order and compare the results"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-03.html">Open interactive animation 03 — Swap the order and compare the results in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-03.html?embed=1" title="Open interactive animation 03 — Swap the order and compare the results" width="100%" height="2068" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ### 6.2 See the difference with an ordinary vector
 
@@ -620,16 +593,7 @@ Both expressions say exactly the same thing: **C → B → A**. Nothing moved or
 
 <p><strong>Interactive:</strong> Open interactive animation 04 — Three transformations and associativity</p>
 
-<iframe data-qm-embed
- src="../animations/animation-04.html?embed=1"
- title="Open interactive animation 04 — Three transformations and associativity"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-04.html">Open interactive animation 04 — Three transformations and associativity in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-04.html?embed=1" title="Open interactive animation 04 — Three transformations and associativity" width="100%" height="1355" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ### 7.2 Why is this a genuine geometric explanation?
 

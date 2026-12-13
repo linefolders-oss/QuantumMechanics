@@ -34,16 +34,7 @@ In other words, scale the first basis vector by 3, scale the second by 2, and ad
 
 **Interactive:** Step through **Build the vector** to see $3\hat{\mathbf i}+2\hat{\mathbf j}$ assembled on the grid—first the horizontal contribution, then the vertical piece, then the result $(3,2)$.
 
-<iframe data-qm-embed
-  src="../animations/animation-03-coordinates-basis-instructions.html?embed=1"
-  title="Coordinates as instructions combining basis vectors"
-  width="100%"
-  height="120"
-  style="max-width:1100px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb;"
-  loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-03-coordinates-basis-instructions.html">Open Animation 03 — coordinates and basis in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-03-coordinates-basis-instructions.html?embed=1" title="Coordinates as instructions combining basis vectors" width="100%" height="958" loading="lazy" style="max-width:1100px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb"></iframe>
 
 **Key idea:** Coordinates only have meaning relative to a chosen set of basis vectors.
 
@@ -194,16 +185,7 @@ $$
 
 **Interactive:** The dot $P$ stays fixed. Compare **Your route** $(3,2)$ via î and ĵ with **Jennifer’s route** $\left(\tfrac{5}{3},\tfrac{1}{3}\right)_J$ via $\mathbf b_1$ and $\mathbf b_2$, or play **Compare both** to see two paths to the same place.
 
-<iframe data-qm-embed
-  src="../animations/animation-04-same-point-change-of-basis.html?embed=1"
-  title="Same point P in standard and Jennifer coordinates"
-  width="100%"
-  height="120"
-  style="max-width:1100px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb;"
-  loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-04-same-point-change-of-basis.html">Open Animation 04 — same point, two coordinate systems in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-04-same-point-change-of-basis.html?embed=1" title="Same point P in standard and Jennifer coordinates" width="100%" height="1035" loading="lazy" style="max-width:1100px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb"></iframe>
 
 ### 2.6 The big takeaway
 
@@ -358,16 +340,7 @@ In general, multiplying by $A$ performs the linear combination $a\mathbf b_1+b\m
 
 **Interactive:** Change Jennifer's coordinates $(a,b)$ and watch $A\mathbf c_J=(2a-b,\,a+b)$ produce the same vector as $a\mathbf b_1+b\mathbf b_2$ in standard coordinates. Try $(2,3)\to(1,5)$ or the §5 example $(-1,2)\to(-4,1)$.
 
-<iframe data-qm-embed
-  src="../animations/animation-01-coordinate-converter.html?embed=1"
-  title="Jennifer to standard coordinate converter"
-  width="100%"
-  height="120"
-  style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb;"
-  loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-01-coordinate-converter.html">Open Animation 01 — coordinate converter in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-01-coordinate-converter.html?embed=1" title="Jennifer to standard coordinate converter" width="100%" height="1228" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f4f7fb"></iframe>
 
 ### 4.6 The most important thing to remember
 

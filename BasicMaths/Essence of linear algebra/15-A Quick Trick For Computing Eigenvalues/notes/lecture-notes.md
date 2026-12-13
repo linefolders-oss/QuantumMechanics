@@ -121,16 +121,7 @@ Check: $10+4=14$, giving mean $7$; $10\cdot4=40$.
 
 <p><strong>Interactive:</strong> See the two values move symmetrically around their mean</p>
 
-<iframe data-qm-embed
- src="../animations/animation-01-mean-product.html?embed=1"
- title="See the two values move symmetrically around their mean"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-01-mean-product.html">Open See the two values move symmetrically around their mean in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-01-mean-product.html?embed=1" title="See the two values move symmetrically around their mean" width="100%" height="796" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ## 7. Try the shortcut on a new matrix
 Next, chooses
@@ -174,16 +165,7 @@ Check: sum $10$, product $9$.
 
 <p><strong>Interactive:</strong> Practice the shortcut on the lecture matrices</p>
 
-<iframe data-qm-embed
- src="../animations/animation-02-matrix-eigenvalues.html?embed=1"
- title="Practice the shortcut on the lecture matrices"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-02-matrix-eigenvalues.html">Open Practice the shortcut on the lecture matrices in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-02-matrix-eigenvalues.html?embed=1" title="Practice the shortcut on the lecture matrices" width="100%" height="838" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ## 9. Real-world connection: the Pauli spin matrices
 Next, introduces three 2 × 2 matrices from quantum mechanics:
@@ -253,16 +235,7 @@ for **every normalized direction**. Without normalization, the eigenvalues are $
 ![Normalized direction](../images/concept-07.png)
 <p><strong>Interactive:</strong> Explore normalized Pauli combinations</p>
 
-<iframe data-qm-embed
- src="../animations/animation-03-pauli-direction.html?embed=1"
- title="Explore normalized Pauli combinations"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-03-pauli-direction.html">Open Explore normalized Pauli combinations in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-03-pauli-direction.html?embed=1" title="Explore normalized Pauli combinations" width="100%" height="796" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ## 12. The shortcut is another form of the quadratic formula
 Then connects the same idea to ordinary quadratic equations. For a monic quadratic

@@ -252,16 +252,7 @@ The last two rows are extra examples to reinforce the rule. A coordinate can be 
 
 <p><strong>Interactive:</strong> Open Animation 01 — Coordinates as walking instructions</p>
 
-<iframe data-qm-embed
- src="../animations/animation-01.html?embed=1"
- title="Animation 01 — Coordinates as walking instructions"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-01.html">Open Animation 01 — Coordinates as walking instructions in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-01.html?embed=1" title="Animation 01 — Coordinates as walking instructions" width="100%" height="1036" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 Choose x = 3 and y = 2, press **Step**, and watch the horizontal motion, vertical motion, and final arrow appear. Then choose x = −2 and y = 3 to match the left-and-up example.
 
@@ -479,16 +470,7 @@ The result means 2 right, 2 down.
 
 <p><strong>Interactive:</strong> Open Animation 02 — Tip-to-tail vector addition</p>
 
-<iframe data-qm-embed
- src="../animations/animation-02.html?embed=1"
- title="Animation 02 — Tip-to-tail vector addition"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-02.html">Open Animation 02 — Tip-to-tail vector addition in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-02.html?embed=1" title="Animation 02 — Tip-to-tail vector addition" width="100%" height="921" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 Start with the example. The stages show both vectors at the origin, the head-to-tail arrangement, the resultant arrow, and the matching-component calculation. Try the **cancel-out** preset to see how two nonzero vectors can have the zero vector as their sum.
 
@@ -639,16 +621,7 @@ This rule means: **multiply every component by the same number**.
 
 <p><strong>Interactive:</strong> Open Animation 03 — Scalar multiplication</p>
 
-<iframe data-qm-embed
- src="../animations/animation-03.html?embed=1"
- title="Animation 03 — Scalar multiplication"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-03.html">Open Animation 03 — Scalar multiplication in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-03.html?embed=1" title="Animation 03 — Scalar multiplication" width="100%" height="989" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 Select **× 2**, **× ⅓**, and **× −1.8** in that order. Watch how the arrow grows, shrinks, and reverses. You can also move the scalar slider and press **Step** to see the intermediate positions.
 

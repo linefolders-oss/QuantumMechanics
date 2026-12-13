@@ -429,19 +429,94 @@ Similarly, $\text{vector from $B$'s endpoint to $A$'s endpoint}=A-B$. Subtractio
 
 #### Signs of the dot product and orthogonality
 
-<iframe
-  data-qm-embed
-  data-embed-id="vector-directions"
-  src="assets/vector_directions_animation.html?embed=1"
-  title="Animated vector directions: same, perpendicular, and opposite"
-  width="100%"
-  height="120"
-  style="border:1px solid #dbe3ef;border-radius:12px;max-width:850px;display:block"
-  loading="eager"
-  sandbox="allow-scripts allow-same-origin">
-</iframe>
+<style>
+.qm-vd{max-width:850px;margin:12px 0 6px;padding:16px;border:1px solid #dbe3ef;border-radius:14px;background:#fff;color:#172033;font-family:system-ui,"Segoe UI",Arial,sans-serif;position:relative;box-sizing:border-box}
+.qm-vd>input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.qm-vd-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.qm-vd-tabs label{border:1px solid #cbd5e1;background:#fff;color:#172033;border-radius:999px;padding:7px 14px;cursor:pointer;user-select:none;line-height:1.3}
+#qm-vd-same:checked~.qm-vd-tabs label[for=qm-vd-same],#qm-vd-acute:checked~.qm-vd-tabs label[for=qm-vd-acute],#qm-vd-perp:checked~.qm-vd-tabs label[for=qm-vd-perp],#qm-vd-opp:checked~.qm-vd-tabs label[for=qm-vd-opp]{background:#eaf1ff;border-color:#7aa5ff;color:#1746a2;font-weight:700}
+#qm-vd-same:focus-visible~.qm-vd-tabs label[for=qm-vd-same],#qm-vd-acute:focus-visible~.qm-vd-tabs label[for=qm-vd-acute],#qm-vd-perp:focus-visible~.qm-vd-tabs label[for=qm-vd-perp],#qm-vd-opp:focus-visible~.qm-vd-tabs label[for=qm-vd-opp]{outline:2px solid #2563eb;outline-offset:2px}
+.qm-vd svg{width:100%;height:auto;display:block;border:1px solid #edf1f7;border-radius:12px;background:#fbfdff}
+.qm-vd-b{transform-origin:380px 180px;transition:transform 1s ease}
+#qm-vd-same:checked~svg .qm-vd-b{transform:translate(0,-12px)}
+#qm-vd-acute:checked~svg .qm-vd-b{transform:rotate(-45deg)}
+#qm-vd-perp:checked~svg .qm-vd-b{transform:rotate(-90deg)}
+#qm-vd-opp:checked~svg .qm-vd-b{transform:rotate(-180deg)}
+.qm-vd-s,.qm-vd-a,.qm-vd-p,.qm-vd-o{display:none}
+#qm-vd-same:checked~.qm-vd-s,#qm-vd-same:checked~* .qm-vd-s,#qm-vd-acute:checked~.qm-vd-a,#qm-vd-acute:checked~* .qm-vd-a,#qm-vd-perp:checked~.qm-vd-p,#qm-vd-perp:checked~* .qm-vd-p,#qm-vd-opp:checked~.qm-vd-o,#qm-vd-opp:checked~* .qm-vd-o{display:revert;animation:qm-vd-fade .9s ease}
+@keyframes qm-vd-fade{from{opacity:0}to{opacity:1}}
+.qm-vd-legend{display:flex;flex-wrap:wrap;gap:18px;color:#64748b;font-size:.9em;margin-top:10px}
+.qm-vd-legend i{display:inline-block;width:20px;height:4px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.qm-vd-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+.qm-vd-metrics>div{background:#f8fafc;border:1px solid #dbe3ef;border-radius:12px;padding:10px 12px}
+.qm-vd-metrics strong{display:block;font-size:1.05em}
+.qm-vd-metrics small{color:#64748b;font-size:.9em}
+.qm-vd-explain{margin:12px 2px 0}
+</style>
 
-*If the frame is empty in Markdown preview, [open the animation in your browser](assets/vector_directions_animation.html).*
+<div class="qm-vd">
+<input type="radio" name="qm-vd" id="qm-vd-same" checked>
+<input type="radio" name="qm-vd" id="qm-vd-acute">
+<input type="radio" name="qm-vd" id="qm-vd-perp">
+<input type="radio" name="qm-vd" id="qm-vd-opp">
+<div class="qm-vd-tabs" role="group" aria-label="Vector relationship">
+<label for="qm-vd-same">Same direction</label>
+<label for="qm-vd-acute">Acute angle</label>
+<label for="qm-vd-perp">Perpendicular</label>
+<label for="qm-vd-opp">Opposite directions</label>
+</div>
+<svg viewBox="0 0 760 360" role="img" aria-label="Vectors A and B and the angle between them">
+<defs>
+<marker id="qm-vd-blue" markerWidth="20" markerHeight="14" refX="18" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L18 7 L0 13 Z" fill="#2563eb"/></marker>
+<marker id="qm-vd-orange" markerWidth="20" markerHeight="14" refX="18" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 1 L18 7 L0 13 Z" fill="#ea580c"/></marker>
+</defs>
+<g stroke="#edf1f7">
+<path d="M70 60 H700 M70 120 H700 M70 180 H700 M70 240 H700 M70 300 H700"/>
+<path d="M130 35 V325 M190 35 V325 M250 35 V325 M310 35 V325 M370 35 V325 M430 35 V325 M490 35 V325 M550 35 V325 M610 35 V325 M670 35 V325"/>
+</g>
+<path d="M70 180 H700 M380 35 V325" stroke="#cbd5e1" stroke-width="1.5"/>
+<circle cx="380" cy="180" r="5" fill="#172033"/>
+<path d="M380 180 L515 180" stroke="#2563eb" stroke-width="3.25" fill="none" marker-end="url(#qm-vd-blue)"/>
+<g class="qm-vd-b"><path d="M380 180 L515 180" stroke="#ea580c" stroke-width="3.25" fill="none" marker-end="url(#qm-vd-orange)"/></g>
+<g fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="5 4">
+<path class="qm-vd-a" d="M428 180 A48 48 0 0 0 413.94 146.06"/>
+<path class="qm-vd-p" d="M425 180 A45 45 0 0 0 380 135"/>
+<path class="qm-vd-o" d="M425 180 A45 45 0 0 1 335 180"/>
+</g>
+<g font-size="16" font-weight="700">
+<text x="522" y="196" fill="#2563eb">A</text>
+<text class="qm-vd-s" x="527" y="166" fill="#ea580c">B</text>
+<text class="qm-vd-a" x="486" y="80" fill="#ea580c">B</text>
+<text class="qm-vd-p" x="370" y="44" fill="#ea580c" text-anchor="end">B</text>
+<text class="qm-vd-o" x="226" y="186" fill="#ea580c" text-anchor="end">B</text>
+</g>
+<g font-size="14" fill="#64748b">
+<text class="qm-vd-s" x="396" y="150">θ = 0°</text>
+<text class="qm-vd-a" x="440" y="158">θ = 45°</text>
+<text class="qm-vd-p" x="398" y="128">θ = 90°</text>
+<text class="qm-vd-o" x="352" y="244">θ = 180°</text>
+<text x="690" y="198">x</text>
+<text x="392" y="48">y</text>
+<text x="372" y="166" text-anchor="end">Origin</text>
+</g>
+</svg>
+<div class="qm-vd-legend">
+<span><i style="background:#2563eb"></i>Vector A</span>
+<span><i style="background:#ea580c"></i>Vector B</span>
+<span><i style="background:#7c3aed"></i>Angle θ</span>
+</div>
+<div class="qm-vd-metrics">
+<div><strong><span class="qm-vd-s">0°</span><span class="qm-vd-a">45°</span><span class="qm-vd-p">90°</span><span class="qm-vd-o">180°</span></strong><small>Angle between A and B</small></div>
+<div><strong><span class="qm-vd-s">+1</span><span class="qm-vd-a">≈ +0.71</span><span class="qm-vd-p">0</span><span class="qm-vd-o">−1</span></strong><small>cos(θ)</small></div>
+<div><strong><span class="qm-vd-s">Positive</span><span class="qm-vd-a">Positive</span><span class="qm-vd-p">Zero</span><span class="qm-vd-o">Negative</span></strong><small>Sign of A · B</small></div>
+</div>
+<p class="qm-vd-explain qm-vd-s">The vectors point in the same direction. B is drawn just above A so both arrows stay visible. Their dot product is positive and largest for these fixed vector lengths.</p>
+<p class="qm-vd-explain qm-vd-a">The angle is acute (45°). The vectors partly agree, so the dot product is positive, but smaller than when they point the same way. cos 45° is about 0.71.</p>
+<p class="qm-vd-explain qm-vd-p">The vectors meet at 90°. Neither has a component along the other, so their dot product is zero.</p>
+<p class="qm-vd-explain qm-vd-o">The vectors point in opposite directions. Their dot product is negative and smallest for these fixed vector lengths.</p>
+</div>
+
+*Standalone version: [open the animation in your browser](assets/vector_directions_animation.html).*
 
 -   Acute angle (less than 90°): positive dot product.
 -   Right angle (90°): zero dot product.
@@ -2134,22 +2209,178 @@ not provide a way to send a controllable message instantaneously.
 
 Use the quiz below to check your understanding of vectors, products, matrices,
 tensor products, complex amplitudes, quantum gates, CNOT, and entanglement.
-Select one answer per question, then choose **Check answers**. The page works
-offline; the source file is [quantum_maths_quiz.html](assets/quantum_maths_quiz.html).
+Select one answer per question: each answer is checked immediately and your
+running score appears at the end. Choose **Try again** to clear your answers.
 
-<iframe
-  data-qm-embed
-  data-embed-id="quantum-quiz"
-  src="assets/quantum_maths_quiz.html?embed=1"
-  title="From Mathematics to Quantum Computing — Quiz"
-  width="100%"
-  height="120"
-  style="border:1px solid #dce2ed;border-radius:12px;max-width:850px;display:block"
-  loading="eager"
-  sandbox="allow-scripts allow-same-origin">
-</iframe>
+<style>
+.qm-quiz{max-width:850px;margin:12px 0 6px;counter-reset:qm-score qm-done;color:#202532;font-family:Arial,sans-serif;line-height:1.5}
+.qm-quiz fieldset{background:#fff;border:1px solid #dce2ed;border-radius:12px;padding:12px 18px 14px;margin:12px 0;min-width:0}
+.qm-quiz legend{font-weight:700;font-size:1.05em;padding:0 6px;color:#202532}
+.qm-quiz label{display:block;padding:6px 9px;margin:4px 0;border:1px solid transparent;border-radius:7px;cursor:pointer;color:#202532}
+.qm-quiz label:hover{background:#f0f4fb}
+.qm-quiz input[type=radio]{margin:0 8px 0 0;vertical-align:middle}
+.qm-quiz input:checked{counter-increment:qm-done}
+.qm-quiz input.qm-ok:checked{counter-increment:qm-done qm-score}
+.qm-quiz fieldset:has(input:checked) label:has(.qm-ok){background:#e8f6ee;border-color:#9fd8b4}
+.qm-quiz label:has(input:not(.qm-ok):checked){background:#fdecea;border-color:#f3b1aa}
+.qm-quiz .qm-fb{display:none;margin:8px 0 0;font-weight:700}
+.qm-quiz fieldset:has(.qm-ok:checked) .qm-fb-ok{display:block;color:#16733a}
+.qm-quiz fieldset:has(input:not(.qm-ok):checked) .qm-fb-no{display:block;color:#b42318}
+.qm-quiz-score{background:#fff;border:1px solid #dce2ed;border-radius:12px;padding:14px 18px;margin-top:14px;font-size:1.15em;color:#202532}
+.qm-quiz-score::after{content:"Your score: " counter(qm-score) " / 16  (" counter(qm-done) " of 16 answered)"}
+.qm-quiz input[type=reset]{border:0;border-radius:8px;padding:10px 17px;margin:12px 0 0;cursor:pointer;font-size:1em;background:#596579;color:#fff}
+</style>
 
-*If the frame is empty in Markdown preview, [open the quiz in your browser](assets/quantum_maths_quiz.html).*
+<form class="qm-quiz" aria-label="From Mathematics to Quantum Computing quiz">
+<fieldset>
+<legend>1. What is a scalar?</legend>
+<label><input type="radio" name="qm-q1" class="qm-ok">A single number</label>
+<label><input type="radio" name="qm-q1">A rectangular array</label>
+<label><input type="radio" name="qm-q1">A column of several numbers</label>
+<label><input type="radio" name="qm-q1">A quantum gate</label>
+<p class="qm-fb qm-fb-ok">Correct! A scalar is one value, such as 5 or -2.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: A single number. A scalar is one value, such as 5 or -2.</p>
+</fieldset>
+<fieldset>
+<legend>2. What is the dot product of [2, 3] and [4, 5]?</legend>
+<label><input type="radio" name="qm-q2">[8, 15]</label>
+<label><input type="radio" name="qm-q2" class="qm-ok">23</label>
+<label><input type="radio" name="qm-q2">[8, 10, 12, 15]</label>
+<label><input type="radio" name="qm-q2">46</label>
+<p class="qm-fb qm-fb-ok">Correct! Multiply matching entries and add: 2×4 + 3×5 = 8 + 15 = 23.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: 23. Multiply matching entries and add: 2×4 + 3×5 = 8 + 15 = 23.</p>
+</fieldset>
+<fieldset>
+<legend>3. What kind of result does an outer product produce?</legend>
+<label><input type="radio" name="qm-q3">A scalar</label>
+<label><input type="radio" name="qm-q3" class="qm-ok">A matrix</label>
+<label><input type="radio" name="qm-q3">Always a single bit</label>
+<label><input type="radio" name="qm-q3">An angle</label>
+<p class="qm-fb qm-fb-ok">Correct! A column vector multiplied by a row vector produces a matrix.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: A matrix. A column vector multiplied by a row vector produces a matrix.</p>
+</fieldset>
+<fieldset>
+<legend>4. What is the result of I|0⟩?</legend>
+<label><input type="radio" name="qm-q4">|1⟩</label>
+<label><input type="radio" name="qm-q4">|−⟩</label>
+<label><input type="radio" name="qm-q4" class="qm-ok">|0⟩</label>
+<label><input type="radio" name="qm-q4">0</label>
+<p class="qm-fb qm-fb-ok">Correct! The identity gate leaves the state unchanged.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: |0⟩. The identity gate leaves the state unchanged.</p>
+</fieldset>
+<fieldset>
+<legend>5. What does the Hadamard gate do to |0⟩?</legend>
+<label><input type="radio" name="qm-q5">Produces |1⟩</label>
+<label><input type="radio" name="qm-q5" class="qm-ok">Produces |+⟩</label>
+<label><input type="radio" name="qm-q5">Produces |−⟩</label>
+<label><input type="radio" name="qm-q5">Measures the qubit</label>
+<p class="qm-fb qm-fb-ok">Correct! H|0⟩ = (|0⟩ + |1⟩)/√2 = |+⟩.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: Produces |+⟩. H|0⟩ = (|0⟩ + |1⟩)/√2 = |+⟩.</p>
+</fieldset>
+<fieldset>
+<legend>6. How many computational basis states does a 3-qubit system have?</legend>
+<label><input type="radio" name="qm-q6">3</label>
+<label><input type="radio" name="qm-q6">6</label>
+<label><input type="radio" name="qm-q6" class="qm-ok">8</label>
+<label><input type="radio" name="qm-q6">9</label>
+<p class="qm-fb qm-fb-ok">Correct! A system of n qubits has 2ⁿ basis states. For 3 qubits, 2³ = 8.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: 8. A system of n qubits has 2ⁿ basis states. For 3 qubits, 2³ = 8.</p>
+</fieldset>
+<fieldset>
+<legend>7. What is i²?</legend>
+<label><input type="radio" name="qm-q7">1</label>
+<label><input type="radio" name="qm-q7" class="qm-ok">-1</label>
+<label><input type="radio" name="qm-q7">i</label>
+<label><input type="radio" name="qm-q7">0</label>
+<p class="qm-fb qm-fb-ok">Correct! The imaginary unit is defined by i² = -1.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: -1. The imaginary unit is defined by i² = -1.</p>
+</fieldset>
+<fieldset>
+<legend>8. What is the conjugate of 3 + 4i?</legend>
+<label><input type="radio" name="qm-q8">3 + 4i</label>
+<label><input type="radio" name="qm-q8" class="qm-ok">3 - 4i</label>
+<label><input type="radio" name="qm-q8">-3 + 4i</label>
+<label><input type="radio" name="qm-q8">-3 - 4i</label>
+<p class="qm-fb qm-fb-ok">Correct! The complex conjugate changes the sign of the imaginary part.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: 3 - 4i. The complex conjugate changes the sign of the imaginary part.</p>
+</fieldset>
+<fieldset>
+<legend>9. What is |3 + 4i|²?</legend>
+<label><input type="radio" name="qm-q9">5</label>
+<label><input type="radio" name="qm-q9">7</label>
+<label><input type="radio" name="qm-q9">16</label>
+<label><input type="radio" name="qm-q9" class="qm-ok">25</label>
+<p class="qm-fb qm-fb-ok">Correct! |3 + 4i|² = 3² + 4² = 9 + 16 = 25.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: 25. |3 + 4i|² = 3² + 4² = 9 + 16 = 25.</p>
+</fieldset>
+<fieldset>
+<legend>10. A normalized qubit has what total probability?</legend>
+<label><input type="radio" name="qm-q10">0</label>
+<label><input type="radio" name="qm-q10">0.5</label>
+<label><input type="radio" name="qm-q10" class="qm-ok">1</label>
+<label><input type="radio" name="qm-q10">2</label>
+<p class="qm-fb qm-fb-ok">Correct! All possible measurement probabilities must add up to 1.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: 1. All possible measurement probabilities must add up to 1.</p>
+</fieldset>
+<fieldset>
+<legend>11. What does the Pauli-X gate do?</legend>
+<label><input type="radio" name="qm-q11" class="qm-ok">Flips |0⟩ and |1⟩</label>
+<label><input type="radio" name="qm-q11">Only changes phase</label>
+<label><input type="radio" name="qm-q11">Measures the qubit</label>
+<label><input type="radio" name="qm-q11">Combines two qubits</label>
+<p class="qm-fb qm-fb-ok">Correct! X|0⟩ = |1⟩ and X|1⟩ = |0⟩.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: Flips |0⟩ and |1⟩. X|0⟩ = |1⟩ and X|1⟩ = |0⟩.</p>
+</fieldset>
+<fieldset>
+<legend>12. What does the Pauli-Z gate do to |1⟩?</legend>
+<label><input type="radio" name="qm-q12">Changes it to |0⟩</label>
+<label><input type="radio" name="qm-q12" class="qm-ok">Changes it to -|1⟩</label>
+<label><input type="radio" name="qm-q12">Changes it to i|0⟩</label>
+<label><input type="radio" name="qm-q12">Leaves it unchanged</label>
+<p class="qm-fb qm-fb-ok">Correct! Z|1⟩ = -|1⟩. It changes the phase of the |1⟩ component.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: Changes it to -|1⟩. Z|1⟩ = -|1⟩. It changes the phase of the |1⟩ component.</p>
+</fieldset>
+<fieldset>
+<legend>13. When does CNOT flip its target qubit?</legend>
+<label><input type="radio" name="qm-q13">When control is 0</label>
+<label><input type="radio" name="qm-q13" class="qm-ok">When control is 1</label>
+<label><input type="radio" name="qm-q13">Every time</label>
+<label><input type="radio" name="qm-q13">Only after measurement</label>
+<p class="qm-fb qm-fb-ok">Correct! CNOT flips the target if and only if the control is 1.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: When control is 1. CNOT flips the target if and only if the control is 1.</p>
+</fieldset>
+<fieldset>
+<legend>14. What is CNOT|10⟩ when the first qubit is the control?</legend>
+<label><input type="radio" name="qm-q14">|00⟩</label>
+<label><input type="radio" name="qm-q14">|01⟩</label>
+<label><input type="radio" name="qm-q14">|10⟩</label>
+<label><input type="radio" name="qm-q14" class="qm-ok">|11⟩</label>
+<p class="qm-fb qm-fb-ok">Correct! The control is 1, so the target changes from 0 to 1.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: |11⟩. The control is 1, so the target changes from 0 to 1.</p>
+</fieldset>
+<fieldset>
+<legend>15. Which state is the Bell state Φ+?</legend>
+<label><input type="radio" name="qm-q15" class="qm-ok">(|00⟩ + |11⟩)/√2</label>
+<label><input type="radio" name="qm-q15">(|00⟩ - |01⟩)/√2</label>
+<label><input type="radio" name="qm-q15">|00⟩</label>
+<label><input type="radio" name="qm-q15">(|01⟩ + |11⟩)/√2</label>
+<p class="qm-fb qm-fb-ok">Correct! Φ+ = (|00⟩ + |11⟩)/√2 is a maximally entangled two-qubit state.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: (|00⟩ + |11⟩)/√2. Φ+ = (|00⟩ + |11⟩)/√2 is a maximally entangled two-qubit state.</p>
+</fieldset>
+<fieldset>
+<legend>16. Which gate sequence creates Φ+ from |00⟩?</legend>
+<label><input type="radio" name="qm-q16">X on both qubits</label>
+<label><input type="radio" name="qm-q16" class="qm-ok">H on the first qubit, then CNOT</label>
+<label><input type="radio" name="qm-q16">Z on the first qubit, then S</label>
+<label><input type="radio" name="qm-q16">CNOT twice</label>
+<p class="qm-fb qm-fb-ok">Correct! H creates superposition in the first qubit; CNOT correlates the second qubit with it.</p>
+<p class="qm-fb qm-fb-no">Not quite. Correct answer: H on the first qubit, then CNOT. H creates superposition in the first qubit; CNOT correlates the second qubit with it.</p>
+</fieldset>
+<div class="qm-quiz-score" aria-live="polite"></div>
+<input type="reset" value="Try again">
+</form>
+
+*Standalone version: [open the quiz in your browser](assets/quantum_maths_quiz.html).*
 
 ---
 

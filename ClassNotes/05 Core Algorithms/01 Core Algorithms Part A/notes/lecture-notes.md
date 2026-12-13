@@ -158,7 +158,7 @@ If $\lambda=3$, the arrow becomes three times as long; if $\lambda=-1$, it rever
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe data-qm-embed src="../animations/eigenvectors-grid-transform.html?embed=1" title="Eigenvectors — animated grid transformation" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe src="../animations/eigenvectors-grid-transform.html?embed=1" title="Eigenvectors — animated grid transformation" width="100%" height="1273" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -191,7 +191,7 @@ So this is an eigenvector with eigenvalue 1. The vector $(2,2)^T$ is also an eig
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe data-qm-embed src="../animations/first-matrix-eigenvectors.html?embed=1" title="First matrix example — eigenvectors under A = [[2,1],[1,2]]" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe src="../animations/first-matrix-eigenvectors.html?embed=1" title="First matrix example — eigenvectors under A = [[2,1],[1,2]]" width="100%" height="887" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -203,7 +203,7 @@ The next example is the **Pauli-$X$** (quantum NOT) gate — a $2\times2$ flip m
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe data-qm-embed src="../animations/quantum-x-gate.html?embed=1" title="Quantum X gate — coordinate swap and reflection" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe src="../animations/quantum-x-gate.html?embed=1" title="Quantum X gate — coordinate swap and reflection" width="100%" height="895" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -1006,7 +1006,7 @@ The recipe is the same as in §4.5: characteristic equation from $\det(Y-\lambda
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe data-qm-embed src="../animations/y-gate-quiz.html?embed=1" title="Y gate — test your understanding" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe src="../animations/y-gate-quiz.html?embed=1" title="Y gate — test your understanding" width="100%" height="1453" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -2114,7 +2114,7 @@ Input $\lvert110\rangle$ is preserved; only the target bit changed.
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe data-qm-embed src="../animations/animation-02.html?embed=1" title="Parity oracle — two CNOTs step-by-step" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe src="../animations/animation-02.html?embed=1" title="Parity oracle — two CNOTs step-by-step" width="100%" height="604" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -2214,7 +2214,7 @@ You do not need the full matrix algebra yet — remember: **reversible oracle $\
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe data-qm-embed src="../animations/oracle-quiz.html?embed=1" title="Lesson 8 — quantum oracle quiz" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe src="../animations/oracle-quiz.html?embed=1" title="Lesson 8 — quantum oracle quiz" width="100%" height="1442" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -2369,7 +2369,7 @@ different $x$ branches can pick up **different** signs — **relative** phases t
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe data-qm-embed src="../animations/animation-03.html?embed=1" title="Phase kickback and relative sign explorer" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe src="../animations/animation-03.html?embed=1" title="Phase kickback and relative sign explorer" width="100%" height="627" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -2427,7 +2427,7 @@ $\lvert-\rangle$ is an **eigenvector** of $X$ with eigenvalue $-1$. When $f(x)=1
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe data-qm-embed src="../animations/phase-kickback-quiz.html?embed=1" title="Lesson 9 — phase kickback quiz" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe src="../animations/phase-kickback-quiz.html?embed=1" title="Lesson 9 — phase kickback quiz" width="100%" height="1442" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -2748,7 +2748,7 @@ Try the three questions below (think first, then **Check answers**).
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe data-qm-embed src="../animations/parity-sum-quiz.html?embed=1" title="Parity sum S(a) quiz" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe src="../animations/parity-sum-quiz.html?embed=1" title="Parity sum S(a) quiz" width="100%" height="1133" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 
@@ -3058,7 +3058,7 @@ You learn **match vs differ**, not which constant or which balanced pair.
 
 <!-- markdownlint-disable MD033 -->
 <div class="demo-frame">
-<iframe data-qm-embed src="../animations/deutsch-algorithm-interactive.html?embed=1" title="Deutsch algorithm — run all four functions" width="100%" height="120" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block;"></iframe>
+<iframe src="../animations/deutsch-algorithm-interactive.html?embed=1" title="Deutsch algorithm — run all four functions" width="100%" height="1982" loading="lazy" style="border:1px solid #dce3ef;border-radius:12px;max-width:100%;display:block"></iframe>
 </div>
 <!-- markdownlint-enable MD033 -->
 

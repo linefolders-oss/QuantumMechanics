@@ -19,7 +19,7 @@ The quiz is **embedded below** in this document. Scroll down, answer the questio
 <div class="summation-quiz-embed">
 <iframe
   title="Summation and quantum states quiz"
-  style="width:100%;min-height:1400px;border:1px solid #dce3ed;border-radius:12px;background:#f5f7fb;"
+  style="width:100%;min-height:6400px;border:1px solid #dce3ed;border-radius:12px;background:#f5f7fb;"
   loading="lazy"
   srcdoc="{srcdoc}">
 </iframe>

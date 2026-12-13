@@ -93,16 +93,7 @@ Keeping a faint copy of the **original grid** behind the new grid makes it easie
 
 <p><strong>Interactive:</strong> Start with the **Shear** option and watch the grid move; then compare with the non-linear examples later in this lesson.</p>
 
-<iframe data-qm-embed
- src="../animations/animation-01.html?embed=1"
- title="Animation 01 — What makes a transformation linear?"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-01.html">Open Animation 01 — What makes a transformation linear? in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-01.html?embed=1" title="Animation 01 — What makes a transformation linear?" width="100%" height="873" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 Why is this visualization useful? You can immediately notice whether straight lines have bent, whether the origin moved, and which directions became stretched or compressed—without calculating dozens of separate vectors.
 
@@ -155,7 +146,7 @@ The origin is also fixed. This example therefore shows **why looking only at hor
 
 ![Linear shear, shifted origin, and a map that curves a diagonal.](../images/concept-03.png)
 
-<p><em>Interactive:</em> Animation 01 — Compare shear, translation, curvature, and diagonal trick <a href="../animations/animation-01.html">Open in full tab</a> (embedded above).</p>
+<p><em>Interactive:</em> Animation 01 — Compare shear, translation, curvature, and diagonal trick</p>
 
 ### 4.4 Why these visual properties are important
 
@@ -307,16 +298,7 @@ $$
 
 <p><strong>Interactive:</strong> Press **Step** several times: input $\to$ basis images $\to$ scaled columns $\to$ sum.</p>
 
-<iframe data-qm-embed
- src="../animations/animation-02.html?embed=1"
- title="Animation 02 — See how the two matrix columns build T(v)"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-02.html">Open Animation 02 — See how the two matrix columns build T(v) in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-02.html?embed=1" title="Animation 02 — See how the two matrix columns build T(v)" width="100%" height="659" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 This is the key insight. We did **not** need to watch the original video of the entire grid moving to find the answer. We only needed two vectors.
 
@@ -540,16 +522,7 @@ This is why the horizontal lines remain horizontal while the vertical lines tilt
 
 <p><strong>Interactive:</strong> Select **Rotation** and **Shear** to compare their grid motions.</p>
 
-<iframe data-qm-embed
- src="../animations/animation-03.html?embed=1"
- title="Animation 03 — Rotation, shear, and custom matrices"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-03.html">Open Animation 03 — Rotation, shear, and custom matrices in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-03.html?embed=1" title="Animation 03 — Rotation, shear, and custom matrices" width="100%" height="897" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 ---
 
@@ -587,7 +560,7 @@ The square becomes a **parallelogram**. The key point is not that you must draw 
 
 ![A custom matrix with columns (1,2) and (3,1).](../images/concept-10.png)
 
-<p><em>Interactive:</em> Choose **Custom**, change the matrix entries, and watch how the grid follows the columns. <a href="../animations/animation-03.html">Open in full tab</a> (embedded above).</p>
+<p><em>Interactive:</em> Choose **Custom**, change the matrix entries, and watch how the grid follows the columns.</p>
 
 **Check your understanding:** For this matrix, where does $(2,1)$ go? Using the columns, $2(1,2)+(3,1)=(5,5)$.
 
@@ -634,16 +607,7 @@ This exactly connects back to Chapter 02:
 
 <p><strong>Interactive:</strong> Use **Step** to follow a grid collapsing into $y=x$. Compare it with the custom matrix from the previous section.</p>
 
-<iframe data-qm-embed
- src="../animations/animation-04.html?embed=1"
- title="Animation 04 — Collapse the plane onto a line"
- width="100%"
- height="120"
- style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb;"
- loading="lazy">
-</iframe>
-
-<p><a href="../animations/animation-04.html">Open Animation 04 — Collapse the plane onto a line in full tab</a> if the embed does not load.</p>
+<iframe src="../animations/animation-04.html?embed=1" title="Animation 04 — Collapse the plane onto a line" width="100%" height="954" loading="lazy" style="max-width:980px;border:1px solid #dce4ef;border-radius:12px;background:#f3f6fb"></iframe>
 
 **Important nuance:** Squashing an entire plane to a line is still a linear transformation. “Linear” does **not** mean it must preserve areas, lengths, angles, or distinct points. It preserves **addition and scalar multiplication**, including when many different input points end up at one output point.
 
