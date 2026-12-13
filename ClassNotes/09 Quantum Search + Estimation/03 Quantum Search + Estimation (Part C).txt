@@ -1,0 +1,1117 @@
+Hi, Professor. Very good morning.  I am an audible professor. You are on mute, I
+guess. Yes, you are audible.  Yes, yes. you. Dush, we also need to decide about
+the classes which you going to miss.  Like, we initially had a plan to have a
+class on 2nd and 3rd. Got it. Can I call you right now? Yeah, sure.  We are
+starting to have some participants to join. In the meantime, if you have any
+questions from the last lecture,  you can ask me now.  So there is a question
+saying that, sure algorithm can be discussed. I think it's already covered. 
+Like if you any questions, you can ask me.  I'll be happy to answer.  But
+discussing complete algorithm again, it takes too much time. Yeah. But if you
+have any specification, please ask. Good morning. Yeah. So I think let's get
+started.  It's already five minutes and I don't see it. Okay. So let's start. I
+don't know like how much to expect. So there is a question that complexity is
+measured by number of times Oracle is used. Now if we get one earlier than N one
+times, that's the complex and then included up to the iteration till we. Okay.
+So all that complexity analysis, which you're done like specifically for rovers
+or like I'm sure like even for the earlier algorithms, which you've seen, we
+have done a worst case analysis that says that Whatever the input is, you will
+not require more than these many number of vertical calls.  So this is what we
+are doing. Even if it's possible for many of the inputs,  you are able to find
+the solution way faster than what we expected. But this is the worst case
+analysis where we say you will not require resources more than this.  OK, so I
+should first complete this. Yeah.  And why we care about oracles? Because we
+feel like these oracles are the most expensive ones.  usually,  like at least
+for Grover's algorithm, you might have realized that if you have a good
+implementation of this base oracle,  then the rest of the things can be done
+with around the same amount of resources. And they are also based on some very
+basic gates, which are easy to implement.  ideally, query the number of queries
+and the time. they are related and it's possible that time might be way larger
+than the number of queries.  And, the good thing about these algorithms
+specifically for growers algorithm is the query complexity is almost the same as
+time complexity. had, we are not,  they're not too far.  there is increase, they
+have difference of one small constant, but then there is a question, which is
+that why we are always starting with zero zero. So we all like, we will always
+like to start with a state, is easy to prepare.  So. Otherwise,  like,  how do
+you assume that, let's say, in place of zero zero, I can also start with plus
+plus, but I should always start with the states which are easy to prepare. So,
+physics allows us to say that we can always start with that zero zero or cat one
+one, because those are the states which are easy to prepare. So, that's why this
+is the rule which everyone follows that whenever we define an algorithm, we
+assume that all the qubits which is given to us, they are initially set to zero.
+ And if you want them to start with something else, then you pay the cost to
+prepare them starting from zero to whatever state you want to. So that's an
+option.  And the reasoning is it's easy to prepare these traits.  Oracle calls
+are dependent upon the number of iterations.  Yes. So Oracle call like number of
+Oracle in the grow number of Oracle calls is same as the number of iterations of
+this, this global step. We call it draw step when you make one face Oracle and
+then you make one diffusion operator. So both of them combined is called a
+graver step and Oracle calls is same as the number of steps.  Yes.  If we
+already knew what we are to find one, one in the input, what is the agenda of
+this algorithm? No, we, we don't. Okay. So what we know is let's think about in
+this way that we are given some inputs. Okay. So we are given, let's say, n many
+numbers.  And your goal is to find a number which you're given n number, and you
+are given access to a function f, which given a number, it will tell you whether
+that number is good or bad for it. I'll just say is bad,  good or bad, or you
+can also consider if that, if you evaluate function on those numbers, it will
+give you either 0 or 1. So you want to find the number which will give you 1. 
+If you try to compute this for all the inputs, it's very, very expensive. So
+there we try to use the power of quantum and do it in less number of queries. 
+So we like, we only know that this is the criteria over the number which you're
+going to pick that this is the criteria it should satisfy. And even that
+criteria is so weak that it's embedded inside the function F and we don't know
+what is the functionality of that function F. We are also assuming that, we
+don't have any idea how this function F is working. We'll just say that we'll
+evaluate the function on all the inputs, and we want to pick an input where this
+function evaluates to 1. You can compare this with the example which we've seen
+in the previous lecture about satisfiability. So in the case of satisfiability, 
+your function F was,  give me any input. I will just evaluate the input on this.
+Just give me a second. I'll try to write it down.  If you compare this with
+satisfiability problem,  so in satisfiability you have these variable x1 to xn. 
+And let's say clause is, let me be very specific.  Let's only pick four
+variables. These are Boolean variables, so they can be either true or false. 
+Let's say they can be either 0 or 1. 1 denotes true, 0 denotes false. So x1 or
+x2 or x3 and OK. Let's say these are the three clauses.  So your input will be
+all possible. Like if you want to solve a satisfiability problem, what is the
+problem you want to solve? You want to solve that you want to find an assignment
+to these four variables, which satisfy all three clauses. This is what you want
+to do. And the other way of seeing this is that you have input, which is zero,
+zero, zero, like all possible assignments to this. So all possible assignments,
+these are two to the four possible assignments. And you want to check on which
+of the assignments the function evaluates to 1. And what is the function? 
+Function takes these values, put into these clauses. If all three are satisfied,
+then function will say 1, otherwise the function will say 0. So if you're able
+to find an assignment from this on which the function evaluates to 1, then that
+assignment says that you are also finding a solution for this satisfiability
+problem. But in this case, you know how your function, you know the inside
+working of your function. So it's possible that this problem you can solve it
+faster. But usually when we think about the problem on which Grovo is working,
+which you call unstructured search. In that case, we don't even know what is
+inside this function, how this function is evaluating to one, how this function
+is coming, evaluating to zero. We only know that, okay, these are the inputs on
+which these functions will evaluate to either zero or one. We need to find a
+value on which this function evaluates to one. One simple idea was evaluate the
+function on all the inputs and pick the one where the function gives you one.
+But that is expensive that requires n number of calls to the function. And what
+we say is through Grover, can do it in Grover can do it in square root and
+function calls.  So this is why we say that Grover is very powerful for almost
+every problem you can apply Grover. And this the square root bound is assuming
+that there is only one input where the function evaluates to 1. If there are
+more inputs, you can also improve this to something called a square root and
+over T. This is what we've seen where T is the number of solutions where
+function is 2.  So how are oracles implemented and designed?  So usually these
+oracles are for every application, this oracle has some meaning.  So let's say
+in case of satisfiability, what is the oracle? Oracle just takes these inputs
+X1, X2, X3 and apply these things. compute whether they are all ones. If they're
+all ones, then they're good. Then it will output one. So Oracle in most of the
+application, it's a classical function.  Like first you need to think about what
+is this function. If this function has a classical representation and in the
+classical representation, it has a small circuit. Then we can say quantumly, you
+can also generate this face Oracle with a small enough circuit.  That this is
+slightly tricky. I don't know whether we have done this thing that for every
+classical circuit with the same number of circuit size, can also build a quantum
+circuit.  So this is what you can do. So depending on your application, this
+oracle has some meaning. In this case,  I already mentioned your oracle. This f
+is compute these three values. Put x1 here, x2, x3, all these values. If all of
+them are satisfied, your f of x will be 1. Otherwise, your f of x will be 0. So
+the simple thing can be designed by a simple quantum circuit.  So most of the
+time, depending on the application,  almost for all the application, it's very
+easy to design that circuit.  But it is application dependent. There is no
+general circuit for f. It depends on which f you are giving to us.  So I hope
+things are clear.  So again, to summarize, how to implement f, that depends on
+the application. Most of the time, f has a very simple classical function. So if
+you have a simple classical function, you can always come up with a similar size
+quantum circuit. And that is enough.  And the problem which we are solving is we
+really don't know which input we want to find. We only know a criteria that we
+want to find an input where the function evaluates to 1.  And that is not a easy
+task.  One idea is you evaluate the function of all the inputs, which will
+require a number of calls. And we are saying that you don't need to do a number
+of calls. If you allow superposition calls, you can do it in square root and
+cons.  Okay. So are we good? there are any questions, any more questions,  post
+it here.  Is it not fair to compare classical and quantum in terms of classical
+time complexity as there we are taking the worst case where, is at the end of
+the list.  So in both the cases, like I think, I think there was some confusion
+in both. classical algorithm and quantum algorithm, which we have, whatever the
+comparison we are doing, that is for the worst case.  We are not making, like
+for both the algorithms, we are making a worst case comparison. But worst case
+comparison and the randomized analysis, these two are different things. So when
+we say our quantum algorithm works with this much time,  works with this much
+probability, so on every input, this is the probability.  Like let's say I'm
+saying that my algorithm outputs finds the element with property 1 over 4. So
+you give me any problem with the growers where the work can work, I will find
+the solution with 1 over 4 probability. And I can repeat it and increase the
+probability.  And we want the similar kind of guarantee with the classical
+algorithm. And that is where we are doing the comparison.  So in both the cases,
+we are doing the worst case comparison. And of course, this is not fair because
+the resources which we are assuming I think it's a very nice point that
+resources which we are assuming in quantum is very superior because we are
+assuming that your function is allowed,  function evaluations are allowed in
+superposition.  that is a function property which we are assuming than what we
+have in classical because classical we are saying function, you give me a
+particular input, I will tell you what the value of the function, but you are
+saying I'll give you a superposition state, you apply the function on the
+superposition state and create the superposition of the function evaluation. Of
+course that is stronger,  but quantum can make use of that. In classical, there
+is no notion which is comparable to this. Can you me a quick walkthrough of
+Shor's algorithm as well? haven't understood it very well.  Okay. So about
+Shor's algorithm,  let's see. Okay. We'll, we'll probably try to cover it in one
+more time. Like what I will do is when I will talk about crypto, like I'll be
+talking about post quantum crypto and quantum cryptography. At that time, I'll
+try to give you an overview of Shor's algorithm.  yeah, we're good.  Let's move
+on. And the good part, like if you are still finding some issues with the
+Grover's algorithm, what we're going to do today is also similar to the
+Grover's. So techniques are... very, similar even for amplitude amplification. 
+So it's kind of a repetition of what we have seen.  So probably it will refresh
+your concept.  So about today's class, we'll try to cover a problem which is a
+variant or which can be seen as a generalized variant of unstructured search,
+which we call amplitude amplification. And if time permits, I will also try to
+do a lower bound which sees that Grover is optimal. Grover is optimal in a way
+that using quantum, can't do the unstructured search in less than square root n
+over t queries.  So we'll see how much we are able to cover in today's class. 
+So let's start. So what we have done in the last lecture is Grover's. So how
+Grover works is like you start with a you start with an uniformly randomly
+random sheet.  in the marked item in unsorted list. Yes. Yeah. So there is no
+meaning of sorted because marked item has a very different,  you don't know
+which item will be marked. You can just evaluate and then tell if the item is
+marked or not.  So you start with a uniform superposition of all the inputs.
+This is where you start with. And then you see that this vector lies in a 2D
+plane defined by good and bad. So what is bad? So this bad is uniform
+superposition uniform superposition of all unmarked  And you have something
+called good, which is uniform superposition of all marked seats. So this is what
+we have. And what we realize is that this cat tree, which is the uniform
+superposition of, let me also write cat tree uniform superposition of all input
+street.  Now, the first thing we notice is that this cat v is sine theta cat
+code plus this is the initial state which we have.  So you can write your cat v
+as a superposition of cat code and cat pad. This is what we can do.  And then
+what we try to do is we have two operations. One is the face oracle. What face
+oracle will do is if you have this  I think you can see your screen.  Okay. So,
+Srinikesh, can you try again? Like, because I'm able to see my screen. I'm using
+two screens and my third screen is available on my laptop.  So what will be the
+role of this face Oracle is you start with your uniform separation state. And
+when you apply the face Oracle, this is like doing a rotation. doing a
+reflection around this cat-pad. So after applying the phase oracle,  your state
+will move over here. State will move to this part.  So this is the part where
+your state moves to. And this is what we call, let's say,  you start with ZF is
+your phase oracle. This is ZFE. So everything moved by angle theta from here.
+Now, the second operation is a diffusion operator. So diffusion operator says
+that it will be again a reflection.  not around cat B, this will be a reflection
+around cat V, which is a uniform suppression state. So this is the state around
+which you will do the reflection now. So this is the current state. We are
+reflecting around this part. So now let's see like at what angle we are right
+now.  So if you see we are two theta angle away from cat V. So what we'll do is
+like when you do the reflection, you go to the other side with two theta angle.
+And then you try to see how far you are from cat-bad and cat-code. So you have
+an angle of 3 theta from cat-bad. So now if you look at the state at this point,
+after applying both the operation once, so what you have sine 3 theta cat-code
+plus cos 3 theta cat-bad. This is what you get. So what you did is you have
+increased the amplitude of cat-code from sine theta to sine 3 theta cat-code.
+This is what you achieved. And if your sine theta is something very close to 1,
+then if you do the measurement on the state,  very likely you will get elements
+from catcode. And which is catcode, which consists of all marked states. And
+this is what we want to do.  And the idea over here is, if you try to repeat
+again and again, you will realize that you're going to theta angle away from
+catpad.  And where you want to stop is, you always try to move from cat bad to
+cat good, you will stop and you are closer to cat good. Whenever you are closer
+to cat good, you can stop and at that point if you'll do the measurement,
+whatever your theta is, sine squared of that theta will be the success
+probability. After phase oracle once again.  After phase oracle.  Okay,  so
+again, this was the initial point from where we started. So this is a uniform
+superposition of all states. The first step is a phase oracle. We have seen in
+the previous class that phase oracle will be can be seen as a reflection around
+cat-pad. So if it's a reflection around cat-pad, right now you are theta angle
+above from cat-pad. So when you will do the reflection of cat-v with respect to
+this cat-pad, which is the phase oracle, you come theta angle below cat-pad. So
+you come over here. This is the state just after phase oracle. Now what is the
+second step? Second step is a diffusion oracle. So in diffusion oracle, it's
+again a reflection but around this uniform superposition street,  which is
+Katwi.  So where we'll land after this one? First we need to see how far we are
+from the state. From this state, we are 2-3 triangle away. So if you do the
+reflection, we'll be 2-3 triangle away on the other side. So after doing the
+diffusion operator, we are 2-3 triangle away from Katwi. So we reach over here.
+This is the place where we'll reach. And if you see the angle of this state from
+the cat bag, this angle is 2 theta from cat V and cat V has angle theta from cat
+bag. So totally this is 3 theta angle away from cat bag. And now if you try to
+write the state in terms of sine theta and cos theta,  this is the state which
+you will get that after applying one phase oracle in one diffusion, have sine 3
+theta cat code, cos theta cat bag.  So this is what we achieved.  And so you're
+seeing both the operations and the probability of successes at any moment after
+k iterations of this. The probability of successes sine squared 2k plus 1 theta.
+After k step this will be the angle which you'll have. And what do you want is
+this 2k plus 1 theta should be closer to pi by 2. If your 2k plus 1 theta is
+closer to pi by 2, this quantity will be closer to 1. And that is your success
+probability.  And what we have seen in the previous class that if you'll pick
+your and number of rotations of around square root n over t, then you can
+achieve the success probability of 1 minus t over n, which is good enough.  If
+you do the rotations for pi by k for these many times, then your probability of
+success is 1 minus t over n. This thing we have done in the last class.  I'll
+share the slides, but this thing we approved in the last class. We'll also do
+this thing for the amplitude amplification today. And both the analysis are
+almost the same. So if you're not able to follow in the last class, please try
+to do it today.  So this is a recap of Grover search, which you have seen in the
+last class. And any questions about this?  OK, so let's move.  So you've seen
+Grover. We have seen Grover wrote it on the other side about the mean to. If you
+know theta,  why don't we flip on the other side about.  OK.  So if you know the
+theta. Like if even if you know the theta, it means you know how many marked
+elements you have in the input. But that doesn't mean that you can do the
+arbitrary rotation of the states because rotation, luckily you have two
+operations which gives you some kind of rotations. You don't have any operation
+which directly rotates the state by 90 minus like let's say if you are initially
+at the angle theta, if you can design an operation which rotates everything by
+90 minus theta, you don't have that. You can create such an operation only if
+you know the marked elements. But that is the problem we are solving. So without
+knowing the marked element, you don't know how to do the exact rotation. What
+you able to do here without knowing the marked element is rotation by 2 theta. 
+You can choose the axis.  We can,  what you said, we can choose the axis. Yes. 
+So please someone allow Sandeep to unmute.  Adarsh, can you allow Sandeep to
+unmute? Sure, sure, sure, professor. So these kind of situations consider all
+these challenges in mind.  good morning sir. Am I audible? Yeah, I assume. Yes
+sir. So in the first rotation itself,  we are flipping it downwards about the
+bad axis. Yes. Instead of that, if we flip about the axis, which is between V
+and good. Between V and good. Between V and good.  Yes sir. We know the theta,
+we know pi by 2. So this will be pi by 2 minus theta,  right? By 2. But okay, so
+to do this, what you need to do is you need, let's say you flip around certain
+vector this one. Yes, which is middle between V and good. So yes, exactly landed
+good right in the first.  Do you know the description of cat in this this
+vector? Sir, this would be you know theta right from theta you can calculate
+this angle.  No, so even from theta what you need to like to exactly define the
+state after theta you also need to know what is cat good, what is cat bad. You
+don't know how to create cat code. If you know how to create a cat code, just
+create a cat code and do a measurement on that, you will get a marked element.
+Okay. Yeah. So here we are.  Yeah. We have a complete supervision cat. We cat we
+use the position of all the states.  We don't have a way to create cat code or
+cat bad from the start. So in the first step, how are we flipping it around bad
+vector? So bad vector, we are flipping around with the face oracle. If you see
+the role of the face oracle is So what this is what you see in the last class
+that if you visualize face Oracle as a reflection, you will see that this turns
+out to be rotation around the cat back. Oh, it automatically.  Yes. Yeah. So if
+you apply face Oracle on a state, which is a superposition of get good and get
+bad, it will always be a reflection around the cat back. Okay. We cannot choose
+around which axis. No. So we do because we can prepare. around cat bad we are
+able to get that from the face oracle these are the only two reflections which
+we have. Thank you. Okay so let's move.  so about Grover, so we require k calls
+to the face oracle I think someone else asked this question so k iterations of
+Grover means k calls to the face oracle and around nk calls nk many other
+elementary gates to implement this diffusion operator so this is good But now a
+few points which are left. is, we always assume that we know the number of
+solutions. So what to do when we don't know the number of solutions? And that is
+the case. Most of the time, that is the case. We don't know the number of
+solutions. What can we do in that case? How do we stop without knowing D? So
+this is the first thing which we'll try to answer in today's lecture.  And then
+the second thing will be,  why we are just focusing on the unstructured search? 
+Let us think about a problem which is slightly more general, which is something
+like this that... I have a quantum algorithm A which let's say I have a quantum
+algorithm A.  I start with this. This is my output of the quantum algorithm and
+this output sheet has some good seats and some, it's just a solution of some
+good and some bad streets. And of course I can identify them by applying. I'm
+also given a function F here. Here by applying the technique of the grower, can
+I boost the success probability? So right now if I apply the function. If I do a
+measurement on this one,  this state, the probability of getting a marked
+element or probability of getting element on which this function evaluates to 1,
+ let's say that is p. The probability is p. Can I improve this probability to
+something more than what I can do by just repeating this algorithm and directly
+doing the measurement? So right now on this one, if I run the algorithm 1, do
+the measurement, then try to see if whatever output I'm getting on that function
+evaluates to 1 or not. the probability is p. If I want to increase that
+probability, I can repeat this and I need to repeat it around 1 over p times to
+get some constant success probability. But here what we'll see is, quantumly you
+can do that in square root of 1 over p. Square root of 1 over p in repetitions
+of this algorithm.  So it's a very powerful technique. It allows us to say that
+you just design a quantum algorithm, whatever quantum algorithm you design. If
+that has a smaller success probability,  I can boost that probability with some
+more quantum advantage. You don't need to rely on the classical idea that you
+repeat it many times, every time you do the measurement and then you see whether
+you're getting the right element or not. Quantumly, can do it something more.
+You can improve its probability. You can improve its probability with a square
+root advantage in the number of repetitions.  So this is what we'll do. And this
+is more powerful because this applies to almost all the quantum algorithm which
+we'll decide. And then there is a third part of this talk, I don't think I'll be
+able to cover today, but let's see, which is about the lower bound for these
+algorithms. It says that if your goal is to find,  if your goal is to solve this
+unsuccessful search problem, where you have exactly one marked element, you will
+not be able to do better than square root n. So somehow what Grover was able to
+do is that is the optimal thing. You will not be able to get much advantage
+other than what Grover has already achieved.  So this was quite surprising
+because when Grover gave this algorithm in the start, people thought that, okay,
+this is not possible.  Like how come quantum only has a quadratic advantage?
+Like before this, what you're seeing every place has an exponential advantage.
+And there was a belief that, okay, Grover might be missing some trick,  but
+within a year that there is a paper which appeared and they say, no, square root
+n is tight. You can't beat and the Grover's bound.  Okay. So good.  Let's see. 
+So kind of helps in error correction, wherein we are increasing chances of
+success in particular algorithm.  Yes.  So here, error correction is slightly
+vague term.  It improves your success probability,  your algorithm success
+probability.  that step is,  comparing to your classical way of improving the
+success probability, this gives you a quadratic improvement.  So let's see the
+first case, when the number of solutions  So anyone here who wants to first try
+this, like just want to give me suggestions what to do when we don't know the
+number of solutions. You already understand how Grover works. So we will not
+change the algorithm.  We'll just try to do a small tweaks so that even when we
+don't know the number of solutions, we are able to find a marked element with
+less number of iterations and with a good enough success probability. So if you
+any suggestions, please write in the chat.  You have two minutes. After two
+minutes, I'll just start the lecture.  Degrading gradation. Okay, what is this? 
+They need to explain. I don't understand these two terms.  second solution is
+find the probabilities.  How to find the probability?  That is also tricky. 
+Give me some algorithmic solution.  You need to tell me the way I explained over
+that these are the operations you do and this is the place where you need to
+stop. You give me some criteria to stop or modify my operation.  Sandeep is
+saying you see when it... starts reducing?  No, we don't know when it starts
+reducing. It's a quantum state.  What you can do is you can just apply a
+measurement and then whatever the output you getting, you can check whether that
+is a markdown.  But you will not directly know the probability.  Set a bound or
+limit on the iteration?  Yes, of course we need to do that. But how,  like what
+kind of bound, what kind of limit? So again, like coming on Sandeep's point in
+this one, we know that things are moving to theta away.  Even when we implement
+in the algorithm, we know to theta away, but we don't know the theta. we don't
+know whether we have crossed the good cat code, where we are. can only, what we
+can do is we can do a measurement, but if you do a measurement, like let's say
+if I apply two iterations and I do a measurement, then all the progress is lost.
+If I want to apply one more goer step, then I need to start from the cat V. So
+Doing a measurement is kind of your progress is gone.  And without measurement,
+you don't know where you are because you don't know the initial angle theta.  So
+it's good. I think you guys have at least tried to think about this.  So when I
+tell you the solution, will figure out where are the gaps.  So let's see.  So
+first thing to notice is this more solutions can also create a problem. Let's
+see. In the first case,  you have, let's say, You're doing 804 iterations of
+global step and you have to the part 20 elements.  so you have and to the board,
+20 elements. So if you have an element,  if you fix these parameters, you fix
+these many additions, you will do this algorithm will work really well.  When
+the marked element is one in that case,  after 804 iteration, you will like city
+land at cat code. So your success probabilities, but if you apply the same same
+algorithm, same number of iterations.  But now,  good part is the number of
+marked elements is 4. In this case, you will end up on this bad axis and if you
+do the measurement over here, you will not get a marked element. Ideally, when
+you have more number of marked elements, your algorithm should work faster or it
+should find the element with more success probability. But when you fix the
+number of iterations, with one when the number of marked element is one, it
+worked really well. And when the number of marked element is four, it performed
+quite bad. So it's not a clear cut. There's not a clear-cut solution which says
+that when you're more marked element, your algorithm will work faster.  So this
+the system key. So we need to see how to resolve this issue.  So I hope you
+understand at least the last point that why can more marked items make this
+fixed case strategy worse. Because number of marked element defines that with
+one Grover steps,  what angle of rotation you are doing. So it's possible that
+even when your marked elements are more, you're doing rotations with a higher
+angle. So it's very likely that you have missed your CAD code in that number of
+iterations.  So this is the issue.  So the problem over here is without knowing
+theta, we can't tell which Grover step. and land near a peak.  By landing near a
+peak is like landing near this cat-cooked state. What to do in this case? So
+again, this is also one more example.  The success probability always follows a
+sine curve, but this period of a sine curve is not known. So it's more about
+picking uniformly at random somewhere from the sine curve.  So in this example,
+the seven steps gives us, if you run the Grover for seven steps, get 99.5 %
+success. If you run it for 15 steps, get only 0.13 % success.  So more steps can
+be bad for your algorithm. You need to pick the ideal number of steps to get a
+good success probability.  So let's see, like, what are the ideas for here? So
+the first idea is you need to randomize your stopping time. You need to
+randomize how many iterations I need to do. So let's say you have some capital
+M, is the maximum number of iterations which are allowed. So we'll come back to
+capital M what should be the ideal value of capital M which we should pick.  So
+what you do is you pick a K uniformly at random from 0 to M minus 1.  You're not
+trying to guess the peak.  you are doing is you are picking a K uniformly at
+random from 0 to M minus 1. So M is a upper bound on the number of iterations
+and we'll see what is the correct value of M which we should pick. Then you
+choose K at random,  you run K Grover rounds, you do a measurement and verify.
+That's it, like up to this. This is your algorithm.  And now you repeat this
+multiple times. So let's see like what is the success probability for this one.
+So let's say if you are t over n, there are only 1 % of your elements which are
+marked and you're picking m equals to 3, then each k like your k has three
+choices. Either you can pick 0, 1 and 2. If you have k equals to 0, your success
+probability will be 1%. If your k equals to 1, your success probability is 8.8%.
+If your k equals to 2, your success probability is 23.1%. But with this above
+algorithm, what will be your success probability? With the above algorithm, your
+success probability will be the average of these three. Your success probability
+turns out to be 11 % in this case. So you are trying to achieve an average for
+all the steps where you make zero rounds, you make one round, you make two
+rounds, you make three rounds. So you are trying to find an average of the sine
+squared theta, sine squared 2k plus 1 theta for all the values of k from 0 to n
+minus 1. And believe me, if you're picking this, so this is equivalent to
+finding an average of this sine squared theta where theta goes from 0 to pi.
+Anyone here who knows what is the average of sine squared theta when theta goes
+from 0 to pi?  So we will anyway compute that in these lectures,  that value is
+half.  It turns out to be that in the worst case, your success probability is
+something closer to R. So if now in this setting, tell me like if M doubles,
+like if you increase the value of M, it will double the success probability or
+what will happen to the success, every success probability if you double the
+value of M? They mean same.  Anyone else?  So it's, think,  many of you are
+saying it doubles. So let's see,  let's go to the diagram, this diagram again.
+So what we are doing is, let's say your m was, initially your m was 7. Now you
+double it and you get 15. So what is the average success probability? Here is
+average of this quantity, this, like all these 7 points are. So sine square of
+all these 7 points and taking average of that. So that will be your probability.
+And when you have m equals to 15, you are also adding these, these averages. So
+if you see like your average over here, it will be the same because average of
+this part is same as average of this part. So even after increasing the value of
+n, your success probability has not, like average success probability has not
+increased. Now see one more case. When your initial m is equals to 3, so this
+is,  these are the first three points you are taking average of these. And now
+you increase your m equals to 6. So next three points are this. So in this case,
+your initial average, these three are small numbers, so their average will be
+small. But if you include above three more points, their average will be high,
+so combined average will also be high. So in this case,  your appraisers
+increased. Maybe you should add dampening. In fact, that penalizes if you
+overshoot pi by 2 somehow.  Yes. So we should try to find a way where we don't
+overshoot of more than pi by 2, but that is not in our control. And we are
+trying to find a way without making too many checks. So just doing some random
+number of fratrician will help us. That is what we are trying to do. So what we
+realize over here is it doesn't  really doubles the success problem. But now
+let's think about this. So you have your one iteration. This is your M. Now
+let's say I've already picked my M equals to 30. Now after this point, even if I
+pick my M equals to 40, 45, 50, whatever value it is, the average success will
+almost be the same because everyone has a good enough contribution of these two
+calls. So if you pick your M to be sufficiently large that it covers couple of
+and these complete oscillations,  then your success probability will not gonna
+change a lot because the initial contribution from them is already there.  And
+now if you pick your M to be on the upper side or if you pick your M to be the
+bottom side, it will perturb your success probability by a very, very small
+number. And that is what we'll try to see. That if you pick your M to be
+sufficiently big, then it doesn't matter if your M is 100 times that value or
+1000 times that value, your success, every success probability will be a good
+enough number.  That is what we'll see. But if your m is sufficiently small,  it
+will not cover one complete oscillation. In that case, your success probability
+can vary a lot, depending on what is the range of m we are computing.  So let's
+do that analysis. So we have seen is if your m is quite small compared to your
+oscillations of sine squared theta, then we don't know how the average success
+probability will go. It can increase, it can also decrease a little bit, so
+everything can happen. It can also increase by more than double factor. But when
+you cover, like if you're choosing your m to be sufficiently large so that
+covers some of the oscillation of the sine wave, at that point whatever value of
+m you choose, your success probability will be the average of the sine square
+curve. It will be very very close to that.  Now let's do this analysis.  So the
+exact statement over here is this random K lemma which says that let's say your
+angle is between 0 and pi by 2. It should be because your square sine theta is
+your sine square theta is t by n where e is smaller than n.  So of course your
+theta is between 0 and pi by 2. If k is uniform between 0 to m minus 1 where m
+is something larger than 1 over sine 2 theta. Okay, so only criterion m is, so m
+is larger than this 1 over sine 2 theta. If you choose n to be anything larger
+than this,  your success probability of your algorithm is 1 by 4, is at least 1
+by 4. Remember what is our algorithm? We pick a k uniformly at random from 0 to
+m minus 1. We do k rounds of clover and then we do a measurement. And the
+probability of success is probability of getting a marked element at that point.
+So this is our algorithm and we are gonna prove that the success probability of
+this algorithm is 1 over 4.  So let's do this. So first thing is what, how do we
+write it? Every success probability, this is how every success probability is
+written. That for every iteration like for k equals to zero, the success
+probability is what is the success probability for k equals to zero? It's sine
+squared theta for k equals to one. This is sine squared three theta.  This is,
+this is the success probability which we are getting for every k. And we are
+taking average of them. So let's say this is k equals to n minus 1 sine squared
+2 times n minus 1 plus 1 times 2 times and k is equals to 2.  2 to the power n
+minus 1 plus 1 times theta.  So these are the success probability for the fixed
+values of k and you're finding average of that is you take the summation and
+divided by n. That will be the average success probability and this is the
+statement which you have returned from k equals to 0 to n minus 1. So, let's
+see. So, this is the quantity which we are trying to measure. We want to see
+what is the lower bound for this P because we are interested in that the success
+probability is at least 1 over 4.  So, now the first thing which we can do over
+here is this sine squared 2k plus 1 theta will write that into some cos theta
+terms. So, here we apply this formula sine squared x is 1 minus cos 2x over 2.
+So, this is what you will get that your probability is 1 over m of uh sorry
+summation is here half minus cos now this 2x so 2x of 2k plus 1 is uh 4k plus 2
+theta okay and this complete term will be divided this complete term will be
+divided by 2 okay so now you have these things inside the summation now this
+half is half is not dependent on k so i should take it out and it will be
+because it will be m over 2 but then you have 1 by n outside,  so it will cancel
+out. You will get half minus summation cos over k plus 2 theta by 2 1 by n k
+equals 2, 0 to n minus 1. So this is what we had. We got up to this.  So now our
+goal is to try to just compute this summation. So this is a summation which we
+are interested in how to compute the solution of this. So here we'll try to see
+that there is a sine 2 theta term. If you multiply that terms with this one, so
+what we know is that... So that will come in the next slide. So let's see. So
+this is the term which we are trying to compute and we'll do that in the next
+slide.  So up to this, this is what I mentioned. Now let's go to the next one. 
+So here we'll use this one interesting formula that if you multiply... So we
+have to remember in the last slide we had terms like this that half minus 1 by
+2m summation cos of 4k plus 2 theta 2 is already out. Yes, this is the
+probability P. So we have this formula that if you will cos x you have cos x
+term and you multiply that with sine y 2 times cos x plus sine y what you get is
+sine x plus y and sine x minus y and this is good for us because In the
+summation,  like if you multiply these terms by sine 2 theta, you will get cos
+4k plus 1 theta and cos 4k plus 4 theta. And that will really help us in a way
+that these terms will come with a different sign because of minus over here. 
+And in the summation, most of the terms will cancel out. Only the term from the
+first and the last when k equals to 0 and k equals to m minus 1 will survive.
+Rest all will cancel out. And we'll see that.  So what we are doing, so this was
+the summation which we have. This is the quantity for which we want to do the
+summation. You can rewrite this quantity as something like this divided by 2
+sine 2 theta.  How to think about this is you have cos 4k plus 2 theta times 2
+sine 2 theta. Let's say I'm multiplying with this quantity. Apply the above
+formula that this is your x and 2 theta is your y. Applying this formula what
+you will get is So one is sine of x plus y. So here you will get 4k plus 2 theta
+plus 2 theta, which makes it sine of 4k plus 4 theta and then minus of sine of x
+minus y. Here x is 4k plus 2 theta and here is 2 theta. So you get sine of 4k
+theta. So you get this one. Now take a summation of this quantity like you are
+doing a summation of this. Let's apply the summation here k equals to 0 to n
+minus 1. So here you will also get a summation equals to zero to M minus one. 
+And that's it. I separate out this thing equals to zero to M minus. Now, if you
+see a term over here with K, it will cancel out with K plus one over here.  So
+because if you put K over here and K plus one here, these two terms are the
+same.  And the sign of that values are also the same because of the negative
+sign, it will cancel out. The only terms which will survive out of this is sign
+of 4 of m minus 1 plus 4 theta minus the first term of this is which is, so
+first term is anyway which is sine of 4 times theta times 0 which is anyway 0 so
+it will cancel out. So this will be the only term which will survive. Sine of 4
+m minus 1 plus 4 which is sine of 4 m theta. But remember this is like we wanted
+to compute cos of 4k plus 2 theta summation. But what we computed is 2 times
+sine 2 theta times the summation.  So what we get is cos of 4k plus 2 theta
+summation over k equals to 0 to m minus 1 is this divided by 2 sine 2 theta. 
+sine 4m theta divided by 2 sine 2 theta. This is what we get. I hope you are
+able to follow this calculation.  let's see. So let's put it over there. So as
+you've seen, like all these things will cancel out and what you will decide over
+m theta minus sine zero and sine zero is zero. So we'll ignore that. So this is
+what we get. Your summation is sine four m theta divided by two sine two theta.
+And let's put the summation inside or lay down.  So, so where do want to put
+this?  So half minus one by two m cos four k plus two theta equals zero to m
+minus one. This was our probability. And now we know a bound on this summation.
+So this is half minus 1 by 2m. This summation turns out to be this quantity,
+which is sine 4m theta divided by 2 sine 2 theta.  Now you see the expression. 
+And this is the expression of the probability. We know two more things. One is
+this m is at least 1 over sine 2 theta. Use this one. use this probability
+bound, use this probability inequality and tell me a lower bound. Take a moment,
+just stare on this equation and try to argue that this will be the lower bound,
+like p should be at least this much.  So only thing which you need to do over
+here is use the condition on m and then use the lower bound and upper bounds for
+sine theta.  Use these two things and then try to argue what will be your lower
+bound on p. Like you should argue that this is the value your p will like your p
+will always be above that value. Okay, and I want you to do it like I'll give
+you one to two minutes to think about this and do it. You just need to put the
+values of m, put this condition and then see what then see the nature of sine
+and argue that your p will be at least this much value. Okay, someone said half.
+ Okay, so please don't make it as put these equations and then argue like it
+should come mathematically.  Shouldn't be applied to the constant term. We have
+applied like this constant was half was inside this.  So because there was one
+by m factor which was outside.  you half you're summing up half from k equals to
+zero to m minus one. Then there was one minus m factor outside. So everything
+cancels out.  They want me to go there again like and yeah. So in this one, this
+one by m is here and this half is inside the summation. So if you see what this
+summation values with half is. uh, and by two and then multiplied by one by M
+you will get half.  So first thing, if I put a, if I put a lower bounds for M,
+it will increase this quantity or it will multiple of pi by four. Okay. I don't
+know from where you're getting pi. Someone said one by four.  Okay. Okay. Let's
+try to do it. Like we'll, we'll do it stepwise. So first thing, our goal is to
+focus on Our goal is to focus on this part. If you want a lower bound on this
+complete quantity, it means that you want an upper bound on this quantity
+because this is negation. You want to see like what is the maximum value this
+can achieve. Let's say if this can achieve something like 1 over 3, if this
+quantity is always smaller than 1 over 3, then we know that this complete thing
+will be at least half minus 1 over 3. So we want an upper bound on this
+quantity.  let's... the quantity which we have is... 1 by 2m sine 4m theta
+divided by 2 sine 2 theta.  We want that this quantity will always be less than
+something. So if you want to put less than than inequality on something, so I
+can always replace the term in the denominator by their lower bound. Like what
+is the lowest value they can achieve? Is that true?  Like yes.  So this is fine.
+ So now tell me like what should I do?  So the steps helps you like try.  So
+first thing is you notice the term in the denominator. This term is very bad. 
+Why this is very bad?  Because you have sine to theta in the bottom and you know
+that sine to theta can be arbitrarily small. It can be very, very small.  So
+then if this can be very, small, then this full term can be very, very large
+because one over something like 0.001 makes it one makes this term to be very
+very large but we have something over here that can fix that so it will be
+impossible to lower bound it will be impossible to lower bound this quantity
+because this quantity can go closer to zero so this is impossible but what we
+can do is we have a lower bound on this quantity and that comes from this bound
+this bound says that m times sine two theta is at least one so this m times sine
+two theta has a lower bound so this complete term like this full part, this full
+part. So m times sine theta is at least one. So this complete foot part, full
+part is at least one over four.  This full part is at least one over four. So we
+are good over here. Now for this part, like to get an upper bound, we need to
+choose an upper bound for this quantity and the upper bound for sine theta is
+always one. It can't go above one. So for the below part, we have a lower bound
+for one by four. For the above part, we have a lower bound for  Sorry, for the
+below part we have a lower bound for 4. Here we have upper bound of 1. So this
+complete thing can be said as bounded by 1 by 4. So you put 1 by 4, like you
+know that this quantity, this complete quantity is less than equal to 1 by 4. So
+then this p is greater than equal to half minus 1 by 4, which is p is greater
+than equal to 1 by I hope all of this makes sense. Like if you have any
+questions you can ask.  So that's why we are that's how we have argued that if
+you choose your M to be significantly large, if you if you choose your security
+please explain once more about one before I didn't understand the upper bound.
+Okay. So what we're trying to do is I'll repeat again. So up to this, the
+statement, I think I've been should be fine that this is the calculation that P
+is equals to this quantity.  Now we want an upper bound on this part because
+upper bound on this will give you the lower bound on the complete quantity. So
+this part, you put it over here. The main issue was this term is too bad, sine 2
+theta. This can be arbitrary small. So then the upper bound on this can be very
+very large. But that's why we have a fix on m. So we know that m is greater than
+equal to 1 over sine 2 theta, which means that m times sine 2 theta is at least
+1. So m times sine 2 theta is 1. So this complete term, because there is 2 and 2
+over here, this complete term is at least 4. Because m times sine 2 theta is at
+least 1, and 2m times 2 sine 2 theta should be at... at least 4. So this term is
+at least 4. So we have a lower bound for this term. For this one, we need an
+upper bound. So for this one, we know that this is a sine of some angle and sine
+of any angle is always less than equal to 1. So this is upper bound of 1, this
+is a lower bound of 4. So this complete quantity should be less than equal to 1
+by 4. And you put it over here, this is at most 1 by 4.  So p should be at least
+half minus 1 by 4, which makes it equals to 1 by 4.  So I hope you're good.
+Let's move on.  So I think it's just repeating the thing which I said over here
+that this is a bound you will get. So I have already included the proof. Like
+whenever I share the slide, you will see both the handwritten thing and also
+this.  It should be easy for you to revise.  So we know that the success
+probability is at least 1 by 4. Now there is only one challenge which we have.
+And that challenges how to choose them because the criteria on M is that M
+should be at least one by sine two theta, but how to pick that up.  And again,
+that quantity depends on sine two theta.  And the all reason of doing this
+random K thing is because we don't know the value of theta. So how do we do
+that? So the idea is like, if P is known, then you directly pick it, but that's
+not, that's not useful because if P is known, then you can directly find over
+these are the number of queries I need to make. These are the number of grover
+iteration I need to make and by this I'll be closer to pi by 2. And in that case
+the success probability was even larger 1 minus t over n. So why I will do that?
+this is not useful for us because in this case we know a better solution. The
+other thing is, so what you do is you pick your m2b square root n. So in that
+case,  that is upper bound and you don't even need to go above that. So that's a
+significant upper bound. Even if you have one solution, this is of course upper
+bound.  So your sine 2 data will always be greater than 1 over square root n. So
+this is the good enough upper bound,  square root n.  So that works.  But the
+thing which is wrong over here is that even if you have Once if your target
+equals to 1, then you are making square root n queries,  a square root n Grover
+rotations or Grover iterations. If you have t equals 2000, then also you are
+doing square root n Grover iterations. So this will work like this will work
+that with one or four probability you'll find a marked element, but you are not
+getting any advantage that you have more number of marked element. What you
+ideally want is you want without even knowing the t, you want to solve the
+problem in square root n over t. Grover iterations. Can we do this? Because that
+will be the best thing. This is the factor which we know how to do, like how to
+do in these many iterations. If you know the value of t, can we do the same
+thing without knowing the value of t? This is the thing we are trying to do. And
+this solution also doesn't get us up to this point. It only tells us that you
+choose your m to be square root n, and then you do this random k thing, and you
+will succeed with probability at least one by four. Every time you do k
+iterations and you do a measurement, you have a success probability of one by
+four. Right. So this is OK, but I'll still say this is not the best thing which
+we can do. Maybe there should be a better way of doing this. So a better way of
+doing this is, or the way which is used in practice is that you start at m
+equals to 1, and you grow it until it tries to succeed.  And so what you do is,
+first time you pick your m equals to 1, you pick a random k between 0 to m minus
+1. do the measurement,  do those many grow rotation, do the measurement. If it
+works, it's fine. If not, you increase your M by some lambda times N. So lambda
+is something greater than one. So every time you are increasing the value of M
+by some multiplicative factor, which is a split than one.  And you always like,
+if you fail, you repeat this, then you go to lambda squared times N. So this is
+how you are increasing. And once you're left this range of M, becomes closer to
+square root n over t, then you know that at that point your success probability
+is 1 over 4. So if your m is now closer to square root n over t, square root n
+over t, now every time you do K-Glover iterations and you do the measurement,
+your success probability is 1 by 4. So let's say you achieve m equals to square
+root n over t by going from these steps. Now random K lemma will give you
+probability 1 by 4. If you fail, you increase your m to lambda times m. Again,
+your success probability is 1 by 4 lambda square times and your success
+probability is 1 by 4. So now within few few repetition,  your success
+probability will already cross half or way beyond that.  So when you will reach
+this square root n over t term, your probability is good enough. It is way above
+half. And how many Grover calls did you made to reaching square root n over t?
+First time you made one Grover call,  second time you made lambda Okay, let's
+one second time you made lambda many calls because lambda times m is lambda. Per
+time you made lambda square, lambda cube up to the point when you reach square
+root n over t. This is let's say lambda to the power sum x. And if you try to
+compute this summation, these are the total number of grow calls which you made.
+Combining all the trials, this quantity is also equals to lambda to the x which
+is square root n over t. Because the total number of grow calls here is the
+summation is less than the square root n over t, you are not losing anything by
+doing this trial in a sequential way. So this idea, this idea where you are
+increasing your value of m every time by some multiplicative factor, this will
+not increase your query complexity and this will give you the desired success
+probability.  So this is what we do. Like let me just explain the algorithm
+again.  So grow the range. So what we do is initially you set your m to be some
+some small value and then you pick k from 0 to n-1. You prepare a fresh tree,
+run kgrowl around, then you measure and verify. If you are able to find a marked
+element, you are good. If not, you increase the value of m. You will never go
+above square root n because you know that by square root n you should succeed.
+So you increase the value of m. Again, from that range, you draw a k, you do
+this thing. And this will work. Like in this case, you will never go above
+square root n over t. This is the argument I'm saying that if like whenever your
+this capital M will go closer to square root n over t, you know that your
+success probability is half. Your success probability is 1 over 4.  So when you
+have capital M to be square root n over t, when you have capital M to be lambda
+times square root n over t, here lambda is 6 over 5. So with square root n over
+t as m, your success probability is 1 over 4. 6 by 5 square root n over t
+success probability is 1 over 4. Within two three repetitions, your success
+probability is already way above half. So you will succeed over here within a
+couple of steps. And the number of calls which you have contributed before that,
+the submission itself is way smaller than the number of calls you'll make in
+this quantity. So your number of calls will be around square root n over t. You
+don't need to make square root n number of queries.  So I'll not do a complete
+mathematical analysis, but I think some of you who know how to sum the series, 
+a geometric series, you might realize that the major contribution comes from
+when you reach square root n over t. And when you re-squared over T,  your
+success probability is anyway high. your algorithm will pass at that moment.
+This is okay.  How's the Lambda chosen again? Okay. Lambda is something which
+you're going to make a choice.  Like six by five is good because here we are
+also losing six by five. Like I'm making six by five more calls at every step.
+Six by five, like multiplicative factor more calls at every step. So six by five
+is arbitrary choice. You can pick. this number to be anything any constants
+greater than one that is good enough that has to trade off if you pick a larger
+number going from here to here you are making more number of queries so with
+probability three by four you need to make this in those many queries because
+here you will succeed with one by four probability with three by four
+probability will come over here again with one by four probability will succeed
+so three by four times three by four you will go into the next step so this six
+by four six by five it's way above one it is hurting over here that making more
+number of queries but if it's very small it is hurting us in the previous step
+when we are doing this. So you can pick your lambda to be 6 by 5 or let's say
+and anything which is just above 1 like even 1.1 will work for us. Okay so this
+is good so now you can confidently say that even when we don't know the solution
+there is easy fix that will apply this random K lemma with the   geometric
+increasing sequence of m. First we will try with m equals to 1 with the random k
+from 0 to m minus 1. Then m equals to 6 by 5 times whatever your previous one
+was. Again apply random k, pick a random k, apply it over. If you fail again
+increase the value of m. This is how you will work. You will repeat your
+algorithm and you know that whenever your capital N turns out to be square root
+n over t or closer to that value. you will succeed with a very good probability.
+ So this is, this is okay. So when complete description of Grover is done, if
+you have any questions you can ask, otherwise I'll move to the amplitude
+amplification part.  Like this iteration, can only find closer values, not the
+exact value, right?  So we're not finding,  what we want to do is we want to
+find a marked element. And I'm saying that through this, when your M go closer
+to square root N over T or At least cross square root n over t, your probability
+of succeeding in every random k is 1 over 4.  So with 1 over 4 probability, when
+m is square root n over t, you will find the marked element. If not, you repeat
+again, your m will increase, but by what factor? 6 by 5. But again, your
+probability is 1 by 4 of succeeding. So this probability is so large that you
+don't need to go like, let's say 10 times square root n over t. If your m
+crosses 10 times square root n over t, your success probability is anyway
+crossed something like 99%. So with 99%, when your m reaches 10 times square
+root 10 over t, you will find a marked element.  There is nothing like closer
+values. We are always saying that you are finding a marked element with this
+probability. If you're not finding a marked element, how far this is from the
+marked element, we don't have any idea. We're only saying this is the
+probability with which you will find a marked element. I hope it makes sense. 
+Okay, so let's move. So let's move to the second part of the talk, which is
+about Emptitude Amplification. That says that here the goal is to speed up any
+algorithm that succeeds with thermal TV.  And believe me, this is just a
+repetition of Grover,  so it's not gonna take much time. And hopefully in the
+remaining half an hour, we should be able to finish this.  So here the setting
+is that you have an algorithm. you have a quantum algorithm. So you have a
+quantum algorithm that means like you have a operation E that you apply in all
+zero state and you get a state. This psi is good that psi is some superposition
+of good and bad states and you do a measurement and then you apply the function
+S check whether the state is good or not. But this psi can also be written as A
+times ket code plus B times ket So these are all marked elements. These are all
+unmarked elements. But here I'm not saying that this is equal separation of all
+marked elements. This is equal separation of all unmarked elements. This can be
+anything. I'm just capturing the amplitude of all marked elements inside A,
+capturing the amplitude of all unmarked elements inside B. But catcode and
+catpad can be any arbitrary combination. It's possible that There's one marked
+element which is a very high amplitude, other marked element have a very low
+amplitude, so anything is possible. So in this setting, our goal is to increase
+this A. So this is what we'll do.  So what we'll assume that we are given a unit
+tree A, we know how to apply the unit tree A, and we'll also assume that we also
+know the inverse of A, so we know A dagger. So we know how to apply the unit
+tree A, we also know how to apply the inverse of A.  And think about this way
+that if you have an algorithm for which you have a circuit, you can always
+compute the circuit in the reverse.  Because of the reversible competition in
+quantum, this is always easy to design. And how to figure out whether a state is
+marked or not, you are also given access to the function, which evaluates to 1
+when the state is marked.  So this is the setting.  If you're not done with any
+amplification,  what you ideally do is, You start with all zeros, you apply your
+algorithm A, whatever state you are getting, you measure, you get some X, then
+you check whether that X is equals to one or not. And the probability of that X
+being equals to one is small p. This is initial success probability. If you
+compare this with Grover step,  so what is Grover here is in the search one is
+you start with all zeros, you apply Hadamard.  You prepare a uniform
+superposition. Uniform superposition, you apply a measurement, you get an
+arbitrary state.  that arbitrary, what is the probability that uniformly random
+state is a good state? That probability is t over n. So again, like here, we
+replace the uniform superposition, which we do for Grover, with any arbitrary
+algorithm. And that can come up with, that prepares a state,  which is a
+superposition of good and bad basis states. And it has a good state with
+probability p. So this is the status which we have right now. Now what we want
+to do is we want to improve its success probability that we want to amplify its
+success probability from p to something like some constant and let's say in this
+case our constant is 2 by 3. We want to do this without doing 1 over p
+repetition. With 1 over p repetition of course we can achieve the success
+probability to be any constant but without doing that many repetitions we want
+to output x with fx equals 1 with probability at least 2 over 3. That is what we
+want to do over here.  So let's move.  So here we'll also do the similar kind of
+thing which we did for Grover,  but it's different in a way that there were two
+reflections in Grover. One is phase oracle, the other one is diffusion. We have
+a phase oracle over here and we'll do the same kind of reflection, but diffusion
+here is slightly different. It will depend on the initial state which you have
+prepared.  First we'll do the face oracle which is flip the good component.  So
+whatever your good and bad states are there, when you apply the face oracle, you
+know that the amplitude for the good state will slip. It will change its sign
+when you'll apply the face oracle. So this is the first part. So you apply z
+good, which multiply good amplitudes by minus one. And this we can assume
+because we are given this function f.  So this z of f, we call it z of good
+here. This will multiply good amplitudes. and bad amplitudes for the bad states
+in instant change. This is exactly same as Grover. Now, the second operation
+which was there is rotating about the state which is given to us. So, if you
+remember like the rotation here like in the Grover what we used to get is cat-v
+which is uniform superposition which is the uniform superposition and we are
+doing the rotation around this. But in the case of amplitude amplification what
+is given to us is the state psi which is which we get at this one which we get
+after applying the algorithm one. The here our rotation will be as per this
+state not as per this one because this one doesn't have any meaning here because
+we already achieved to achieve the probability P this is the state which we
+which we which we have computed. So here we'll be applying the rotation with
+respect to the psi.  So and this is this is the reflection matrix. Now let's try
+to write this reflection matrix because we don't know the exact representation
+of ket psi. We know the states ket psi, but to create a diffusion for this, we
+need to write this as a matrix, which we know.  So two times ket psi. What is
+ket psi?  ket psi is a times this thing, replace to a to the n and then this a
+dagger minus i. So this is what we do like replacing psi. with a times get zero.
+ Now for this one, I can do the same thing which we did for lower that.  I'll
+take out a, I'll have two times minus identity and minus identity times a
+dagger. I can do this. If you multiply it again, you will notice that a and a
+dagger comes out here and this a and a dagger directly multiplied in this side
+will becomes an identity. So this is how I can write this reflection matrix R
+side. And this is something which we can create.  know how to circuit for A and
+A dagger is given to us.  And circuit for this, we know how to design. We have
+done this in the last class.  So I hope you remember the circuit for designing
+this one. It requires n many xkits and one multi-control z gate.  So now we have
+the circuit for both like we have a circuit for doing the flip around good
+component that comes from the function S you also have circuit to reflect around
+side and our algorithm will be exactly the same that you prepare A0 to then like
+apply A on this ket 0 you apply Q which is which is the combination of first
+doing the face oracle then doing the reflection about side you apply both of
+them k many times and then you measure and check and In this one,  your
+probability is like if your p was initially sine theta,  then after doing it k
+many times,  your probability must have increased to sine square theta. So this
+must have increased to 2k plus 1 theta. And this is what we'll see.  So let's
+move. So first thing is,  as I mentioned,  whatever the state is 0 to the n, 
+which is the state which is given to you, which you create after applying one
+time this algorithm.  We divide that into catcode and catpad.  So catcode
+doesn't mean that it's a uniform superposition of all marked states. Given any
+arbitrary state, are dividing the amplitudes for marked one and marked one. It
+can mean any combination. So you divide this in catcode and catpad.  This is the
+initial picture. This is catpad and catcode. And it is defined as per the site.
+It doesn't have a independent meaning. The only meaning it has is that it's a
+superposition. It's some kind of superposition of unmarked states. This is a
+superposition of marked states.  This is what we have. And here currently the
+success probability is sine squared theta. So if you measure just on psi with
+sine squared theta probability, you will get a marked element. So this is
+exactly the same picture as we have seen in the Grover's algorithm. Now apply
+the first step.  So remember, remember this picture like we're learning. back to
+this. step is sine of the good part, we'll change the sign of the good part and
+let's see how this thing will be done. So we'll apply the Oracle ZF. So if
+you'll apply the Oracle ZF or let's call it Z code. what's the role of like,
+should have kept the notation same. So assume this is ZF. What is the meaning of
+a face Oracle? Like it always flips the sign of a marked element or a good
+state.  You're saying M2M location is another algorithm.  It's another algorithm
+in a way that The diffusion operator in Grover is different than the diffusion
+operator which we have here. So Grover algorithm is a special case of amplitude
+amplification. So amplitude amplification works for any arbitrary algorithm
+which has some success probability p, you can boost that success probability.
+And you can also see Grover as an amplitude amplification problem where the
+initial success probability is you create a uniform superposition state. And
+then you want to increase the success probability of getting a marked element. 
+So amplitude amplification is a special case and it's  Grover's algorithm is a
+special case of amplitude amplification, but the algorithm which we have seen in
+the Grover, the similar algorithm works for amplitude amplification. Because
+here this, let me go back.  Here this reflection is slightly more general. It
+depends on what is the initial algorithm which is given to us. So initial
+algorithm which is given to us is this A times,  like we are given this matrix A
+applied on all cat 0 gives you a state sign. In the Grover, you assume your A to
+be a Hadamard gate, which creates a new Pompous position. But here it can be any
+arbitrary thing which gives you initial success probability of P.  So I hope
+this is clear.  let's... Okay, so first operation is this ZF. So what it will do
+is we know that initially Psi, what notation I use,  yeah, so Psi, is A times 0
+to the n. This is sine theta. of cat code or state of cat back. This is the
+initial thing when you apply ZF on ZF on is and what you will get is this for
+all good states because here it consists of all the X which is good. It will
+slip its amplitude. And for this one, it will not make any change. So what you
+will get is minus sign to dark cat code plus cost to dark at that. This is what
+you will get. any constraints on A, we don't have any constraints.  This is
+given to us by user that A is a valid quantum circuit. So A is a matrix which
+represents a valid quantum circuit.  There is no constraint on it.  So, okay. So
+this is the first operation and this is the state which we'll get after the
+first operation.  So one example over here is let's say A creates this as a
+state. Let's say this is the state which we'll get from applying A on ket 0.
+When you do the face flip, are ket 1 and ket 2 are the good states. So ket 1 and
+ket 2 is good. Remember like in the case of Grover, initial state is a uniform
+superposition. But here is any arbitrary algorithm which creates this kind of
+state. It can be any weird state. It's a superposition of good elements and a
+bad element.  And for the good elements, we are trying to capture this into ket
+code. We are trying to capture these two into ket pad. So if you write this into
+cat good and cat bad, will be.  So let's write this as a sine theta.  So what is
+cat good over here? Cat good is a square root three by four cat one. What kind
+of cat can create such random amplitudes? Okay. So that depends on the
+algorithm. Like we are saying that you have any arbitrary algorithm. Now my goal
+is to just improve its success problem. So I'm not going into like what kind of
+get can create this. have, you can have a very, complicated algorithm that will
+do this.  So one by four times cut two, and then I need to make sure that it's a
+valid quantum state. So I need to divide it by three by four plus one by 16
+square root. Now it's a valid quantum state. And similarly, cut pad is one by
+square root two. cat3 plus 1 by 2 cat0 divided by 1 by 4 plus half square root.
+So these are the cat bad and cat good. So if you have this state and you apply
+zf on this, what you will get is half cat0 minus square root of 3 by 4 cat1
+minus 1 by 4 cat2 plus 1 by square root 2 cat3. So the first operation is zf and
+that gives you that just flesh the amplitude for good state.  So again, like I
+think many of you are excited to know like what kind of circuit can create this.
+So if we are not saying anything about A, we are just saying that A is some
+algorithm. The problem statement says that I'm giving you a quantum circuit for
+my problem and my algorithm succeeds with probability P. Now can you improve its
+probability to some constant by just repeating my algorithm 1 over square root P
+times. Because classically, if I involve if I just try to like if you give me a
+quantum algorithm that success with probability p and if I want to improve its
+success probability classically what I will do is I'll run the quantum algorithm
+do the measurement look at the output repeat this multiple times I need to
+repeat this one over three times to get a constant probability but I'm saying
+why you need to like you don't do that you again apply quantum like quantum on
+top of your algorithm again and improve its success probability to a constant by
+repeating your algorithm 1 over square root p times. I'm not making any
+assumptions about a over here. It can be any arbitrary algorithm.  So this the
+state which we get.  So we moved from sine theta ket code plus cos theta ket pad
+to minus sine theta ket code plus cos theta ket pad. We moved over here. So just
+by applying the first phase flip oracle. Again, same similar to the Grover that
+your angle goes from theta to theta over here to theta below.  Then the second
+operation, which is different from Grover. So in Grover,  we did the reflection
+around this cat V, which is a uniform superposition. And this was the circuit
+for doing this. But here I will... I will not do the mirror around this state, I
+will do the mirror around the initial state which is given to me. Psi a zero to
+the n. And to create a circuit for this, we already seen that R Psi can be
+written as a. And this reflection matrix I can create. I don't know the exact
+description of Psi, but I can still create the reflection matrix of R Psi
+because it only depends on a and a dagger. I know the circuit for a and a
+dagger. And this is see all whose circuit we already designed in the last
+lecture.  Okay, so we'll do the reflection around this.  this is the step you
+first apply,  because these operations are first you apply this, then you apply
+this, and then you apply this. So these are the operations which we'll apply. 
+Okay,  so we already seen that these two are like this is the description of R
+psi, and R psi means that we doing the reflection around psi. So from now
+onwards, we use this to analyze our algorithm. You already know that the circuit
+for this is easy to compute.  So this is the starting state.  Let's see picture
+by picture what we would have said.  So this is the starting state size sine
+theta cat code plus cos theta cat pad. This is the initial thing you apply. 
+What you will do, first you will apply this phase flip tag. You will go over
+here, phase flip tag.  So what you get is minus sine theta cat code plus cos
+theta cat pad. This is what we get. Now the next operation is you need to do the
+reflection around ket psi. This is what you need to do. So you do the reflection
+around ket psi. are initially theta angle here and theta angle below.  So you
+two theta angle from psi. So you will go to two theta angle on this side. So
+after doing the reflection around psi, you will reach theta plus two theta which
+is sine three theta, sine three theta ket code plus  And because your theta was
+30, so you execute each at get code. So again, this is how this algorithm work.
+The picture is exactly the same as Grover. The only thing is Grover, in Grover's
+algorithm, this psi was different. This psi was a uniform superposition. Here we
+are saying that we'll create the psi, we'll use the psi,  which comes from this
+initial algorithm.  So we are able to move the state to the good part. Again,
+here we are saying that this is this a0 to the n. It is some combination of good
+and bad. It's possible inside this the marked and unmarked elements are
+distributed in some weird way, but the relative amplitude will be preserved when
+we increase the amplitude for good states. So this is about amplitude
+amplification. So this is an example where we just apply one shot of this
+algorithm and we improve the success probability to one.  The thing which you
+need to notice is amplitude amplification is over with Hadamard replaced by the
+initial algorithm A. So Hadamard just created a uniform supervision over all the
+inputs, but maybe your algorithm is so great that it already created interesting
+supervision of good and bad elements. And now you just want us to improve its
+success probability. And to improve its success probability, one round will mean
+that you apply first phase flip and then you apply reflection round cut side.
+And these two reflections will also contribute to some kind of rotation.  So
+this is what we have seen.  So if you compare everything in Grover, the starting
+state was Adamant applied to CAT 0. Here the starting state is any algorithm A
+applied to CAT 0. I should hear this is ZF only.  So then the first step was to
+apply the phase oracle. Second step is you apply the reflection. In Grover,  you
+do the reflection around uniform separation.  Here we are doing the reflection
+around ket psi.  this you need to repeat it square root t over n. Sorry, your
+initial angle was square root t over n. And here the initial angle is square
+root p.  And this thing you need to repeat it square root pi by 4 times square
+root n over t. And here you need to repeat it pi by 4 times pi by 4 divided by
+square root p.  I think this analysis is also very simple because we always do
+this analysis with respect to the initial sine theta. So in the same analysis,
+if you just see how many rounds we need to do, you will get this bound.  So this
+is good. Again,  for completeness, will do the analysis that after k rounds, the
+angle is 2k plus 1 theta. Initially, it was sine theta. It applies k many
+rounds. And then you do the measurement, your probability of getting a good
+element is sine squared 2k plus 1 theta.  So again we ask the same question how
+many rounds?  idea is stop when the angle is nearest to pi by 2. The same
+analysis which we did for Grover that initially sine theta is known to be square
+root p. You want that sine 2k plus 1 theta to be close to 1 which means that 2k
+plus 1 theta is close to pi by 2 which gives you that you should choose k to be
+closer to this quantity pi by 4 theta minus half. And the closer to this, the
+nearest integer is key and you pick that as the key.  And if you will repeat
+your iterations came any times, then you can show that your success
+probabilities after those many case steps is one minus P and the number of
+rounds this key comes out to be part by four divided by square root P. Okay. And
+what is the total cost in every round? You are applying one phase Oracle. You
+are applying one, a you're applying one in US. and you're doing K many rounds so
+here the dominating factor is 1 over square root P so you are around square root
+pain 1 over square root P times you are applying all these or methods. So I
+think like I'll just stop it over here for today and in the next class we'll
+have many many things to cover so I think like all these things are dependent on
+your understanding for this. So what we have covered till now is we are solving
+the problem called unstructured search.  We solve this by Grover's algorithm
+requires square root of n over t queries. And I can also say square root n over
+t number of gates like other than that Oracle, the rest of the gates are around
+square root n over t. So square root n over t queries to face Oracle.  order of
+square root n over t elementary gates. So if face Oracle is easily
+implementable, these parts is also easily implemented. This is what you've seen.
+You have seen what to do when t is unknown. When t is unknown, we can also do
+the same thing. This is what we have done in today's class. This is covered.
+Then you have seen that this problem of please provide one real time symbol
+where you can use the worst algorithm. Yes, so this is what we'll do.  The
+second thing we should do is amplitude amplification. We are saying that you
+give me an algorithm A which creates a superposition of some good and some bad
+states. Can you increase the probability of, can increase amplitude of these
+good states to something closer to 1? And we are able to do this and we are able
+to increase this to any constant in 1 over square root p many queries.  Now, 
+the template for the next class is in next lecture, we'll cover applications of
+Grover.  So this is one thing where I'll cover some real-world application, 
+like some real-world exciting problems,  for which we don't know any good
+solution in classical, but quantumly we can find a good solution. This is the
+first thing we'll cover in the next lecture. The second thing which we'll cover
+in the next lecture is minimum finding. So if you are given lot of numbers and
+your goal is to, if you're given a list of numbers, your goal is to find a
+minimum number in that list. If you try to do that classically, it requires N
+queries.  Classically it requires you to see all the numbers, but quantumly you
+can do it in square root N number of queries. After this, my goal is to stall
+some more applications like element distinctness, which requires me to go
+towards random walk, which I will avoid doing it like this part. will probably
+not do it. I will cover element distinctness in a way that it's motivated from
+the Grover's algorithm. So I will cover random walk without describing a random
+walk to you.  So if you already know random walk, it's good. If not, then also
+it's good that after knowing this algorithm, if you'll read about a random walk,
+then you will be able to make a connection. Okay. This is our random walk.
+Works.  Because if I try to explain the random work, will take too many
+lectures.  So it's good that first you see how that this technique is used and
+then you try to generalize that technique. So this is what we'll try to do. So
+this is the plan for next Saturday. So next Saturday we'll spend on this. think
+I'll spend a good enough time on applications because many of you are excited
+about applications.  And this is also exercise for you that Please spend some
+time because this unstructured search is a very, very powerful problem. It
+covers many, many real world examples. So you should also spend some time over
+the weekend or over the weekdays to think about this.  Traveling salesman
+problem,  then number of cities and is very.  Okay. So, okay. So first question
+about traveling salesman problem.  Yes, of course, any problem where you're
+doing some kind of search. that search can be replaced by a grower. Okay. That
+search can be speed up by a grower and that you can apply to any, any problem
+that you have. So you can also do into the traveling assessment,  but then then
+the thing which comes up is do we have an algorithm classically, which does
+better than a normal search or a brute force search. So if you have an
+algorithm, then you need to compare your quantum search with that algorithm. And
+there you may not be having a quadratic speed. But I'll try to cover that. This
+is the example in the last, in the next class. And then there is a question
+like, can we, can we talk about the eigenvalues of the Grover operator?
+Eigenvalue of the Grover operator?  Yes, of course we can talk about it. So this
+is one more topic, which is, which is left is about counting. Counting the
+number of solutions, which we are not covered.  We need to see like how much we
+will be able to do in the next class. Counting is one more, which I plan to
+cover and that, that comes from. computing the eigenvalues of the Grover
+operator. If you are able to compute the eigenvalues, are able to compute the
+number of solutions. And if you are able to compute the number of solutions, you
+can directly compute the m which was required in the unknown case.  you're
+right.  If we increase the amplitude, are we able to stay within the block
+sphere? Yes, we always because it's doing the rotation inside this two
+dimensional plane. So we'll never go outside this two-dimensional grid. So
+that's what we said.  It will always be, if your initial state is sine theta
+times some ket good plus cos theta times ket bad, it will always be a
+combination of ket good and ket bad. It will never be the case that you go
+inside this and change their relative amplitudes. It will always be in a space
+defined by these two vectors, because their operations always respect this. So
+let's see. Like these are the topics which I plan to cover. So applications of
+Grover, minimum finding, element distinctness,  and counting. Let's see how much
+we able to do in the next class next Saturday.  So I'll see you then. And by
+that time, please give the feedback and also share your interest out of these
+problems, which is something which you want me to definitely cover.  Because
+depending on the time,  I'm not sure if I'll be able to finish all four of them
+on Saturday.  OK, so that's it.  So Adarsh, is there anything else?  Thank you.
+Thank you, Professor.  Thanks, Suresh. Thanks for the session. Nothing for my
+end, Professor. I will put this across to as a poll with learners and get their
+priority topics and let you know. Yeah, sure. Thank you so much.  And please
+collect the feedback about the lectures, what part they are able to follow,
+where they're actually. I'll happy to look into that. Yeah, I've already posted
+yesterday regarding the reminder on feedback and the steps how to put the
+feedback. Learners, please go through the post and look at those steps and give
+the feedback on today's session, please.  Thanks so much. I'll see you on
+Saturday.  Thank you. Thank you, Professor. Thank you so much. Thank you.
+Bye-bye. 
