@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="356" viewBox="0 0 960 356" role="img"><title>The same weight can create different total changes</title><desc>Each rectangle represents one address. Its printed weight is under the square root in the hybrid bound.</desc>
+<rect width="960" height="356" rx="15" fill="#ffffff"/>
+<text x="28" y="37" text-anchor="start" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700">The same weight can create different total changes</text>
+<text x="28" y="66" text-anchor="start" fill="#506b7b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Each rectangle represents one address. Its printed weight is under the square root in the hybrid bound.</text>
+<text x="26" y="139" text-anchor="start" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700">Concentrated</text>
+<rect x="221" y="102" width="78" height="63" rx="10" fill="#007167"/>
+<text x="260" y="141" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">1</text>
+<rect x="313" y="102" width="78" height="63" rx="10" fill="#edf4f8"/>
+<text x="352" y="141" text-anchor="middle" fill="#506b7b" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">0</text>
+<rect x="405" y="102" width="78" height="63" rx="10" fill="#edf4f8"/>
+<text x="444" y="141" text-anchor="middle" fill="#506b7b" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">0</text>
+<rect x="497" y="102" width="78" height="63" rx="10" fill="#edf4f8"/>
+<text x="536" y="141" text-anchor="middle" fill="#506b7b" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">0</text>
+<text x="617" y="125" text-anchor="start" fill="#506b7b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Sum of weights = 1</text>
+<text x="617" y="156" text-anchor="start" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700">Sum of roots = 1</text>
+<text x="26" y="255" text-anchor="start" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700">Evenly spread</text>
+<rect x="221" y="218" width="78" height="63" rx="10" fill="#007167"/>
+<text x="260" y="257" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">0.25</text>
+<rect x="313" y="218" width="78" height="63" rx="10" fill="#007167"/>
+<text x="352" y="257" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">0.25</text>
+<rect x="405" y="218" width="78" height="63" rx="10" fill="#007167"/>
+<text x="444" y="257" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">0.25</text>
+<rect x="497" y="218" width="78" height="63" rx="10" fill="#007167"/>
+<text x="536" y="257" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">0.25</text>
+<text x="617" y="241" text-anchor="start" fill="#506b7b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Sum of weights = 1</text>
+<text x="617" y="272" text-anchor="start" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700">Sum of roots = 2</text>
+<text x="28" y="329" text-anchor="start" fill="#506b7b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Multiplying the root sum by two gives a total bound of 2 in the first row and 4 in the second.</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="407" viewBox="0 0 960 407" role="img"><title>A round has two distinct reflections</title><desc>The horizontal coordinate is bad. The vertical coordinate is good. Only the last operation changes the chance.</desc>
+<rect width="960" height="407" rx="15" fill="#ffffff"/>
+<text x="28" y="37" text-anchor="start" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700">A round has two distinct reflections</text>
+<text x="28" y="66" text-anchor="start" fill="#506b7b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">The horizontal coordinate is bad. The vertical coordinate is good. Only the last operation changes the chance.</text>
+<rect x="17" y="87" width="292" height="295" rx="10" fill="#f5f8fb"/>
+<text x="163" y="119" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">1   Prepare</text>
+<line x1="54" y1="238" x2="260" y2="238" stroke="#c3d3dc" stroke-width="2" stroke-linecap="round"/>
+<line x1="144" y1="146" x2="144" y2="308" stroke="#c3d3dc" stroke-width="2" stroke-linecap="round"/>
+<text x="137" y="156" text-anchor="end" fill="#ae510a" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">g</text>
+<text x="263" y="257" text-anchor="middle" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">b</text>
+<line x1="144" y1="238" x2="226.2724133595217" y2="190.5" stroke="#143247" stroke-width="4" stroke-linecap="round"/>
+<line x1="226.2724133595217" y1="190.5" x2="220.3624373272984" y2="199.7775095418192" stroke="#143247" stroke-width="4" stroke-linecap="round"/>
+<line x1="226.2724133595217" y1="190.5" x2="215.2828663963421" y2="190.97943460875294" stroke="#143247" stroke-width="4" stroke-linecap="round"/>
+<circle cx="144" cy="238" r="4" fill="#143247"/>
+<text x="161" y="341" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">30°</text>
+<text x="161" y="367" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Success 25%</text>
+<rect x="333" y="87" width="292" height="295" rx="10" fill="#f5f8fb"/>
+<text x="479" y="119" text-anchor="middle" fill="#754998" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">2   Mark</text>
+<line x1="370" y1="238" x2="576" y2="238" stroke="#c3d3dc" stroke-width="2" stroke-linecap="round"/>
+<line x1="460" y1="146" x2="460" y2="308" stroke="#c3d3dc" stroke-width="2" stroke-linecap="round"/>
+<text x="453" y="156" text-anchor="end" fill="#ae510a" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">g</text>
+<text x="579" y="257" text-anchor="middle" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">b</text>
+<line x1="374" y1="238" x2="570" y2="238" stroke="#754998" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="460" y1="238" x2="542.2724133595217" y2="190.5" stroke="#506b7b" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="460" y1="238" x2="542.2724133595217" y2="285.5" stroke="#754998" stroke-width="4" stroke-linecap="round"/>
+<line x1="542.2724133595217" y1="285.5" x2="531.2828663963421" y2="285.0205653912471" stroke="#754998" stroke-width="4" stroke-linecap="round"/>
+<line x1="542.2724133595217" y1="285.5" x2="536.3624373272984" y2="276.2224904581808" stroke="#754998" stroke-width="4" stroke-linecap="round"/>
+<circle cx="460" cy="238" r="4" fill="#143247"/>
+<text x="477" y="341" text-anchor="middle" fill="#754998" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">-30°</text>
+<text x="477" y="367" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Success 25%</text>
+<rect x="649" y="87" width="292" height="295" rx="10" fill="#f5f8fb"/>
+<text x="795" y="119" text-anchor="middle" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">3   Reflect</text>
+<line x1="686" y1="238" x2="892" y2="238" stroke="#c3d3dc" stroke-width="2" stroke-linecap="round"/>
+<line x1="776" y1="146" x2="776" y2="308" stroke="#c3d3dc" stroke-width="2" stroke-linecap="round"/>
+<text x="769" y="156" text-anchor="end" fill="#ae510a" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">g</text>
+<text x="895" y="257" text-anchor="middle" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">b</text>
+<line x1="691" y1="287" x2="881" y2="177.4" stroke="#754998" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="776" y1="238" x2="858.2724133595217" y2="285.5" stroke="#506b7b" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="776" y1="238" x2="776.0" y2="143.0" stroke="#007167" stroke-width="4" stroke-linecap="round"/>
+<line x1="776.0" y1="143.0" x2="781.0795709309563" y2="152.75694415057214" stroke="#007167" stroke-width="4" stroke-linecap="round"/>
+<line x1="776.0" y1="143.0" x2="770.9204290690437" y2="152.75694415057214" stroke="#007167" stroke-width="4" stroke-linecap="round"/>
+<circle cx="776" cy="238" r="4" fill="#143247"/>
+<text x="793" y="341" text-anchor="middle" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700">90°</text>
+<text x="793" y="367" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">Success 100%</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="392" viewBox="0 0 960 392" role="img"><title>The same 804 rounds can miss the answer</title><desc>N = 1,048,576. Increasing the marked count from one to four nearly doubles the angle of each turn.</desc>
+<rect width="960" height="392" rx="15" fill="#ffffff"/>
+<text x="28" y="37" text-anchor="start" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700">The same 804 rounds can miss the answer</text>
+<text x="28" y="66" text-anchor="start" fill="#506b7b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">N = 1,048,576. Increasing the marked count from one to four nearly doubles the angle of each turn.</text>
+<rect x="29" y="91" width="436" height="274" rx="10" fill="#edf4f8"/>
+<text x="247" y="121" text-anchor="middle" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">1 marked label</text>
+<line x1="82" y1="268" x2="413" y2="268" stroke="#c3d3dc" stroke-width="2" stroke-linecap="round"/>
+<line x1="247" y1="151" x2="247" y2="280" stroke="#c3d3dc" stroke-width="2" stroke-linecap="round"/>
+<text x="259" y="161" text-anchor="start" fill="#ae510a" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Good</text>
+<text x="410" y="259" text-anchor="end" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Bad</text>
+<line x1="247" y1="268" x2="246.94379966041998" y2="154.00001385297526" stroke="#007167" stroke-width="4" stroke-linecap="round"/>
+<line x1="246.94379966041998" y1="154.00001385297526" x2="252.0281800054759" y2="163.75445266342504" stroke="#007167" stroke-width="4" stroke-linecap="round"/>
+<line x1="246.94379966041998" y1="154.00001385297526" x2="241.86903937807503" y2="163.75946097239418" stroke="#007167" stroke-width="4" stroke-linecap="round"/>
+<text x="247" y="310" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Final angle   1.571289 rad</text>
+<text x="247" y="343" text-anchor="middle" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">P = 0.999999757</text>
+<rect x="495" y="91" width="436" height="274" rx="10" fill="#fff1df"/>
+<text x="713" y="121" text-anchor="middle" fill="#ae510a" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">4 marked labels</text>
+<line x1="548" y1="268" x2="879" y2="268" stroke="#c3d3dc" stroke-width="2" stroke-linecap="round"/>
+<line x1="713" y1="151" x2="713" y2="280" stroke="#c3d3dc" stroke-width="2" stroke-linecap="round"/>
+<text x="725" y="161" text-anchor="start" fill="#ae510a" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Good</text>
+<text x="876" y="259" text-anchor="end" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Bad</text>
+<line x1="713" y1="268" x2="599.0000555804583" y2="268.11257149455935" stroke="#ae510a" stroke-width="4" stroke-linecap="round"/>
+<line x1="599.0000555804583" y1="268.11257149455935" x2="608.7519790539528" y2="263.0233683578093" stroke="#ae510a" stroke-width="4" stroke-linecap="round"/>
+<line x1="599.0000555804583" y1="268.11257149455935" x2="608.7620108941531" y2="273.1825052666539" stroke="#ae510a" stroke-width="4" stroke-linecap="round"/>
+<text x="713" y="310" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Final angle   3.142580 rad</text>
+<text x="713" y="343" text-anchor="middle" fill="#ae510a" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700">P = 0.000000975</text>
+</svg>

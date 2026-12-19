@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where should the search stop? · Part C</title><style>:root{--ink:#132e41;--mut:#425e71;--bg:#f3f6f8;--teal:#006d69;--blue:#285d9d;--gold:#ab530b;--violet:#7046a3;--line:#d4e0e6;--pale:#e1f3ef;--sand:#fff0db;--paper:white}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px/1.54 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}main{max-width:1080px;margin:auto;padding:24px 26px 32px}header{margin:0 0 18px}.kicker,nav,.small{font-size:.87rem;color:var(--mut)}.kicker{color:var(--teal);font-weight:700;letter-spacing:.11em;text-transform:uppercase}h1,h2,h3,p{margin:0 0 .68em}h1{font:600 clamp(1.8rem,4vw,2.5rem)/1.15 Georgia,serif;letter-spacing:-.023em;margin:.3em 0}h2{font-size:1.18rem;line-height:1.35}p{max-width:80ch}a{color:#125f79;text-underline-offset:3px}button,select,input{font:inherit;min-width:0;max-width:100%;accent-color:var(--teal);color:var(--ink)}button,select{padding:8px 13px;min-height:42px;border:1px solid #a4b8c4;border-radius:8px;background:white;cursor:pointer;line-height:1.35;overflow-wrap:anywhere}button:hover:enabled{border-color:var(--teal);background:#e6f6f2}button:disabled{opacity:.46;cursor:default}button.primary,button.primary:hover:enabled{background:var(--teal);color:white;border-color:var(--teal)}:focus-visible{outline:3px solid #c27c18;outline-offset:3px}input[type=range]{display:block;width:100%;height:24px;margin:8px 0}.ctl,.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.ctl{align-items:flex-end;gap:12px 18px}.ctl label,.setting{flex:1 1 178px;min-width:0;max-width:100%;font-size:.94rem;font-weight:600}label select{display:block;width:100%;margin-top:5px;font-weight:450}output{font-weight:750;color:var(--teal);padding-left:6px}.panel,.desk,.guide{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;margin:14px 0;min-width:0}.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:23px;align-items:start}.desk>*{min-width:0;overflow-x:auto}.desk p:last-child,.guide p:last-child{margin-bottom:0}.guide{border-left:5px solid var(--teal);padding:14px 18px}.guide h2{margin-bottom:5px}.status{font-size:.87rem;font-weight:675;color:var(--teal);margin-bottom:4px}.line{height:5px;border-radius:8px;background:var(--line);margin-bottom:13px}.line span{display:block;background:var(--teal);height:100%;transition:width .28s;border-radius:inherit}.readouts{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 10px}.item{flex:1 1 100px;padding:11px;background:#edf4f7;border-radius:9px;min-width:0}.item b{font-size:clamp(1.03rem,2vw,1.3rem);display:block}.item span{font-size:.83rem;color:var(--mut)}.math{font:1.08rem/1.6 Georgia,"Times New Roman",serif;padding:10px 13px;background:#eef4fb;border-radius:7px;margin:12px 0;overflow-wrap:anywhere}.good{color:var(--gold)}.bad{color:var(--teal)}.alert{color:#753c09;background:var(--sand);padding:11px;border-radius:7px}.ok{color:#07594e;background:var(--pale);padding:11px;border-radius:7px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.controls label{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:.87rem}.controls label select{width:auto;margin:0}.plot{display:block;width:100%;max-width:510px;margin:auto;height:auto}.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}.tile{font-size:1rem;padding:9px 1px;text-align:center;border-radius:7px;background:#f2f5f7;border:1px solid transparent}.tile.pass{background:var(--pale);color:#00534c}.tile.focus{border:2px solid var(--violet);font-weight:700}.strip{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:13px 0}.chip{font-weight:550;background:#edf1f5;padding:5px 9px;border-radius:6px}.chip.focus,tr.active{background:var(--sand);color:#65390a;font-weight:650}.strip .done{text-decoration:line-through;color:var(--mut)}.eqrow{display:grid;grid-template-columns:1fr auto 1fr;gap:5px;margin:7px 0;text-align:center}.term{background:#edf1f5;border-radius:6px;padding:7px 2px}.term.hit{background:#e7dff7;color:#59338b;text-decoration:line-through}.term.left{background:var(--pale);color:var(--teal);font-weight:650}table{border-collapse:collapse;width:100%;font-size:.91rem}th,td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:right;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-size:.83rem}.answers{display:grid;gap:9px}.answers button{text-align:left}.answers button.selected{background:#e0f3ef;border:2px solid var(--teal)}nav{justify-content:space-between;margin-top:18px}button,select,output,.item,nav,td,p,h1,h2{overflow-wrap:anywhere}.pop{animation:appear .3s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}@media(max-width:745px){main{padding:15px}.desk{grid-template-columns:minmax(0,1fr);gap:12px}.panel,.desk,.guide{padding:14px}.controls label{margin-left:0}.controls button{flex:1 1 auto}.ctl label{flex:1 1 140px}.ctl{gap:10px}.grid4 .tile{font-size:.86rem}.strip,.eqrow,td{font-size:.88rem}th,td{padding:6px 3px}}@media(max-width:380px){main{padding:10px}.panel,.desk,.guide{padding:11px}.controls button{font-size:.9rem;padding:7px 9px}.item{flex-basis:94px}.ctl label{flex-basis:120px}}@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><main><header><div class="kicker">Quantum search · Part C &nbsp; / &nbsp; 03 of 12</div><h1>Where should the search stop?</h1><p>Try 7 and 15 rounds at 1%. Compare the same 804 rounds for one and four marks. Watch the good coordinate change sign or approach zero.</p></header>
+<section class="panel" id="settings" ><div class="ctl"><label>Initial success<select id="p"><option value="9.5367431640625e-07">One mark in 2²⁰</option><option value="3.814697265625e-06">Four marks in 2²⁰</option><option value="0.01" selected>1%</option><option value="0.04">4%</option><option value="0.1">10%</option><option value="0.25">25%</option><option value="0.4">40%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="0.8">80%</option></select></label><label>Complete rounds k<output id="kOut" for="k">7</output><input id="k" type="range" min="0" max="1000" step="1" value="7"></label></div><div class="row" style="margin-top:12px"><button data-set="p=0.01,k=7" data-jump="2">1% · 7 rounds</button><button data-set="p=0.01,k=15" data-jump="2">1% · 15 rounds</button><button data-set="p=9.5367431640625e-07,k=804" data-jump="2">One mark · 804</button><button data-set="p=3.814697265625e-06,k=804" data-jump="2">Four marks · 804</button><button data-set="p=3.814697265625e-06,k=402" data-jump="2">Four marks · 402</button></div></section>
+<section class="panel"><div class="line"><span id="bar"></span></div><div class="controls">
+<button id="prev">Previous step</button><button id="next" class="primary">Next step</button>
+<button id="play" >Play</button><button id="pause" >Pause</button><button id="reset">Reset</button>
+<label >Speed<select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div></section>
+<section class="guide" aria-live="polite"><div class="status" id="status"></div><h2 id="title"></h2><div id="explain"></div></section>
+<section class="desk"><div id="scene"></div><div id="work"></div></section>
+<p class="small">Reset returns to the first step with your selected inputs. The animation shows discrete calculations. The intermediate drawings are teaching aids.</p>
+<nav><a href="../start-here.html">Part C home</a><a href="../notes/read.html#tools">Lesson guide</a><a href="random-window.html">Next tool →</a></nav>
+<noscript>Enable local JavaScript to run this lesson.</noscript></main>
+<script>const isQuiz=false;
+'use strict';
+const $=id=>document.getElementById(id), num=id=>Number($(id).value), val=id=>$(id).value;
+const pi=Math.PI, sin=Math.sin, cos=Math.cos, sqrt=Math.sqrt;
+const fmt=(x,d=5)=>!Number.isFinite(x)?'—':Math.abs(x)<1e-13?'0':Number(x.toFixed(d)).toString().replace('-','−');
+const pct=(x,d=3)=>fmt(100*x,d)+'%', deg=a=>fmt(a*180/pi,3)+'°';
+const theta=p=>Math.asin(sqrt(p)), chances=(p,k)=>p===0?0:p===1?1:sin((2*k+1)*theta(p))**2;
+const mean=(p,m)=>p===0||p===1?p:.5-sin(4*m*theta(p))/(4*m*sin(2*theta(p)));
+const first=p=>Math.max(0,Math.ceil(pi/(4*theta(p))-1-1e-11));
+const items=rows=>'<div class="readouts">'+rows.map(([label,v])=>'<div class="item"><span>'+label+'</span><b>'+v+'</b></div>').join('')+'</div>';
+const eq=s=>'<div class="math">'+s+'</div>', cue=(s,kind='ok')=>'<p class="'+kind+'">'+s+'</p>';
+function table(head,rows,active=-1){return '<table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr'+(i===active?' class="active"':'')+'>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const strip=(names,i)=>'<div class="strip">'+names.map((t,j)=>'<span class="chip '+(j===i?'focus':'')+'">'+t+'</span>').join(' › ')+'</div>';
+const ink='#17394d',teal='#00766e',orange='#b65b0d',purple='#7046a3',slate='#526d80',gray='#b3c6d1';
+const svg=(h,inner,title)=>'<svg class="plot" role="img" aria-label="'+title+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 '+h+'"><title>'+title+'</title>'+inner+'</svg>';
+const line=(a,b,c,d,color=gray,w=1.3,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+(dash||"none")+'"/>';
+const label=(x,y,s,anchor='middle',color=ink,font=14)=>'<text x="'+x+'" y="'+y+'" font-size="'+font+'" text-anchor="'+anchor+'" fill="'+color+'" font-family="sans-serif">'+s+'</text>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'"/>';
+function arrow(x,y,X,Y,c){const a=Math.atan2(Y-y,X-x);let s=line(x,y,X,Y,c,3.5);for(let d of [-.48,.48])s+=line(X,Y,X-10*cos(a+d),Y-10*sin(a+d),c,3);return s}
+function plane(phi,mirror,caption,ghost=null,ax=['Bad','Good']){
+ const x=164,y=147,r=107;
+ let s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#f6fafb" stroke="#dae6eb"/>'+line(34,y,297,y)+line(x,26,x,269);
+ s+=label(x+9,18,ax[1],'start',orange)+label(333,y+19,ax[0],'end',teal);
+ if(mirror!==null)s+=line(x-114*cos(mirror),y+114*sin(mirror),x+114*cos(mirror),y-114*sin(mirror),purple,1.8,'5 4');
+ if(ghost!==null)s+=line(x,y,x+r*cos(ghost),y-r*sin(ghost),gray,3,'4 3');
+ const X=x+r*cos(phi),Y=y-r*sin(phi);
+ s+=line(X,Y,X,y,orange,2,'3 3')+'<g data-angle="'+phi+'">'+arrow(x,y,X,Y,ink)+'</g>'+dot(x,y,3.5,ink)+label(170,293,caption);
+ return svg(302,s,'State coordinates at '+deg(phi));
+}
+function bars(v,names,marks,cap='Signed amplitudes',limit=1,showValues=true){
+ let h=247,s=label(12,20,cap,'start',ink,15),bw=292/v.length,zero=122;
+ s+=line(30,zero,329,zero)+label(24,zero+5,'0','end');
+ v.forEach((a,i)=>{let x=33+(i+.5)*bw,sz=Math.abs(a)*81/limit,y=a>=0?zero-sz:zero,col=marks.includes(i)?orange:teal;
+ s+=rect(x-bw*.28,y,bw*.56,Math.max(.4,sz),col)+label(x,237,names[i]);
+ if(showValues)s+=label(x,a>=0?y-7:y+sz+15,fmt(a,3),'middle',col,13)});
+ return svg(h,s,cap)
+}
+function progressPlot(v,chosen,avg=null,caption='Success by round count',end=null){
+ const L=49,R=319,T=37,H=160,N=v.length,x=i=>N<=1?L+(R-L)/2:L+i*(R-L)/(N-1),y=p=>T+(1-p)*H;
+ let s=label(10,17,caption,'start',ink,14);
+ for(let p of [0,.5,1])s+=line(L,y(p),R,y(p),'#d5e2e9')+label(41,y(p)+5,pct(p),'end',slate,12.5);
+ if(end!==null)s+=rect(L,T,Math.max(1,x(Math.min(N-1,end))-L),H,'#d9efea88');
+ s+='<polyline points="'+v.map((p,i)=>x(i)+','+y(p)).join(' ')+'" fill="none" stroke="'+teal+'" stroke-width="2.25"/>';
+ if(avg!==null)s+=line(L,y(avg),R,y(avg),purple,2.2,'5 4');
+ if(N<=41)v.forEach((p,i)=>s+=dot(x(i),y(p),2.6,teal));
+ let tick=[...new Set([0,1,2,3,4].map(j=>Math.round(j*(N-1)/4)))];
+ tick.forEach(i=>s+=label(x(i),218,i,'middle',slate,12));
+ if(chosen>=0&&chosen<N)s+=line(x(chosen),y(chosen),x(chosen),T+H,orange,1.7,'3 3')+dot(x(chosen),y(v[chosen]),5,orange);
+ return svg(228,s,caption)
+}
+let step=0,timer=null,model={},answers=[],seedOffset=0;
+function stop(){if(timer!==null)clearInterval(timer);timer=null;$('play').disabled=step>=model.max;$('pause').disabled=true}
+function play(){stop();if(step>=model.max)return;timer=setInterval(()=>{if(step<model.max){step++;draw()}if(step>=model.max)stop()},1800/num('speed'));$('play').disabled=true;$('pause').disabled=false}
+function move(i){stop();step=Math.max(0,Math.min(model.max,i));draw()}
+function draw(){
+ document.querySelectorAll('input[type=range]').forEach(el=>{const o=$(el.id+'Out');if(o)o.textContent=el.value});
+ model=lesson(step);if(step>model.max){step=model.max;model=lesson(step)}
+ const m=model;
+ const previous=$('scene').firstElementChild?$('scene').querySelector('svg'):null;
+ $('scene').innerHTML=m.art;
+ if(previous)animateResult(previous,$('scene').querySelector('svg'));$('work').innerHTML=m.work;$('title').textContent=m.title;$('explain').innerHTML=m.why;
+ $('status').textContent=(isQuiz?'Question ':'Step ')+(step+1)+' of '+(m.max+1);$('bar').style.width=(100*(step+1)/(m.max+1))+'%';
+ $('prev').disabled=step===0;$('next').disabled=step===m.max;$('play').disabled=step===m.max||timer!==null;$('pause').disabled=timer===null;
+ if(step===m.max)stop();
+ const target=$('scene');target.classList.remove('pop');void target.offsetWidth;target.classList.add('pop');
+ if(m.bind)m.bind();
+}
+function restart(){stop();step=0;answers=[];seedOffset=0;draw()}
+function setup(){
+ $('prev').onclick=()=>move(step-1);$('next').onclick=()=>move(step+1);$('play').onclick=play;$('pause').onclick=stop;
+ $('reset').onclick=restart;$('speed').onchange=()=>{if(timer!==null)play()};
+ document.querySelectorAll('#settings select, #settings input').forEach(el=>{
+  el[el.tagName==='SELECT'?'onchange':'oninput']=restart;
+ });
+ document.querySelectorAll('[data-set]').forEach(el=>el.onclick=()=>{
+  for(const item of el.dataset.set.split(',')){let [id,v]=item.split('='); $(id).value=v}
+  restart();if(el.dataset.jump)move(Number(el.dataset.jump));
+ });
+ draw();
+ window.addEventListener('pagehide',stop);
+ if(typeof ResizeObserver!=='undefined'&&window.parent!==window){new ResizeObserver(()=>window.parent.postMessage({kind:'partCHeight',height:document.querySelector('main').offsetHeight+6},'*')).observe(document.querySelector('main'))}
+}
+
+
+// Between two discrete states, illustrate the displacement of the bars and arrow.
+// The numeric panel always describes the selected endpoint.
+function animateResult(previous,current){
+ if(!previous||!current||typeof requestAnimationFrame==='undefined')return;
+ if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let updates=[];
+ const before=previous.querySelectorAll('rect'),after=current.querySelectorAll('rect');
+ if(before.length===after.length&&after.length){
+  for(let j=0;j<after.length;j++){
+   const b=before[j],a=after[j];
+   let y=+b.getAttribute('y'),h=+b.getAttribute('height'),Y=+a.getAttribute('y'),H=+a.getAttribute('height');
+   if(y===Y&&h===H)continue;
+   updates.push(t=>{a.setAttribute('y',y+(Y-y)*t);a.setAttribute('height',h+(H-h)*t)})
+  }
+ }
+ let a=previous.querySelector('[data-angle]'),b=current.querySelector('[data-angle]');
+ if(a&&b){
+  let p=Number(a.getAttribute('data-angle')),q=Number(b.getAttribute('data-angle')),delta=Math.atan2(sin(p-q),cos(p-q))*180/pi;
+  updates.push(t=>b.setAttribute('transform','rotate('+(-delta*(1-t))+' 164 147)'));
+ }
+ if(!updates.length)return;
+ let start=performance.now(),duration=440/num('speed');
+ function frame(now){
+  if(!current.isConnected)return;
+  let t=Math.max(0,Math.min(1,(now-start)/duration)),u=t*t*(3-2*t);
+  updates.forEach(fn=>fn(u));
+  if(t<1)requestAnimationFrame(frame)
+ }
+ frame(start)
+}
+
+function lesson(i){
+ let p=num('p'),k=num('k'),t=theta(p),phi=(2*k+1)*t,j=k?-(2*k-1)*t:t,angle=[t,j,phi][i],prob=sin(angle)**2;
+ const start=(2*Math.max(k-1,0)+1)*t;
+ let titles=['Prepare the reference','Mark before the final reflection','Read the final success'];
+ let why=['The starting good length is √p. The size of each full turn is twice the starting angle.',k?'Jump to the final round. Its input is at '+deg(start)+'. The sign flip reflects that arrow through the horizontal axis. The previous rounds are included in this calculation.':'With zero rounds the oracle is skipped. Measure the initial state directly.',k?'The second reflection uses the starting direction. The good probability equals the squared vertical coordinate, even after the arrow passes the good axis.':'There is no round to apply. Success equals the initial p.'];
+ const view=plane(angle,i===1&&k?0:t,deg(angle),i===1?start:i===2?j:null);
+ let work=items([['Chosen k',k],['First peak k',first(p)]])+eq('θ = arcsin(√p) = '+deg(t)+'<br>2θ = '+deg(2*t)+'<br>'+(i===0?'Start at θ':i===1&&k?'−(2k − 1)θ = '+deg(j):'(2k + 1)θ = '+deg(phi)))+eq('Good amplitude = '+fmt(sin(angle),9)+'<br>Squared magnitude = '+fmt(prob,11));
+ if(i===2)work+=table(['Count','Chance'],[0,first(p),k].map(n=>[n,pct(chances(p,n),7)]),2);
+ return {max:2,title:titles[i],why:why[i],art:view+items([['Success at this stage',pct(prob,7)]])+'<p class="small">The dashed purple line is the mirror. Directions repeat every 360°.</p>',work,angle,prob,k}
+}
+
+setup();</script></body></html>

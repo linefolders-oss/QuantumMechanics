@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="338" viewBox="0 0 960 338" role="img"><title>Read the circuit from left to right</title><desc>The three gates inside the teal region form the mirror through the prepared state.</desc>
+<rect width="960" height="338" rx="15" fill="#ffffff"/>
+<text x="28" y="37" text-anchor="start" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700">Read the circuit from left to right</text>
+<text x="28" y="66" text-anchor="start" fill="#506b7b" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400">The three gates inside the teal region form the mirror through the prepared state.</text>
+<rect x="216" y="89" width="540" height="176" rx="10" fill="#f0f3fa"/>
+<rect x="350" y="126" width="390" height="121" rx="10" fill="#e3f4ef"/>
+<text x="484" y="116" text-anchor="middle" fill="#754998" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700">Repeat Q exactly k times</text>
+<text x="543" y="236" text-anchor="middle" fill="#007167" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400">Reflection through ψ</text>
+<line x1="83" y1="176" x2="905" y2="176" stroke="#506b7b" stroke-width="2" stroke-linecap="round"/>
+<text x="45" y="183" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="400">|0ⁿ⟩</text>
+<rect x="90" y="150" width="92" height="52" rx="7" fill="#32679b"/>
+<text x="136" y="183" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">A</text>
+<rect x="233" y="150" width="92" height="52" rx="7" fill="#ae510a"/>
+<text x="279" y="183" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">Zf</text>
+<rect x="364" y="150" width="92" height="52" rx="7" fill="#007167"/>
+<text x="410" y="183" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">A†</text>
+<rect x="498" y="150" width="92" height="52" rx="7" fill="#007167"/>
+<text x="544" y="183" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">ZOR</text>
+<rect x="630" y="150" width="92" height="52" rx="7" fill="#007167"/>
+<text x="676" y="183" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">A</text>
+<rect x="809" y="150" width="92" height="52" rx="7" fill="#32679b"/>
+<text x="855" y="183" text-anchor="middle" fill="white" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700">Read x</text>
+<text x="136" y="297" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Prepare</text>
+<text x="279" y="297" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Mark</text>
+<text x="410" y="297" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Undo</text>
+<text x="544" y="297" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Reflect</text>
+<text x="676" y="297" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Redo</text>
+<text x="855" y="297" text-anchor="middle" fill="#143247" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="400">Verify f(x)</text>
+</svg>

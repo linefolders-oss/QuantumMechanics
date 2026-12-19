@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compatibility probe child</title>
+</head>
+<body>
+  <main data-qm-embed-root>
+    <h1>Child frame script probe</h1>
+    <p id="child-marker">CHILD JAVASCRIPT: NOT EXECUTED</p>
+    <button id="grow" type="button">Grow content</button>
+    <button id="shrink" type="button">Shrink content</button>
+    <div id="dynamic-content">
+      <p>Initial content block.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      "use strict";
+
+      window.__qmChildProbeLoaded = true;
+      document.getElementById("child-marker").textContent =
+        "CHILD JAVASCRIPT: EXECUTED";
+
+      var content = document.getElementById("dynamic-content");
+      document.getElementById("grow").addEventListener("click", function () {
+        var paragraph = document.createElement("p");
+        paragraph.textContent =
+          "Dynamic content added to test child-to-parent resizing.";
+        content.appendChild(paragraph);
+        if (window.qmEmbedNotify) {
+          window.qmEmbedNotify();
+        }
+      });
+
+      document.getElementById("shrink").addEventListener("click", function () {
+        while (content.children.length > 1) {
+          content.lastElementChild.remove();
+        }
+        if (window.qmEmbedNotify) {
+          window.qmEmbedNotify();
+        }
+      });
+    })();
+  </script>
+  <script src="../embed/qm-embed-child.js" defer></script>
+</body>
+</html>
